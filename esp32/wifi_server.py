@@ -1,0 +1,204 @@
+"""Lightweight MicroPython HTTP server for ESP32 WiFi mode.
+
+Endpoints:
+  GET  /health   -> status + free RAM
+  POST /init     -> initialize SmartElevatorAllocator with SimulationConfig
+  POST /allocate -> allocate one Request -> Response JSON
+  POST /state    -> apply ElevatorState synchronization update
+  POST /parking  -> query optional idle parking floor
+"""
+
+import gc
+import json
+import socket
+import time
+
+try:
+    import network
+except ImportError:
+    network = None
+
+import esp_config
+
+_STATUS_TEXT = {
+    200: "OK",
+    400: "Bad Request",
+    404: "Not Found",
+    413: "Payload Too Large",
+    500: "Internal Server Error",
+}
+
+
+def connect_wifi():
+    """Connect to configured WiFi STA; optionally start SoftAP on failure."""
+    if network is None:
+        print("[WiFi] network module unavailable (running on desktop CPython)")
+        return "127.0.0.1"
+
+    # Ensure AP is off before STA connection attempt
+    wlan = network.WLAN(network.STA_IF)
+    wlan.active(True)
+    if not wlan.isconnected() and esp_config.WIFI_SSID and esp_config.WIFI_SSID != "YOUR_WIFI_SSID":
+        print("[WiFi] Connecting to", esp_config.WIFI_SSID)
+        wlan.connect(esp_config.WIFI_SSID, esp_config.WIFI_PASSWORD)
+        deadline = time.time() + esp_config.WIFI_CONNECT_TIMEOUT_S
+        while not wlan.isconnected() and time.time() < deadline:
+            time.sleep(0.25)
+
+    if wlan.isconnected():
+        ip = wlan.ifconfig()[0]
+        print("[WiFi] STA connected, IP:", ip)
+        return ip
+
+    wlan.active(False)
+    if esp_config.WIFI_AP_FALLBACK:
+        ap = network.WLAN(network.AP_IF)
+        ap.active(True)
+        try:
+            ap.config(ssid=esp_config.WIFI_AP_SSID, password=esp_config.WIFI_AP_PASSWORD)
+        except (TypeError, ValueError):
+            ap.config(essid=esp_config.WIFI_AP_SSID, password=esp_config.WIFI_AP_PASSWORD)
+        ip = ap.ifconfig()[0]
+        print("[WiFi] SoftAP active:", esp_config.WIFI_AP_SSID, "IP:", ip)
+        return ip
+
+    raise RuntimeError("WiFi connection failed and WIFI_AP_FALLBACK is False")
+
+
+def _decode_utf8(raw):
+    try:
+        return raw.decode("utf-8")
+    except Exception:
+        return "".join(chr(b) if b < 128 else "?" for b in raw)
+
+
+def _read_http_request(conn):
+    """Read HTTP/1.x request line, headers, and full Content-Length body."""
+    buf = bytearray()
+    header_end = -1
+    while header_end < 0:
+        chunk = conn.recv(1024)
+        if not chunk:
+            return None, None, None
+        buf.extend(chunk)
+        if len(buf) > 16384 and b"\r\n\r\n" not in buf:
+            raise ValueError("HTTP headers too large")
+        header_end = buf.find(b"\r\n\r\n")
+
+    head_raw = _decode_utf8(bytes(buf[:header_end]))
+    body = bytearray(buf[header_end + 4:])
+
+    lines = head_raw.split("\r\n")
+    parts = lines[0].split(" ")
+    if len(parts) < 2:
+        raise ValueError("Malformed HTTP request line")
+    method = parts[0].upper()
+    path = parts[1].split("?", 1)[0]
+
+    content_len = 0
+    for line in lines[1:]:
+        idx = line.find(":")
+        if idx > 0:
+            k = line[:idx].strip().lower()
+            if k == "content-length":
+                content_len = int(line[idx + 1:].strip())
+
+    if content_len > esp_config.MAX_FRAME_BYTES:
+        return method, path, None  # caller sends 413
+
+    while len(body) < content_len:
+        rem = content_len - len(body)
+        chunk = conn.recv(1024 if rem > 1024 else rem)
+        if not chunk:
+            break
+        body.extend(chunk)
+
+    return method, path, bytes(body[:content_len])
+
+
+def _send_json(conn, status_code, obj):
+    payload = json.dumps(obj).encode("utf-8")
+    reason = _STATUS_TEXT.get(status_code, "Error")
+    header = (
+        "HTTP/1.1 %d %s\r\n"
+        "Content-Type: application/json\r\n"
+        "Content-Length: %d\r\n"
+        "Connection: close\r\n\r\n" % (status_code, reason, len(payload))
+    ).encode("utf-8")
+    _sendall(conn, header)
+    _sendall(conn, payload)
+
+
+def _sendall(conn, data):
+    view = memoryview(data)
+    sent = 0
+    total = len(data)
+    while sent < total:
+        n = conn.send(view[sent:])
+        if not n:
+            raise OSError("Socket closed during send")
+        sent += n
+
+
+def handle_connection(conn, allocator):
+    try:
+        conn.settimeout(5.0)
+        method, path, body = _read_http_request(conn)
+        if method is None:
+            return
+        if body is None:
+            _send_json(conn, 413, {"ok": False, "error": "Payload too large"})
+            return
+
+        if method == "GET" and path in ("/", "/health"):
+            _send_json(conn, 200, esp_config.dispatch_command(allocator, "health", {}))
+            return
+
+        if method != "POST":
+            _send_json(conn, 404, {"ok": False, "error": "Use POST for " + path})
+            return
+
+        cmd = path.lstrip("/")
+        if cmd not in ("init", "allocate", "state", "parking", "health"):
+            _send_json(conn, 404, {"ok": False, "error": "Unknown route: " + path})
+            return
+
+        payload = json.loads(body.decode("utf-8")) if body else {}
+        result = esp_config.dispatch_command(allocator, cmd, payload)
+        code = 200 if result.get("ok", True) else 400
+        _send_json(conn, code, result)
+    except ValueError as exc:
+        _send_json(conn, 400, {"ok": False, "error": str(exc)})
+    except Exception as exc:
+        _send_json(conn, 500, {"ok": False, "error": str(exc)})
+
+
+def run(allocator, host=None, port=None, connect=True):
+    """Start blocking HTTP server bound to ``host:port``."""
+    ip = connect_wifi() if connect else "127.0.0.1"
+    bind_host = esp_config.HTTP_HOST if host is None else host
+    bind_port = esp_config.HTTP_PORT if port is None else port
+
+    srv = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+    srv.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+    addr = socket.getaddrinfo(bind_host, bind_port)[0][-1]
+    srv.bind(addr)
+    srv.listen(4)
+    print("[HTTP] Smart Elevator API listening on http://%s:%d" % (ip, bind_port))
+
+    req_count = 0
+    try:
+        while True:
+            conn, _peer = srv.accept()
+            try:
+                handle_connection(conn, allocator)
+            finally:
+                try:
+                    conn.close()
+                except Exception:
+                    pass
+            req_count += 1
+            if req_count % 50 == 0:
+                gc.collect()
+    finally:
+        srv.close()

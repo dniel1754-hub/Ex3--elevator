@@ -45,7 +45,8 @@ def test_floorset_subset_and_non_int():
     assert not a.is_subset_of(b)
     assert not a.contains(1.5)
     assert a.contains(2.0)
-    assert not a.contains(True) or True  # bools are never floors in practice
+    assert not a.contains(True)
+    assert not a.contains(False)
 
 
 def test_first_at_or_beyond():

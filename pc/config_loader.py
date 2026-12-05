@@ -500,7 +500,10 @@ class ConfigLoader:
             return SimulationConfig.from_dict(data)
         if strict:
             raise ContractError(errs)
-        cfg = cls._flexible(data)
+        try:
+            cfg = cls._flexible(data)
+        except (ValueError, KeyError, TypeError) as exc:
+            raise ContractError(f"flexible mode: {exc}") from exc
         sem = ContractValidator.object_config_errors(cfg)
         if sem:
             raise ContractError(sem)

@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Elevator Allocation System — Control Center</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon" aria-hidden="true">
+        <span>▲</span><span>▼</span>
+      </div>
+      <div>
+        <h1>Smart Elevator Control Center</h1>
+        <p class="subtitle">Online Destination Dispatch · Exact Kinematics · ESP32 HIL</p>
+      </div>
+    </div>
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-tab="live" role="tab" aria-selected="true">Live Simulation</button>
+      <button class="tab" data-tab="replay" role="tab" aria-selected="false">Replay Mode</button>
+      <button class="tab" data-tab="benchmark" role="tab" aria-selected="false">Benchmark Suite</button>
+    </nav>
+    <div class="conn-badge" id="connBadge">
+      <span class="dot"></span>
+      <span id="connText">Ready</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ==================== LIVE TAB ==================== -->
+    <section id="tab-live" class="tab-panel active">
+      <div class="toolbar card">
+        <div class="field">
+          <label for="liveConfigSelect">Building Config</label>
+          <select id="liveConfigSelect"></select>
+        </div>
+        <div class="field file-field">
+          <label for="liveConfigFile">Upload config.json</label>
+          <input type="file" id="liveConfigFile" accept=".json" />
+        </div>
+        <div class="field">
+          <label for="liveAllocator">Allocator</label>
+          <select id="liveAllocator">
+            <option value="smart" selected>Smart (DD + Fairness)</option>
+            <option value="scan">Classic SCAN / LOOK</option>
+            <option value="fcfs">Baseline FCFS</option>
+            <option value="esp32_wifi">ESP32 Proxy (WiFi HTTP)</option>
+            <option value="esp32_ble">ESP32 Proxy (BLE GATT)</option>
+          </select>
+        </div>
+        <div class="field hidden" id="espWifiField">
+          <label for="espWifiUrl">ESP32 HTTP URL</label>
+          <input type="text" id="espWifiUrl" value="http://192.168.4.1:8080" />
+        </div>
+        <div class="field hidden" id="espBleField">
+          <label for="espBleAddr">BLE Addr / Name</label>
+          <input type="text" id="espBleAddr" placeholder="SmartElevatorESP32" />
+        </div>
+        <div class="field">
+          <label for="liveScenario">Scenario</label>
+          <select id="liveScenario">
+            <option value="morning_rush" selected>Morning Rush</option>
+            <option value="conference_hotspot">Conference Hotspot</option>
+            <option value="evening_rush">Evening Rush</option>
+            <option value="interfloor">Interfloor</option>
+            <option value="uniform">Uniform</option>
+            <option value="auto">Auto (Metadata)</option>
+          </select>
+        </div>
+        <div class="field narrow">
+          <label for="liveCount">Calls</label>
+          <input type="number" id="liveCount" value="70" min="0" max="1000" />
+        </div>
+        <div class="field narrow">
+          <label for="liveDuration">Window (s)</label>
+          <input type="number" id="liveDuration" value="240" min="10" max="7200" />
+        </div>
+        <div class="checks">
+          <label class="check"><input type="checkbox" id="liveStrict" checked /> Strict Contract</label>
+          <label class="check"><input type="checkbox" id="liveParking" checked /> Idle Parking</label>
+          <label class="check"><input type="checkbox" id="liveDoorSensor" /> Door Sensor</label>
+        </div>
+        <div class="actions">
+          <button id="liveStartBtn" class="btn primary">Start Live</button>
+          <button id="livePauseBtn" class="btn" disabled>Pause</button>
+          <button id="liveStepBtn" class="btn" disabled>Step</button>
+          <button id="liveStopBtn" class="btn danger" disabled>Stop</button>
+          <button id="liveExportBtn" class="btn ghost" disabled>Export CSV</button>
+        </div>
+      </div>
+
+      <div class="speed-bar">
+        <span class="muted">Playback Speed:</span>
+        <div class="speed-pills" id="liveSpeedPills">
+          <button data-speed="0.5">0.5x</button>
+          <button data-speed="1">1x</button>
+          <button data-speed="2" class="active">2x</button>
+          <button data-speed="5">5x</button>
+          <button data-speed="10">10x</button>
+          <button data-speed="25">25x</button>
+        </div>
+        <div class="legend">
+          <span><i class="swatch idle"></i>Idle</span>
+          <span><i class="swatch moving"></i>Moving</span>
+          <span><i class="swatch open"></i>Doors Open</span>
+          <span><i class="swatch blocked"></i>Blocked</span>
+          <span><i class="swatch park"></i>Parking</span>
+          <span><i class="swatch hot"></i>Hotspot Floor</span>
+        </div>
+        <span id="liveNotice" class="notice"></span>
+      </div>
+
+      <div class="workspace-grid">
+        <div class="canvas-card card">
+          <div class="card-head">
+            <h2 id="liveBuildingTitle">Building Shaft View</h2>
+            <span class="pill" id="liveClock">t = 0.0 s</span>
+          </div>
+          <div class="canvas-wrap">
+            <canvas id="liveCanvas"></canvas>
+          </div>
+        </div>
+
+        <aside class="side-panel">
+          <div class="card">
+            <h3>Live Metrics</h3>
+            <div class="kpi-grid">
+              <div class="kpi"><span class="k">Served</span><strong id="kpiServed">0 / 0</strong></div>
+              <div class="kpi"><span class="k">Avg Total (Wᵢ)</span><strong id="kpiAvgTotal">0.0 s</strong></div>
+              <div class="kpi"><span class="k">Avg Wait</span><strong id="kpiAvgWait">0.0 s</strong></div>
+              <div class="kpi"><span class="k">Max Wait</span><strong id="kpiMaxWait">0.0 s</strong></div>
+              <div class="kpi"><span class="k">P95 Wait</span><strong id="kpiP95Wait">0.0 s</strong></div>
+              <div class="kpi"><span class="k">Total Stops</span><strong id="kpiStops">0</strong></div>
+              <div class="kpi"><span class="k">Retries</span><strong id="kpiRetries">0</strong></div>
+              <div class="kpi"><span class="k">State Syncs</span><strong id="kpiSyncs">0</strong></div>
+            </div>
+            <div class="meter-block">
+              <div class="meter-head">
+                <span>Fleet Load ρ(t)</span>
+                <span id="liveRhoText">0% · γ = 0.00</span>
+              </div>
+              <div class="meter"><div id="liveRhoBar" class="meter-fill"></div></div>
+            </div>
+            <div class="sync-breakdown" id="liveSyncBreakdown">
+              idle: 0 · drift: 0 · blocked: 0 · full: 0
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Active Hotspots &amp; Dedication</h3>
+            <div id="liveHotspots" class="chip-list"><span class="muted">None detected in rolling 60s window</span></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head tight">
+              <h3>Door Obstruction Sensor</h3>
+              <select id="blockDuration" title="Block duration">
+                <option value="5">5 s</option>
+                <option value="10" selected>10 s</option>
+                <option value="20">20 s</option>
+              </select>
+            </div>
+            <p class="hint">Inject a live door blockage to trigger immediate <code>ElevatorState</code> sync &amp; re-routing.</p>
+            <div id="blockButtons" class="block-grid">
+              <span class="muted">Start a simulation to control elevator doors.</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Inject Live Call</h3>
+            <div class="inject-row">
+              <input type="number" id="injectSrc" placeholder="src" value="0" />
+              <span>→</span>
+              <input type="number" id="injectDst" placeholder="dst" value="12" />
+              <button id="injectBtn" class="btn primary small" disabled>Call</button>
+            </div>
+          </div>
+
+          <div class="card log-card">
+            <h3>Live Event &amp; Sync Feed</h3>
+            <div id="liveEventLog" class="event-log"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== REPLAY TAB ==================== -->
+    <section id="tab-replay" class="tab-panel">
+      <div class="toolbar card">
+        <div class="field">
+          <label for="replayConfigSelect">Config</label>
+          <select id="replayConfigSelect"></select>
+        </div>
+        <div class="field file-field">
+          <label for="replayConfigFile">Upload config.json</label>
+          <input type="file" id="replayConfigFile" accept=".json" />
+        </div>
+        <div class="field">
+          <label for="replayOutputSelect">Saved output.csv</label>
+          <select id="replayOutputSelect"></select>
+        </div>
+        <div class="field">
+          <label for="replayTraceSelect">Saved trace.jsonl</label>
+          <select id="replayTraceSelect"></select>
+        </div>
+        <div class="field file-field">
+          <label for="replayOutputFile">Upload output.csv</label>
+          <input type="file" id="replayOutputFile" accept=".csv" />
+        </div>
+        <div class="field file-field">
+          <label for="replayTraceFile">Optional trace.jsonl</label>
+          <input type="file" id="replayTraceFile" accept=".jsonl,.json" />
+        </div>
+        <div class="field">
+          <label for="replayAlgo">Quick Gen Algo</label>
+          <select id="replayAlgo">
+            <option value="smart" selected>Smart</option>
+            <option value="scan">SCAN</option>
+            <option value="fcfs">FCFS</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="replayScenario">Quick Scenario</label>
+          <select id="replayScenario">
+            <option value="morning_rush" selected>Morning Rush</option>
+            <option value="conference_hotspot">Conference Hotspot</option>
+            <option value="evening_rush">Evening Rush</option>
+            <option value="interfloor">Interfloor</option>
+            <option value="uniform">Uniform</option>
+          </select>
+        </div>
+        <div class="checks">
+          <label class="check"><input type="checkbox" id="replayStrict" checked /> Strict</label>
+        </div>
+        <div class="actions">
+          <button id="replayLoadBtn" class="btn primary">Load Files</button>
+          <button id="replayQuickBtn" class="btn">Generate &amp; Replay</button>
+          <button id="replayExportBtn" class="btn ghost" disabled>Download CSV</button>
+        </div>
+      </div>
+
+      <div class="scrubber-card card">
+        <button id="replayPlayBtn" class="btn primary small" disabled>Play</button>
+        <button id="replayRewindBtn" class="btn small" disabled>↺ 0s</button>
+        <input type="range" id="replaySlider" min="0" max="100" step="0.05" value="0" disabled />
+        <span class="pill" id="replayClock">0.0 / 0.0 s</span>
+        <div class="speed-pills" id="replaySpeedPills">
+          <button data-speed="0.5">0.5x</button>
+          <button data-speed="1">1x</button>
+          <button data-speed="2" class="active">2x</button>
+          <button data-speed="5">5x</button>
+          <button data-speed="10">10x</button>
+          <button data-speed="25">25x</button>
+        </div>
+      </div>
+
+      <div class="workspace-grid">
+        <div class="canvas-card card">
+          <div class="card-head">
+            <h2 id="replayBuildingTitle">Replay Building View</h2>
+            <span class="pill" id="replayModeBadge">No replay loaded</span>
+          </div>
+          <div class="canvas-wrap">
+            <canvas id="replayCanvas"></canvas>
+          </div>
+        </div>
+
+        <aside class="side-panel">
+          <div class="card">
+            <h3>Run Summary Metrics</h3>
+            <div class="kpi-grid">
+              <div class="kpi"><span class="k">Served @ t</span><strong id="rkServed">0 / 0</strong></div>
+              <div class="kpi"><span class="k">Avg Total</span><strong id="rkAvgTotal">0.0 s</strong></div>
+              <div class="kpi"><span class="k">Avg Wait</span><strong id="rkAvgWait">0.0 s</strong></div>
+              <div class="kpi"><span class="k">P95 Wait</span><strong id="rkP95Wait">0.0 s</strong></div>
+              <div class="kpi"><span class="k">Max Wait</span><strong id="rkMaxWait">0.0 s</strong></div>
+              <div class="kpi"><span class="k">Avg Excess</span><strong id="rkExcess">0.0 s</strong></div>
+              <div class="kpi"><span class="k">Total Stops</span><strong id="rkStops">0</strong></div>
+              <div class="kpi"><span class="k">Retries</span><strong id="rkRetries">0</strong></div>
+            </div>
+            <div id="replayWarnings" class="warnings hidden"></div>
+          </div>
+          <div class="card">
+            <h3>Hotspots @ Cursor</h3>
+            <div id="replayHotspots" class="chip-list"><span class="muted">Requires trace.jsonl for hotspot snapshots</span></div>
+          </div>
+          <div class="card log-card">
+            <h3>Events Near Cursor</h3>
+            <div id="replayEventLog" class="event-log"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== BENCHMARK TAB ==================== -->
+    <section id="tab-benchmark" class="tab-panel">
+      <div class="toolbar card">
+        <div class="field">
+          <label for="benchConfigSelect">Building Config</label>
+          <select id="benchConfigSelect"></select>
+        </div>
+        <div class="field file-field">
+          <label for="benchConfigFile">Upload config.json</label>
+          <input type="file" id="benchConfigFile" accept=".json" />
+        </div>
+        <div class="field file-field">
+          <label for="benchReqFile">Optional requests.csv</label>
+          <input type="file" id="benchReqFile" accept=".csv" />
+        </div>
+        <div class="field">
+          <label for="benchScenario">Scenario</label>
+          <select id="benchScenario">
+            <option value="morning_rush" selected>Morning Rush</option>
+            <option value="conference_hotspot">Conference Hotspot</option>
+            <option value="evening_rush">Evening Rush</option>
+            <option value="interfloor">Interfloor</option>
+            <option value="uniform">Uniform</option>
+          </select>
+        </div>
+        <div class="field narrow">
+          <label for="benchCount">Calls</label>
+          <input type="number" id="benchCount" value="120" min="5" max="1500" />
+        </div>
+        <div class="field narrow">
+          <label for="benchDuration">Window (s)</label>
+          <input type="number" id="benchDuration" value="360" min="10" max="7200" />
+        </div>
+        <div class="field">
+          <label for="benchRouting">Car Routing</label>
+          <select id="benchRouting">
+            <option value="auto" selected>Auto (FCFS=FIFO, else LOOK)</option>
+            <option value="look">All LOOK (brain-only)</option>
+          </select>
+        </div>
+        <div class="checks">
+          <label class="check"><input type="checkbox" id="benchMulti" /> All 5 Scenarios</label>
+          <label class="check"><input type="checkbox" id="benchParking" /> Idle Parking</label>
+          <label class="check"><input type="checkbox" id="benchDoorSensor" /> Door Sensor</label>
+          <label class="check"><input type="checkbox" id="benchStrict" checked /> Strict</label>
+        </div>
+        <div class="actions">
+          <button id="benchRunBtn" class="btn primary">Run Benchmark</button>
+        </div>
+      </div>
+
+      <div id="benchDeltaRow" class="delta-row"></div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2 id="benchTitle">Comparative Metrics Table</h2>
+          <button id="benchCopyMdBtn" class="btn small ghost" disabled>Copy Markdown</button>
+        </div>
+        <div class="table-wrap">
+          <table id="benchTable">
+            <thead>
+              <tr>
+                <th>Scenario</th>
+                <th>Algorithm</th>
+                <th>Avg Total (s)</th>
+                <th>Avg Wait (s)</th>
+                <th>P95 Wait (s)</th>
+                <th>Max Wait (s)</th>
+                <th>Avg Excess (s)</th>
+                <th>Total Stops</th>
+                <th>SLA &gt;60s</th>
+                <th>Retries</th>
+                <th>Alloc (ms)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td colspan="11" class="muted center">Click <strong>Run Benchmark</strong> to compare Smart vs SCAN vs FCFS.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="charts-grid">
+        <div class="card">
+          <h3 id="chartTimesTitle">Time Metrics Comparison (seconds, lower is better)</h3>
+          <canvas id="benchTimeChart" class="chart-canvas"></canvas>
+        </div>
+        <div class="card">
+          <h3>Total Elevator Stops (lower is better)</h3>
+          <canvas id="benchStopsChart" class="chart-canvas"></canvas>
+        </div>
+        <div class="card wide">
+          <h3>Wait-Time Distribution Histogram (seconds)</h3>
+          <canvas id="benchHistChart" class="chart-canvas"></canvas>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Markdown Report Output</h3>
+        <pre id="benchMarkdown" class="md-box">Run a benchmark to generate a report snippet.</pre>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

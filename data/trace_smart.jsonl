@@ -1,0 +1,806 @@
+{"type": "META", "building": "Ariel Tower", "seed": 42}
+{"type": "ASSIGN", "time_s": 3.066, "request_id": "R1", "src": 0, "dst": 17, "elevator_id": "E4", "alloc_ms": 0.3704, "rho": 0.0, "hotspots": [], "dedication": {}}
+{"type": "DOOR_OPENING", "time_s": 3.066, "elevator_id": "E4", "floor": 0, "open_time_s": 5.566, "persons": 0}
+{"type": "ASSIGN", "time_s": 3.142, "request_id": "R2", "src": 20, "dst": 0, "elevator_id": "E1", "alloc_ms": 0.2679, "rho": 0.25, "hotspots": [], "dedication": {}}
+{"type": "MOVE", "time_s": 3.142, "elevator_id": "E1", "from_pos": 0.0, "u0": 0.0, "to_floor": 20, "end_time_s": 15.142, "kind": "task", "persons": 0, "motion": {"p0": 0.0, "target": 20, "direction": 1, "duration": 12.0, "phases": [[0.0, 0.0, 0.0, 1.0], [2.0, 2.0, 2.0, 0.0], [10.0, 18.0, 2.0, -1.0]]}}
+{"type": "ASSIGN", "time_s": 4.109, "request_id": "R3", "src": 0, "dst": 1, "elevator_id": "E2", "alloc_ms": 0.2443, "rho": 0.5, "hotspots": [], "dedication": {}}
+{"type": "DOOR_OPENING", "time_s": 4.109, "elevator_id": "E2", "floor": 0, "open_time_s": 6.109, "persons": 0}
+{"type": "ASSIGN", "time_s": 4.868, "request_id": "R4", "src": 0, "dst": 12, "elevator_id": "E4", "alloc_ms": 0.3402, "rho": 0.75, "hotspots": [], "dedication": {}}
+{"type": "DOOR_OPENED", "time_s": 5.566, "elevator_id": "E4", "floor": 0, "alighted": [], "boarded": ["R1", "R4"], "denied": [], "persons": 2, "load_kg": 150.0}
+{"type": "DOOR_OPENED", "time_s": 6.109, "elevator_id": "E2", "floor": 0, "alighted": [], "boarded": ["R3"], "denied": [], "persons": 1, "load_kg": 75.0}
+{"type": "ASSIGN", "time_s": 8.877, "request_id": "R5", "src": 19, "dst": 4, "elevator_id": "E2", "alloc_ms": 0.2468, "rho": 0.75, "hotspots": [], "dedication": {}}
+{"type": "DOOR_CLOSED", "time_s": 9.2645, "elevator_id": "E2", "floor": 0, "persons": 1}
+{"type": "MOVE", "time_s": 9.2645, "elevator_id": "E2", "from_pos": 0.0, "u0": 0.0, "to_floor": 1, "end_time_s": 11.2645, "kind": "task", "persons": 1, "motion": {"p0": 0.0, "target": 1, "direction": 1, "duration": 2.0, "phases": [[0.0, 0.0, 0.0, 1.0], [1.0, 0.5, 1.0, -1.0]]}}
+{"type": "DOOR_CLOSED", "time_s": 9.9709, "elevator_id": "E4", "floor": 0, "persons": 2}
+{"type": "MOVE", "time_s": 9.9709, "elevator_id": "E4", "from_pos": 0.0, "u0": 0.0, "to_floor": 12, "end_time_s": 16.4709, "kind": "task", "persons": 2, "motion": {"p0": 0.0, "target": 12, "direction": 1, "duration": 6.5, "phases": [[0.0, 0.0, 0.0, 1.2], [2.5, 3.75, 3.0, 0.0], [4.0, 8.25, 3.0, -1.2]]}}
+{"type": "DOOR_OPENING", "time_s": 11.2645, "elevator_id": "E2", "floor": 1, "open_time_s": 13.2645, "persons": 1}
+{"type": "ASSIGN", "time_s": 12.271, "request_id": "R6", "src": 4, "dst": 17, "elevator_id": "E2", "alloc_ms": 0.2588, "rho": 0.75, "hotspots": [], "dedication": {}}
+{"type": "DOOR_OPENED", "time_s": 13.2645, "elevator_id": "E2", "floor": 1, "alighted": ["R3"], "boarded": [], "denied": [], "persons": 0, "load_kg": 0.0}
+{"type": "DOOR_OPENING", "time_s": 15.142, "elevator_id": "E1", "floor": 20, "open_time_s": 17.142, "persons": 0}
+{"type": "DOOR_OPENING", "time_s": 16.4709, "elevator_id": "E4", "floor": 12, "open_time_s": 18.9709, "persons": 2}
+{"type": "DOOR_CLOSED", "time_s": 16.7453, "elevator_id": "E2", "floor": 1, "persons": 0}
+{"type": "STATE_SYNC", "time_s": 16.7453, "elevator_id": "E2", "reason": "drift", "floor": 1, "queue": [4, 17, 19, 4], "persons": 0, "door_status": null}
+{"type": "MOVE", "time_s": 16.7453, "elevator_id": "E2", "from_pos": 1.0, "u0": 0.0, "to_floor": 4, "end_time_s": 20.2094, "kind": "task", "persons": 0, "motion": {"p0": 1.0, "target": 4, "direction": 1, "duration": 3.4641016151377544, "phases": [[0.0, 0.0, 0.0, 1.0], [1.7320508075688772, 1.4999999999999998, 1.7320508075688772, -1.0]]}}
+{"type": "DOOR_OPENED", "time_s": 17.142, "elevator_id": "E1", "floor": 20, "alighted": [], "boarded": ["R2"], "denied": [], "persons": 1, "load_kg": 75.0}
+{"type": "ASSIGN", "time_s": 18.965, "request_id": "R7", "src": 0, "dst": 19, "elevator_id": "E1", "alloc_ms": 0.4011, "rho": 0.75, "hotspots": [[0, 5, 0.714]], "dedication": {"E3": 0, "E2": 0}}
+{"type": "DOOR_OPENED", "time_s": 18.9709, "elevator_id": "E4", "floor": 12, "alighted": ["R4"], "boarded": [], "denied": [], "persons": 1, "load_kg": 75.0}
+{"type": "ASSIGN", "time_s": 19.239, "request_id": "R8", "src": 3, "dst": 0, "elevator_id": "E3", "alloc_ms": 0.3709, "rho": 0.75, "hotspots": [[0, 6, 0.75]], "dedication": {"E3": 0, "E2": 0, "E4": 0}}
+{"type": "MOVE", "time_s": 19.239, "elevator_id": "E3", "from_pos": -2.0, "u0": 0.0, "to_floor": 3, "end_time_s": 24.4473, "kind": "task", "persons": 0, "motion": {"p0": -2.0, "target": 3, "direction": 1, "duration": 5.208333333333333, "phases": [[0.0, 0.0, 0.0, 0.8], [1.875, 1.40625, 1.5, 0.0], [3.333333333333333, 3.59375, 1.5, -0.8]]}}
+{"type": "DOOR_OPENING", "time_s": 20.2094, "elevator_id": "E2", "floor": 4, "open_time_s": 22.2094, "persons": 0}
+{"type": "DOOR_CLOSED", "time_s": 20.291, "elevator_id": "E1", "floor": 20, "persons": 1}
+{"type": "MOVE", "time_s": 20.291, "elevator_id": "E1", "from_pos": 20.0, "u0": 0.0, "to_floor": 0, "end_time_s": 32.291, "kind": "task", "persons": 1, "motion": {"p0": 20.0, "target": 0, "direction": -1, "duration": 12.0, "phases": [[0.0, 0.0, 0.0, 1.0], [2.0, 2.0, 2.0, 0.0], [10.0, 18.0, 2.0, -1.0]]}}
+{"type": "ASSIGN", "time_s": 20.886, "request_id": "R9", "src": -2, "dst": 4, "elevator_id": "E1", "alloc_ms": 0.4251, "rho": 1.0, "hotspots": [[0, 6, 0.667]], "dedication": {"E3": 0, "E2": 0}}
+{"type": "ASSIGN", "time_s": 20.977, "request_id": "R10", "src": 18, "dst": 0, "elevator_id": "E4", "alloc_ms": 0.4394, "rho": 1.0, "hotspots": [[0, 7, 0.7]], "dedication": {"E3": 0, "E2": 0}}
+{"type": "ASSIGN", "time_s": 21.718, "request_id": "R11", "src": 2, "dst": 1, "elevator_id": "E1", "alloc_ms": 0.4469, "rho": 1.0, "hotspots": [[0, 7, 0.636]], "dedication": {"E3": 0, "E2": 0}}
+{"type": "MOVE", "time_s": 21.718, "elevator_id": "E1", "from_pos": 18.9818, "u0": -1.427, "to_floor": 2, "end_time_s": 31.291, "kind": "task", "persons": 1, "motion": {"p0": 18.981785106993204, "target": 2, "direction": -1, "duration": 9.572964686486845, "phases": [[0.0, 0.0, 1.427035313513155, 1.0], [0.572964686486845, 0.9817851069932055, 2.0, 0.0], [7.572964686486844, 14.981785106993204, 2.0, -1.0]]}}
+{"type": "DOOR_CLOSED", "time_s": 22.0217, "elevator_id": "E4", "floor": 12, "persons": 1}
+{"type": "STATE_SYNC", "time_s": 22.0217, "elevator_id": "E4", "reason": "drift", "floor": 12, "queue": [17, 18, 0], "persons": 1, "door_status": null}
+{"type": "MOVE", "time_s": 22.0217, "elevator_id": "E4", "from_pos": 12.0, "u0": 0.0, "to_floor": 17, "end_time_s": 26.1042, "kind": "task", "persons": 1, "motion": {"p0": 12.0, "target": 17, "direction": 1, "duration": 4.08248290463863, "phases": [[0.0, 0.0, 0.0, 1.2], [2.041241452319315, 2.4999999999999996, 2.449489742783178, -1.2]]}}
+{"type": "DOOR_OPENED", "time_s": 22.2094, "elevator_id": "E2", "floor": 4, "alighted": [], "boarded": ["R6"], "denied": [], "persons": 1, "load_kg": 75.0}
+{"type": "ASSIGN", "time_s": 23.834, "request_id": "R12", "src": -1, "dst": 14, "elevator_id": "E1", "alloc_ms": 0.8033, "rho": 1.0, "hotspots": [[0, 7, 0.583]], "dedication": {"E3": 0, "E2": 0}}
+{"type": "ASSIGN", "time_s": 23.915, "request_id": "R13", "src": 0, "dst": 17, "elevator_id": "E4", "alloc_ms": 0.5773, "rho": 1.0, "hotspots": [[0, 8, 0.615]], "dedication": {"E3": 0, "E2": 0}}
+{"type": "DOOR_OPENING", "time_s": 24.4473, "elevator_id": "E3", "floor": 3, "open_time_s": 25.9473, "persons": 0}
+{"type": "ASSIGN", "time_s": 24.581, "request_id": "R14", "src": 9, "dst": 5, "elevator_id": "E3", "alloc_ms": 0.5455, "rho": 1.0, "hotspots": [[0, 8, 0.571]], "dedication": {"E3": 0, "E2": 0}}
+{"type": "DOOR_CLOSED", "time_s": 25.5423, "elevator_id": "E2", "floor": 4, "persons": 1}
+{"type": "MOVE", "time_s": 25.5423, "elevator_id": "E2", "from_pos": 4.0, "u0": 0.0, "to_floor": 17, "end_time_s": 34.0423, "kind": "task", "persons": 1, "motion": {"p0": 4.0, "target": 17, "direction": 1, "duration": 8.5, "phases": [[0.0, 0.0, 0.0, 1.0], [2.0, 2.0, 2.0, 0.0], [6.5, 11.0, 2.0, -1.0]]}}
+{"type": "DOOR_OPENED", "time_s": 25.9473, "elevator_id": "E3", "floor": 3, "alighted": [], "boarded": [], "denied": [], "persons": 0, "load_kg": 0.0}
+{"type": "DOOR_OPENING", "time_s": 26.1042, "elevator_id": "E4", "floor": 17, "open_time_s": 28.6042, "persons": 1}
+{"type": "DOOR_CLOSED", "time_s": 27.4473, "elevator_id": "E3", "floor": 3, "persons": 0}
+{"type": "MOVE", "time_s": 27.4473, "elevator_id": "E3", "from_pos": 3.0, "u0": 0.0, "to_floor": 9, "end_time_s": 33.3223, "kind": "task", "persons": 0, "motion": {"p0": 3.0, "target": 9, "direction": 1, "duration": 5.875, "phases": [[0.0, 0.0, 0.0, 0.8], [1.875, 1.40625, 1.5, 0.0], [4.0, 4.59375, 1.5, -0.8]]}}
+{"type": "ASSIGN", "time_s": 27.736, "request_id": "R15", "src": 18, "dst": 0, "elevator_id": "E4", "alloc_ms": 0.6077, "rho": 1.0, "hotspots": [[0, 9, 0.6]], "dedication": {"E3": 0, "E2": 0}}
+{"type": "DOOR_OPENED", "time_s": 28.6042, "elevator_id": "E4", "floor": 17, "alighted": ["R1"], "boarded": [], "denied": [], "persons": 0, "load_kg": 0.0}
+{"type": "ASSIGN", "time_s": 30.102, "request_id": "R16", "src": -2, "dst": 12, "elevator_id": "E1", "alloc_ms": 0.5008, "rho": 1.0, "hotspots": [[0, 9, 0.562]], "dedication": {"E3": 0, "E2": 0}}
+{"type": "ASSIGN", "time_s": 30.851, "request_id": "R17", "src": -1, "dst": 4, "elevator_id": "E1", "alloc_ms": 0.6089, "rho": 1.0, "hotspots": [[0, 9, 0.529]], "dedication": {"E3": 0, "E2": 0}}
+{"type": "DOOR_OPENING", "time_s": 31.291, "elevator_id": "E1", "floor": 2, "open_time_s": 33.291, "persons": 1}
+{"type": "DOOR_CLOSED", "time_s": 32.024, "elevator_id": "E4", "floor": 17, "persons": 0}
+{"type": "MOVE", "time_s": 32.024, "elevator_id": "E4", "from_pos": 17.0, "u0": 0.0, "to_floor": 18, "end_time_s": 33.8497, "kind": "task", "persons": 0, "motion": {"p0": 17.0, "target": 18, "direction": 1, "duration": 1.8257418583505536, "phases": [[0.0, 0.0, 0.0, 1.2], [0.9128709291752768, 0.4999999999999999, 1.0954451150103321, -1.2]]}}
+{"type": "DOOR_OPENED", "time_s": 33.291, "elevator_id": "E1", "floor": 2, "alighted": [], "boarded": ["R11"], "denied": [], "persons": 2, "load_kg": 150.0}
+{"type": "DOOR_OPENING", "time_s": 33.3223, "elevator_id": "E3", "floor": 9, "open_time_s": 34.8223, "persons": 0}
+{"type": "ASSIGN", "time_s": 33.526, "request_id": "R18", "src": 20, "dst": -1, "elevator_id": "E2", "alloc_ms": 0.5105, "rho": 1.0, "hotspots": [[0, 9, 0.5]], "dedication": {"E3": 0, "E2": 0}}
+{"type": "DOOR_OPENING", "time_s": 33.8497, "elevator_id": "E4", "floor": 18, "open_time_s": 36.3497, "persons": 0}
+{"type": "DOOR_OPENING", "time_s": 34.0423, "elevator_id": "E2", "floor": 17, "open_time_s": 36.0423, "persons": 1}
+{"type": "DOOR_OPENED", "time_s": 34.8223, "elevator_id": "E3", "floor": 9, "alighted": [], "boarded": ["R14"], "denied": [], "persons": 1, "load_kg": 75.0}
+{"type": "DOOR_OPENED", "time_s": 36.0423, "elevator_id": "E2", "floor": 17, "alighted": ["R6"], "boarded": [], "denied": [], "persons": 0, "load_kg": 0.0}
+{"type": "DOOR_OPENED", "time_s": 36.3497, "elevator_id": "E4", "floor": 18, "alighted": [], "boarded": ["R10", "R15"], "denied": [], "persons": 2, "load_kg": 150.0}
+{"type": "DOOR_CLOSED", "time_s": 36.4042, "elevator_id": "E1", "floor": 2, "persons": 2}
+{"type": "MOVE", "time_s": 36.4042, "elevator_id": "E1", "from_pos": 2.0, "u0": 0.0, "to_floor": 1, "end_time_s": 38.4042, "kind": "task", "persons": 2, "motion": {"p0": 2.0, "target": 1, "direction": -1, "duration": 2.0, "phases": [[0.0, 0.0, 0.0, 1.0], [1.0, 0.5, 1.0, -1.0]]}}
+{"type": "DOOR_CLOSED", "time_s": 37.5687, "elevator_id": "E3", "floor": 9, "persons": 1}
+{"type": "MOVE", "time_s": 37.5687, "elevator_id": "E3", "from_pos": 9.0, "u0": 0.0, "to_floor": 5, "end_time_s": 42.1104, "kind": "task", "persons": 1, "motion": {"p0": 9.0, "target": 5, "direction": -1, "duration": 4.541666666666666, "phases": [[0.0, 0.0, 0.0, 0.8], [1.875, 1.40625, 1.5, 0.0], [2.6666666666666665, 2.59375, 1.5, -0.8]]}}
+{"type": "DOOR_OPENING", "time_s": 38.4042, "elevator_id": "E1", "floor": 1, "open_time_s": 40.4042, "persons": 2}
+{"type": "ASSIGN", "time_s": 38.508, "request_id": "R19", "src": 0, "dst": 17, "elevator_id": "E4", "alloc_ms": 0.6354, "rho": 1.0, "hotspots": [[0, 10, 0.526]], "dedication": {"E3": 0, "E2": 0}}
+{"type": "ASSIGN", "time_s": 38.528, "request_id": "R20", "src": 0, "dst": 8, "elevator_id": "E3", "alloc_ms": 0.5682, "rho": 1.0, "hotspots": [[0, 11, 0.55]], "dedication": {"E3": 0, "E2": 0}}
+{"type": "DOOR_CLOSED", "time_s": 39.3352, "elevator_id": "E2", "floor": 17, "persons": 0}
+{"type": "MOVE", "time_s": 39.3352, "elevator_id": "E2", "from_pos": 17.0, "u0": 0.0, "to_floor": 20, "end_time_s": 42.7993, "kind": "task", "persons": 0, "motion": {"p0": 17.0, "target": 20, "direction": 1, "duration": 3.4641016151377544, "phases": [[0.0, 0.0, 0.0, 1.0], [1.7320508075688772, 1.4999999999999998, 1.7320508075688772, -1.0]]}}
+{"type": "DOOR_OPENED", "time_s": 40.4042, "elevator_id": "E1", "floor": 1, "alighted": ["R11"], "boarded": [], "denied": [], "persons": 1, "load_kg": 75.0}
+{"type": "DOOR_CLOSED", "time_s": 41.3958, "elevator_id": "E4", "floor": 18, "persons": 2}
+{"type": "STATE_SYNC", "time_s": 41.3958, "elevator_id": "E4", "reason": "drift", "floor": 18, "queue": [0, 17], "persons": 2, "door_status": null}
+{"type": "MOVE", "time_s": 41.3958, "elevator_id": "E4", "from_pos": 18.0, "u0": 0.0, "to_floor": 0, "end_time_s": 49.8958, "kind": "task", "persons": 2, "motion": {"p0": 18.0, "target": 0, "direction": -1, "duration": 8.5, "phases": [[0.0, 0.0, 0.0, 1.2], [2.5, 3.75, 3.0, 0.0], [6.0, 14.25, 3.0, -1.2]]}}
+{"type": "DOOR_OPENING", "time_s": 42.1104, "elevator_id": "E3", "floor": 5, "open_time_s": 43.6104, "persons": 1}
+{"type": "DOOR_OPENING", "time_s": 42.7993, "elevator_id": "E2", "floor": 20, "open_time_s": 44.7993, "persons": 0}
+{"type": "ASSIGN", "time_s": 43.454, "request_id": "R21", "src": 0, "dst": 11, "elevator_id": "E4", "alloc_ms": 0.5628, "rho": 1.0, "hotspots": [[0, 12, 0.571]], "dedication": {"E3": 0, "E2": 0}}
+{"type": "DOOR_OPENED", "time_s": 43.6104, "elevator_id": "E3", "floor": 5, "alighted": ["R14"], "boarded": [], "denied": [], "persons": 0, "load_kg": 0.0}
+{"type": "DOOR_CLOSED", "time_s": 43.6484, "elevator_id": "E1", "floor": 1, "persons": 1}
+{"type": "MOVE", "time_s": 43.6484, "elevator_id": "E1", "from_pos": 1.0, "u0": 0.0, "to_floor": 0, "end_time_s": 45.6484, "kind": "task", "persons": 1, "motion": {"p0": 1.0, "target": 0, "direction": -1, "duration": 2.0, "phases": [[0.0, 0.0, 0.0, 1.0], [1.0, 0.5, 1.0, -1.0]]}}
+{"type": "DOOR_OPENED", "time_s": 44.7993, "elevator_id": "E2", "floor": 20, "alighted": [], "boarded": ["R18"], "denied": [], "persons": 1, "load_kg": 75.0}
+{"type": "DOOR_OPENING", "time_s": 45.6484, "elevator_id": "E1", "floor": 0, "open_time_s": 47.6484, "persons": 1}
+{"type": "DOOR_CLOSED", "time_s": 46.015, "elevator_id": "E3", "floor": 5, "persons": 0}
+{"type": "STATE_SYNC", "time_s": 46.015, "elevator_id": "E3", "reason": "drift", "floor": 5, "queue": [3, 0, 8], "persons": 0, "door_status": null}
+{"type": "MOVE", "time_s": 46.015, "elevator_id": "E3", "from_pos": 5.0, "u0": 0.0, "to_floor": 3, "end_time_s": 49.1773, "kind": "task", "persons": 0, "motion": {"p0": 5.0, "target": 3, "direction": -1, "duration": 3.162277660168379, "phases": [[0.0, 0.0, 0.0, 0.8], [1.5811388300841895, 1.0, 1.2649110640673518, -0.8]]}}
+{"type": "ASSIGN", "time_s": 47.054, "request_id": "R22", "src": 0, "dst": 18, "elevator_id": "E4", "alloc_ms": 0.591, "rho": 1.0, "hotspots": [[0, 13, 0.591]], "dedication": {"E3": 0, "E2": 0}}
+{"type": "DOOR_CLOSED", "time_s": 47.5935, "elevator_id": "E2", "floor": 20, "persons": 1}
+{"type": "STATE_SYNC", "time_s": 47.5935, "elevator_id": "E2", "reason": "drift", "floor": 20, "queue": [19, 4, -1], "persons": 1, "door_status": null}
+{"type": "MOVE", "time_s": 47.5935, "elevator_id": "E2", "from_pos": 20.0, "u0": 0.0, "to_floor": 19, "end_time_s": 49.5935, "kind": "task", "persons": 1, "motion": {"p0": 20.0, "target": 19, "direction": -1, "duration": 2.0, "phases": [[0.0, 0.0, 0.0, 1.0], [1.0, 0.5, 1.0, -1.0]]}}
+{"type": "DOOR_OPENED", "time_s": 47.6484, "elevator_id": "E1", "floor": 0, "alighted": ["R2"], "boarded": [], "denied": [], "persons": 0, "load_kg": 0.0}
+{"type": "ASSIGN", "time_s": 48.305, "request_id": "R23", "src": 0, "dst": 8, "elevator_id": "E3", "alloc_ms": 0.5211, "rho": 1.0, "hotspots": [[0, 14, 0.609]], "dedication": {"E3": 0, "E2": 0}}
+{"type": "ASSIGN", "time_s": 48.812, "request_id": "R24", "src": 0, "dst": 2, "elevator_id": "E3", "alloc_ms": 0.489, "rho": 1.0, "hotspots": [[0, 15, 0.625]], "dedication": {"E3": 0, "E2": 0}}
+{"type": "DOOR_OPENING", "time_s": 49.1773, "elevator_id": "E3", "floor": 3, "open_time_s": 50.6773, "persons": 0}
+{"type": "DOOR_OPENING", "time_s": 49.5935, "elevator_id": "E2", "floor": 19, "open_time_s": 51.5935, "persons": 1}
+{"type": "DOOR_OPENING", "time_s": 49.8958, "elevator_id": "E4", "floor": 0, "open_time_s": 52.3958, "persons": 2}
+{"type": "DOOR_OPENED", "time_s": 50.6773, "elevator_id": "E3", "floor": 3, "alighted": [], "boarded": ["R8"], "denied": [], "persons": 1, "load_kg": 75.0}
+{"type": "DOOR_CLOSED", "time_s": 50.9469, "elevator_id": "E1", "floor": 0, "persons": 0}
+{"type": "MOVE", "time_s": 50.9469, "elevator_id": "E1", "from_pos": 0.0, "u0": 0.0, "to_floor": -2, "end_time_s": 53.7753, "kind": "task", "persons": 0, "motion": {"p0": 0.0, "target": -2, "direction": -1, "duration": 2.8284271247461903, "phases": [[0.0, 0.0, 0.0, 1.0], [1.4142135623730951, 1.0000000000000002, 1.4142135623730951, -1.0]]}}
+{"type": "DOOR_OPENED", "time_s": 51.5935, "elevator_id": "E2", "floor": 19, "alighted": [], "boarded": ["R5"], "denied": [], "persons": 2, "load_kg": 150.0}
+{"type": "DOOR_OPENED", "time_s": 52.3958, "elevator_id": "E4", "floor": 0, "alighted": ["R10", "R15"], "boarded": ["R13", "R19", "R21", "R22"], "denied": [], "persons": 4, "load_kg": 300.0}
+{"type": "DOOR_OPENING", "time_s": 53.7753, "elevator_id": "E1", "floor": -2, "open_time_s": 55.7753, "persons": 0}
+{"type": "DOOR_CLOSED", "time_s": 53.9017, "elevator_id": "E3", "floor": 3, "persons": 1}
+{"type": "STATE_SYNC", "time_s": 53.9017, "elevator_id": "E3", "reason": "drift", "floor": 3, "queue": [0, 2, 8], "persons": 1, "door_status": null}
+{"type": "MOVE", "time_s": 53.9017, "elevator_id": "E3", "from_pos": 3.0, "u0": 0.0, "to_floor": 0, "end_time_s": 57.7767, "kind": "task", "persons": 1, "motion": {"p0": 3.0, "target": 0, "direction": -1, "duration": 3.875, "phases": [[0.0, 0.0, 0.0, 0.8], [1.875, 1.40625, 1.5, 0.0], [2.0, 1.59375, 1.5, -0.8]]}}
+{"type": "DOOR_CLOSED", "time_s": 54.8101, "elevator_id": "E2", "floor": 19, "persons": 2}
+{"type": "MOVE", "time_s": 54.8101, "elevator_id": "E2", "from_pos": 19.0, "u0": 0.0, "to_floor": 4, "end_time_s": 64.3101, "kind": "task", "persons": 2, "motion": {"p0": 19.0, "target": 4, "direction": -1, "duration": 9.5, "phases": [[0.0, 0.0, 0.0, 1.0], [2.0, 2.0, 2.0, 0.0], [7.5, 13.0, 2.0, -1.0]]}}
+{"type": "DOOR_OPENED", "time_s": 55.7753, "elevator_id": "E1", "floor": -2, "alighted": [], "boarded": ["R9", "R16"], "denied": [], "persons": 2, "load_kg": 150.0}
+{"type": "DOOR_OPENING", "time_s": 57.7767, "elevator_id": "E3", "floor": 0, "open_time_s": 59.2767, "persons": 1}
+{"type": "ASSIGN", "time_s": 58.285, "request_id": "R25", "src": 0, "dst": 2, "elevator_id": "E3", "alloc_ms": 0.4513, "rho": 1.0, "hotspots": [[0, 16, 0.64]], "dedication": {"E3": 0, "E2": 0}}
+{"type": "DOOR_OPENED", "time_s": 59.2767, "elevator_id": "E3", "floor": 0, "alighted": ["R8"], "boarded": ["R20", "R23", "R24", "R25"], "denied": [], "persons": 4, "load_kg": 300.0}
+{"type": "ASSIGN", "time_s": 59.519, "request_id": "R26", "src": -1, "dst": 15, "elevator_id": "E1", "alloc_ms": 0.3179, "rho": 1.0, "hotspots": [[0, 16, 0.615]], "dedication": {"E3": 0, "E2": 0}}
+{"type": "ASSIGN", "time_s": 59.811, "request_id": "R27", "src": 0, "dst": 9, "elevator_id": "E2", "alloc_ms": 0.3786, "rho": 1.0, "hotspots": [[0, 17, 0.63]], "dedication": {"E3": 0, "E2": 0}}
+{"type": "ASSIGN", "time_s": 60.117, "request_id": "R28", "src": -2, "dst": 13, "elevator_id": "E2", "alloc_ms": 0.356, "rho": 1.0, "hotspots": [[0, 17, 0.607]], "dedication": {"E3": 0, "E2": 0}}
+{"type": "DOOR_CLOSED", "time_s": 60.2297, "elevator_id": "E1", "floor": -2, "persons": 2}
+{"type": "MOVE", "time_s": 60.2297, "elevator_id": "E1", "from_pos": -2.0, "u0": 0.0, "to_floor": -1, "end_time_s": 62.2297, "kind": "task", "persons": 2, "motion": {"p0": -2.0, "target": -1, "direction": 1, "duration": 2.0, "phases": [[0.0, 0.0, 0.0, 1.0], [1.0, 0.5, 1.0, -1.0]]}}
+{"type": "DOOR_CLOSED", "time_s": 60.9028, "elevator_id": "E4", "floor": 0, "persons": 4}
+{"type": "MOVE", "time_s": 60.9028, "elevator_id": "E4", "from_pos": 0.0, "u0": 0.0, "to_floor": 11, "end_time_s": 67.0695, "kind": "task", "persons": 4, "motion": {"p0": 0.0, "target": 11, "direction": 1, "duration": 6.166666666666667, "phases": [[0.0, 0.0, 0.0, 1.2], [2.5, 3.75, 3.0, 0.0], [3.666666666666667, 7.25, 3.0, -1.2]]}}
+{"type": "DOOR_OPENING", "time_s": 62.2297, "elevator_id": "E1", "floor": -1, "open_time_s": 64.2297, "persons": 2}
+{"type": "DOOR_OPENED", "time_s": 64.2297, "elevator_id": "E1", "floor": -1, "alighted": [], "boarded": ["R12", "R17", "R26"], "denied": [], "persons": 5, "load_kg": 375.0}
+{"type": "DOOR_OPENING", "time_s": 64.3101, "elevator_id": "E2", "floor": 4, "open_time_s": 66.3101, "persons": 2}
+{"type": "ASSIGN", "time_s": 65.769, "request_id": "R29", "src": 0, "dst": 19, "elevator_id": "E4", "alloc_ms": 0.447, "rho": 1.0, "hotspots": [[0, 14, 0.56]], "dedication": {"E3": 0, "E2": 0}}
+{"type": "DOOR_OPENED", "time_s": 66.3101, "elevator_id": "E2", "floor": 4, "alighted": ["R5"], "boarded": [], "denied": [], "persons": 1, "load_kg": 75.0}
+{"type": "DOOR_CLOSED", "time_s": 66.3652, "elevator_id": "E3", "floor": 0, "persons": 4}
+{"type": "STATE_SYNC", "time_s": 66.3652, "elevator_id": "E3", "reason": "drift", "floor": 0, "queue": [2, 8], "persons": 4, "door_status": null}
+{"type": "MOVE", "time_s": 66.3652, "elevator_id": "E3", "from_pos": 0.0, "u0": 0.0, "to_floor": 2, "end_time_s": 69.5274, "kind": "task", "persons": 4, "motion": {"p0": 0.0, "target": 2, "direction": 1, "duration": 3.162277660168379, "phases": [[0.0, 0.0, 0.0, 0.8], [1.5811388300841895, 1.0, 1.2649110640673518, -0.8]]}}
+{"type": "DOOR_OPENING", "time_s": 67.0695, "elevator_id": "E4", "floor": 11, "open_time_s": 69.5695, "persons": 4}
+{"type": "DOOR_CLOSED", "time_s": 68.5207, "elevator_id": "E1", "floor": -1, "persons": 5}
+{"type": "STATE_SYNC", "time_s": 68.5207, "elevator_id": "E1", "reason": "drift", "floor": -1, "queue": [0, 4, 12, 14, 15, 19], "persons": 5, "door_status": null}
+{"type": "MOVE", "time_s": 68.5207, "elevator_id": "E1", "from_pos": -1.0, "u0": 0.0, "to_floor": 0, "end_time_s": 70.5207, "kind": "task", "persons": 5, "motion": {"p0": -1.0, "target": 0, "direction": 1, "duration": 2.0, "phases": [[0.0, 0.0, 0.0, 1.0], [1.0, 0.5, 1.0, -1.0]]}}
+{"type": "ASSIGN", "time_s": 68.552, "request_id": "R30", "src": 0, "dst": 8, "elevator_id": "E3", "alloc_ms": 0.4125, "rho": 1.0, "hotspots": [[0, 15, 0.577]], "dedication": {"E3": 0, "E2": 0}}
+{"type": "DOOR_OPENING", "time_s": 69.5274, "elevator_id": "E3", "floor": 2, "open_time_s": 71.0274, "persons": 4}
+{"type": "DOOR_OPENED", "time_s": 69.5695, "elevator_id": "E4", "floor": 11, "alighted": ["R21"], "boarded": [], "denied": [], "persons": 3, "load_kg": 225.0}
+{"type": "DOOR_CLOSED", "time_s": 69.8605, "elevator_id": "E2", "floor": 4, "persons": 1}
+{"type": "STATE_SYNC", "time_s": 69.8605, "elevator_id": "E2", "reason": "drift", "floor": 4, "queue": [-1, -2, 0, 9, 13], "persons": 1, "door_status": null}
+{"type": "MOVE", "time_s": 69.8605, "elevator_id": "E2", "from_pos": 4.0, "u0": 0.0, "to_floor": -1, "end_time_s": 74.3605, "kind": "task", "persons": 1, "motion": {"p0": 4.0, "target": -1, "direction": -1, "duration": 4.5, "phases": [[0.0, 0.0, 0.0, 1.0], [2.0, 2.0, 2.0, 0.0], [2.5, 3.0, 2.0, -1.0]]}}
+{"type": "DOOR_OPENING", "time_s": 70.5207, "elevator_id": "E1", "floor": 0, "open_time_s": 72.5207, "persons": 5}
+{"type": "DOOR_OPENED", "time_s": 71.0274, "elevator_id": "E3", "floor": 2, "alighted": ["R24", "R25"], "boarded": [], "denied": [], "persons": 2, "load_kg": 150.0}
+{"type": "DOOR_OPENED", "time_s": 72.5207, "elevator_id": "E1", "floor": 0, "alighted": [], "boarded": ["R7"], "denied": [], "persons": 6, "load_kg": 450.0}
+{"type": "DOOR_CLOSED", "time_s": 73.2687, "elevator_id": "E4", "floor": 11, "persons": 3}
+{"type": "MOVE", "time_s": 73.2687, "elevator_id": "E4", "from_pos": 11.0, "u0": 0.0, "to_floor": 17, "end_time_s": 77.7409, "kind": "task", "persons": 3, "motion": {"p0": 11.0, "target": 17, "direction": 1, "duration": 4.47213595499958, "phases": [[0.0, 0.0, 0.0, 1.2], [2.23606797749979, 3.0, 2.6832815729997477, -1.2]]}}
+{"type": "ASSIGN", "time_s": 73.498, "request_id": "R31", "src": 18, "dst": 13, "elevator_id": "E4", "alloc_ms": 0.4304, "rho": 1.0, "hotspots": [[0, 15, 0.6]], "dedication": {"E2": 0, "E3": 0}}
+{"type": "DOOR_OPENING", "time_s": 74.3605, "elevator_id": "E2", "floor": -1, "open_time_s": 76.3605, "persons": 1}
+{"type": "DOOR_CLOSED", "time_s": 74.7787, "elevator_id": "E3", "floor": 2, "persons": 2}
+{"type": "MOVE", "time_s": 74.7787, "elevator_id": "E3", "from_pos": 2.0, "u0": 0.0, "to_floor": 8, "end_time_s": 80.6537, "kind": "task", "persons": 2, "motion": {"p0": 2.0, "target": 8, "direction": 1, "duration": 5.875, "phases": [[0.0, 0.0, 0.0, 0.8], [1.875, 1.40625, 1.5, 0.0], [4.0, 4.59375, 1.5, -0.8]]}}
+{"type": "DOOR_CLOSED", "time_s": 75.3198, "elevator_id": "E1", "floor": 0, "persons": 6}
+{"type": "STATE_SYNC", "time_s": 75.3198, "elevator_id": "E1", "reason": "drift", "floor": 0, "queue": [4, 12, 14, 15, 19], "persons": 6, "door_status": null}
+{"type": "MOVE", "time_s": 75.3198, "elevator_id": "E1", "from_pos": 0.0, "u0": 0.0, "to_floor": 4, "end_time_s": 79.3198, "kind": "task", "persons": 6, "motion": {"p0": 0.0, "target": 4, "direction": 1, "duration": 4.0, "phases": [[0.0, 0.0, 0.0, 1.0], [2.0, 2.0, 2.0, -1.0]]}}
+{"type": "DOOR_OPENED", "time_s": 76.3605, "elevator_id": "E2", "floor": -1, "alighted": ["R18"], "boarded": [], "denied": [], "persons": 0, "load_kg": 0.0}
+{"type": "ASSIGN", "time_s": 77.431, "request_id": "R32", "src": 0, "dst": 4, "elevator_id": "E3", "alloc_ms": 0.4, "rho": 1.0, "hotspots": [[0, 16, 0.615]], "dedication": {"E2": 0, "E3": 0}}
+{"type": "DOOR_OPENING", "time_s": 77.7409, "elevator_id": "E4", "floor": 17, "open_time_s": 80.2409, "persons": 3}
+{"type": "DOOR_OPENING", "time_s": 79.3198, "elevator_id": "E1", "floor": 4, "open_time_s": 81.3198, "persons": 6}
+{"type": "DOOR_CLOSED", "time_s": 79.526, "elevator_id": "E2", "floor": -1, "persons": 0}
+{"type": "MOVE", "time_s": 79.526, "elevator_id": "E2", "from_pos": -1.0, "u0": 0.0, "to_floor": -2, "end_time_s": 81.526, "kind": "task", "persons": 0, "motion": {"p0": -1.0, "target": -2, "direction": -1, "duration": 2.0, "phases": [[0.0, 0.0, 0.0, 1.0], [1.0, 0.5, 1.0, -1.0]]}}
+{"type": "ASSIGN", "time_s": 79.74, "request_id": "R33", "src": 0, "dst": 14, "elevator_id": "E2", "alloc_ms": 0.3661, "rho": 1.0, "hotspots": [[0, 15, 0.6]], "dedication": {"E2": 0, "E3": 0}}
+{"type": "DOOR_OPENED", "time_s": 80.2409, "elevator_id": "E4", "floor": 17, "alighted": ["R13", "R19"], "boarded": [], "denied": [], "persons": 1, "load_kg": 75.0}
+{"type": "DOOR_OPENING", "time_s": 80.6537, "elevator_id": "E3", "floor": 8, "open_time_s": 82.1537, "persons": 2}
+{"type": "DOOR_OPENED", "time_s": 81.3198, "elevator_id": "E1", "floor": 4, "alighted": ["R9", "R17"], "boarded": [], "denied": [], "persons": 4, "load_kg": 300.0}
+{"type": "DOOR_OPENING", "time_s": 81.526, "elevator_id": "E2", "floor": -2, "open_time_s": 83.526, "persons": 0}
+{"type": "DOOR_OPENED", "time_s": 82.1537, "elevator_id": "E3", "floor": 8, "alighted": ["R20", "R23"], "boarded": [], "denied": [], "persons": 0, "load_kg": 0.0}
+{"type": "DOOR_OPENED", "time_s": 83.526, "elevator_id": "E2", "floor": -2, "alighted": [], "boarded": ["R28"], "denied": [], "persons": 1, "load_kg": 75.0}
+{"type": "DOOR_CLOSED", "time_s": 84.687, "elevator_id": "E4", "floor": 17, "persons": 1}
+{"type": "MOVE", "time_s": 84.687, "elevator_id": "E4", "from_pos": 17.0, "u0": 0.0, "to_floor": 18, "end_time_s": 86.5128, "kind": "task", "persons": 1, "motion": {"p0": 17.0, "target": 18, "direction": 1, "duration": 1.8257418583505536, "phases": [[0.0, 0.0, 0.0, 1.2], [0.9128709291752768, 0.4999999999999999, 1.0954451150103321, -1.2]]}}
+{"type": "DOOR_CLOSED", "time_s": 86.3026, "elevator_id": "E1", "floor": 4, "persons": 4}
+{"type": "STATE_SYNC", "time_s": 86.3026, "elevator_id": "E1", "reason": "drift", "floor": 4, "queue": [12, 14, 15, 19], "persons": 4, "door_status": null}
+{"type": "MOVE", "time_s": 86.3026, "elevator_id": "E1", "from_pos": 4.0, "u0": 0.0, "to_floor": 12, "end_time_s": 92.3026, "kind": "task", "persons": 4, "motion": {"p0": 4.0, "target": 12, "direction": 1, "duration": 6.0, "phases": [[0.0, 0.0, 0.0, 1.0], [2.0, 2.0, 2.0, 0.0], [4.0, 6.0, 2.0, -1.0]]}}
+{"type": "DOOR_CLOSED", "time_s": 86.4537, "elevator_id": "E3", "floor": 8, "persons": 0}
+{"type": "STATE_SYNC", "time_s": 86.4537, "elevator_id": "E3", "reason": "drift", "floor": 8, "queue": [0, 4, 8], "persons": 0, "door_status": null}
+{"type": "MOVE", "time_s": 86.4537, "elevator_id": "E3", "from_pos": 8.0, "u0": 0.0, "to_floor": 0, "end_time_s": 93.662, "kind": "task", "persons": 0, "motion": {"p0": 8.0, "target": 0, "direction": -1, "duration": 7.208333333333334, "phases": [[0.0, 0.0, 0.0, 0.8], [1.875, 1.40625, 1.5, 0.0], [5.333333333333334, 6.59375, 1.5, -0.8]]}}
+{"type": "DOOR_OPENING", "time_s": 86.5128, "elevator_id": "E4", "floor": 18, "open_time_s": 89.0128, "persons": 1}
+{"type": "DOOR_CLOSED", "time_s": 86.9174, "elevator_id": "E2", "floor": -2, "persons": 1}
+{"type": "MOVE", "time_s": 86.9174, "elevator_id": "E2", "from_pos": -2.0, "u0": 0.0, "to_floor": 0, "end_time_s": 89.7458, "kind": "task", "persons": 1, "motion": {"p0": -2.0, "target": 0, "direction": 1, "duration": 2.8284271247461903, "phases": [[0.0, 0.0, 0.0, 1.0], [1.4142135623730951, 1.0000000000000002, 1.4142135623730951, -1.0]]}}
+{"type": "DOOR_OPENED", "time_s": 89.0128, "elevator_id": "E4", "floor": 18, "alighted": ["R22"], "boarded": ["R31"], "denied": [], "persons": 1, "load_kg": 75.0}
+{"type": "DOOR_OPENING", "time_s": 89.7458, "elevator_id": "E2", "floor": 0, "open_time_s": 91.7458, "persons": 1}
+{"type": "ASSIGN", "time_s": 90.61, "request_id": "R34", "src": 0, "dst": 14, "elevator_id": "E2", "alloc_ms": 0.3358, "rho": 1.0, "hotspots": [[0, 13, 0.722]], "dedication": {"E2": 0, "E3": 0}}
+{"type": "DOOR_OPENED", "time_s": 91.7458, "elevator_id": "E2", "floor": 0, "alighted": [], "boarded": ["R27", "R33", "R34"], "denied": [], "persons": 4, "load_kg": 300.0}
+{"type": "ASSIGN", "time_s": 92.04, "request_id": "R35", "src": 0, "dst": 2, "elevator_id": "E3", "alloc_ms": 0.2922, "rho": 1.0, "hotspots": [[0, 14, 0.778]], "dedication": {"E2": 0, "E3": 0, "E4": 0}}
+{"type": "DOOR_OPENING", "time_s": 92.3026, "elevator_id": "E1", "floor": 12, "open_time_s": 94.3026, "persons": 4}
+{"type": "DOOR_CLOSED", "time_s": 93.1095, "elevator_id": "E4", "floor": 18, "persons": 1}
+{"type": "STATE_SYNC", "time_s": 93.1095, "elevator_id": "E4", "reason": "drift", "floor": 18, "queue": [13, 0, 19], "persons": 1, "door_status": null}
+{"type": "MOVE", "time_s": 93.1095, "elevator_id": "E4", "from_pos": 18.0, "u0": 0.0, "to_floor": 13, "end_time_s": 97.192, "kind": "task", "persons": 1, "motion": {"p0": 18.0, "target": 13, "direction": -1, "duration": 4.08248290463863, "phases": [[0.0, 0.0, 0.0, 1.2], [2.041241452319315, 2.4999999999999996, 2.449489742783178, -1.2]]}}
+{"type": "DOOR_OPENING", "time_s": 93.662, "elevator_id": "E3", "floor": 0, "open_time_s": 95.162, "persons": 0}
+{"type": "DOOR_OPENED", "time_s": 94.3026, "elevator_id": "E1", "floor": 12, "alighted": ["R16"], "boarded": [], "denied": [], "persons": 3, "load_kg": 225.0}
+{"type": "ASSIGN", "time_s": 94.453, "request_id": "R36", "src": -1, "dst": 20, "elevator_id": "E1", "alloc_ms": 0.2087, "rho": 1.0, "hotspots": [[0, 14, 0.778]], "dedication": {"E2": 0, "E3": 0, "E4": 0}}
+{"type": "DOOR_OPENED", "time_s": 95.162, "elevator_id": "E3", "floor": 0, "alighted": [], "boarded": ["R30", "R32", "R35"], "denied": [], "persons": 3, "load_kg": 225.0}
+{"type": "DOOR_OPENING", "time_s": 97.192, "elevator_id": "E4", "floor": 13, "open_time_s": 99.692, "persons": 1}
+{"type": "DOOR_CLOSED", "time_s": 97.2575, "elevator_id": "E2", "floor": 0, "persons": 4}
+{"type": "MOVE", "time_s": 97.2575, "elevator_id": "E2", "from_pos": 0.0, "u0": 0.0, "to_floor": 9, "end_time_s": 103.7575, "kind": "task", "persons": 4, "motion": {"p0": 0.0, "target": 9, "direction": 1, "duration": 6.5, "phases": [[0.0, 0.0, 0.0, 1.0], [2.0, 2.0, 2.0, 0.0], [4.5, 7.0, 2.0, -1.0]]}}
+{"type": "DOOR_CLOSED", "time_s": 98.4369, "elevator_id": "E1", "floor": 12, "persons": 3}
+{"type": "STATE_SYNC", "time_s": 98.4369, "elevator_id": "E1", "reason": "drift", "floor": 12, "queue": [14, 15, 19, -1, 20], "persons": 3, "door_status": null}
+{"type": "MOVE", "time_s": 98.4369, "elevator_id": "E1", "from_pos": 12.0, "u0": 0.0, "to_floor": 14, "end_time_s": 101.2653, "kind": "task", "persons": 3, "motion": {"p0": 12.0, "target": 14, "direction": 1, "duration": 2.8284271247461903, "phases": [[0.0, 0.0, 0.0, 1.0], [1.4142135623730951, 1.0000000000000002, 1.4142135623730951, -1.0]]}}
+{"type": "DOOR_OPENED", "time_s": 99.692, "elevator_id": "E4", "floor": 13, "alighted": ["R31"], "boarded": [], "denied": [], "persons": 0, "load_kg": 0.0}
+{"type": "ASSIGN", "time_s": 99.769, "request_id": "R37", "src": 0, "dst": 13, "elevator_id": "E4", "alloc_ms": 0.3011, "rho": 1.0, "hotspots": [[0, 13, 0.765]], "dedication": {"E3": 0, "E2": 0, "E4": 0}}
+{"type": "DOOR_CLOSED", "time_s": 99.8021, "elevator_id": "E3", "floor": 0, "persons": 3}
+{"type": "STATE_SYNC", "time_s": 99.8021, "elevator_id": "E3", "reason": "drift", "floor": 0, "queue": [2, 4, 8], "persons": 3, "door_status": null}
+{"type": "MOVE", "time_s": 99.8021, "elevator_id": "E3", "from_pos": 0.0, "u0": 0.0, "to_floor": 2, "end_time_s": 102.9644, "kind": "task", "persons": 3, "motion": {"p0": 0.0, "target": 2, "direction": 1, "duration": 3.162277660168379, "phases": [[0.0, 0.0, 0.0, 0.8], [1.5811388300841895, 1.0, 1.2649110640673518, -0.8]]}}
+{"type": "DOOR_OPENING", "time_s": 101.2653, "elevator_id": "E1", "floor": 14, "open_time_s": 103.2653, "persons": 3}
+{"type": "ASSIGN", "time_s": 102.666, "request_id": "R38", "src": -2, "dst": 6, "elevator_id": "E1", "alloc_ms": 0.2765, "rho": 1.0, "hotspots": [[0, 13, 0.722]], "dedication": {"E3": 0, "E2": 0}}
+{"type": "DOOR_OPENING", "time_s": 102.9644, "elevator_id": "E3", "floor": 2, "open_time_s": 104.4644, "persons": 3}
+{"type": "DOOR_OPENED", "time_s": 103.2653, "elevator_id": "E1", "floor": 14, "alighted": ["R12"], "boarded": [], "denied": [], "persons": 2, "load_kg": 150.0}
+{"type": "DOOR_CLOSED", "time_s": 103.6185, "elevator_id": "E4", "floor": 13, "persons": 0}
+{"type": "STATE_SYNC", "time_s": 103.6185, "elevator_id": "E4", "reason": "drift", "floor": 13, "queue": [0, 13, 19], "persons": 0, "door_status": null}
+{"type": "MOVE", "time_s": 103.6185, "elevator_id": "E4", "from_pos": 13.0, "u0": 0.0, "to_floor": 0, "end_time_s": 110.4518, "kind": "task", "persons": 0, "motion": {"p0": 13.0, "target": 0, "direction": -1, "duration": 6.833333333333333, "phases": [[0.0, 0.0, 0.0, 1.2], [2.5, 3.75, 3.0, 0.0], [4.333333333333333, 9.25, 3.0, -1.2]]}}
+{"type": "DOOR_OPENING", "time_s": 103.7575, "elevator_id": "E2", "floor": 9, "open_time_s": 105.7575, "persons": 4}
+{"type": "DOOR_OPENED", "time_s": 104.4644, "elevator_id": "E3", "floor": 2, "alighted": ["R35"], "boarded": [], "denied": [], "persons": 2, "load_kg": 150.0}
+{"type": "DOOR_OPENED", "time_s": 105.7575, "elevator_id": "E2", "floor": 9, "alighted": ["R27"], "boarded": [], "denied": [], "persons": 3, "load_kg": 225.0}
+{"type": "DOOR_CLOSED", "time_s": 106.6676, "elevator_id": "E1", "floor": 14, "persons": 2}
+{"type": "MOVE", "time_s": 106.6676, "elevator_id": "E1", "from_pos": 14.0, "u0": 0.0, "to_floor": 15, "end_time_s": 108.6676, "kind": "task", "persons": 2, "motion": {"p0": 14.0, "target": 15, "direction": 1, "duration": 2.0, "phases": [[0.0, 0.0, 0.0, 1.0], [1.0, 0.5, 1.0, -1.0]]}}
+{"type": "DOOR_CLOSED", "time_s": 107.4987, "elevator_id": "E3", "floor": 2, "persons": 2}
+{"type": "STATE_SYNC", "time_s": 107.4987, "elevator_id": "E3", "reason": "drift", "floor": 2, "queue": [4, 8], "persons": 2, "door_status": null}
+{"type": "MOVE", "time_s": 107.4987, "elevator_id": "E3", "from_pos": 2.0, "u0": 0.0, "to_floor": 4, "end_time_s": 110.661, "kind": "task", "persons": 2, "motion": {"p0": 2.0, "target": 4, "direction": 1, "duration": 3.162277660168379, "phases": [[0.0, 0.0, 0.0, 0.8], [1.5811388300841895, 1.0, 1.2649110640673518, -0.8]]}}
+{"type": "ASSIGN", "time_s": 108.612, "request_id": "R39", "src": 0, "dst": 7, "elevator_id": "E3", "alloc_ms": 0.2881, "rho": 1.0, "hotspots": [[0, 11, 0.688]], "dedication": {"E3": 0, "E2": 0}}
+{"type": "DOOR_OPENING", "time_s": 108.6676, "elevator_id": "E1", "floor": 15, "open_time_s": 110.6676, "persons": 2}
+{"type": "DOOR_CLOSED", "time_s": 109.5281, "elevator_id": "E2", "floor": 9, "persons": 3}
+{"type": "STATE_SYNC", "time_s": 109.5281, "elevator_id": "E2", "reason": "drift", "floor": 9, "queue": [13, 14], "persons": 3, "door_status": null}
+{"type": "MOVE", "time_s": 109.5281, "elevator_id": "E2", "from_pos": 9.0, "u0": 0.0, "to_floor": 13, "end_time_s": 113.5281, "kind": "task", "persons": 3, "motion": {"p0": 9.0, "target": 13, "direction": 1, "duration": 4.0, "phases": [[0.0, 0.0, 0.0, 1.0], [2.0, 2.0, 2.0, -1.0]]}}
+{"type": "DOOR_OPENING", "time_s": 110.4518, "elevator_id": "E4", "floor": 0, "open_time_s": 112.9518, "persons": 0}
+{"type": "DOOR_OPENING", "time_s": 110.661, "elevator_id": "E3", "floor": 4, "open_time_s": 112.161, "persons": 2}
+{"type": "DOOR_OPENED", "time_s": 110.6676, "elevator_id": "E1", "floor": 15, "alighted": ["R26"], "boarded": [], "denied": [], "persons": 1, "load_kg": 75.0}
+{"type": "ASSIGN", "time_s": 111.201, "request_id": "R40", "src": 0, "dst": 5, "elevator_id": "E3", "alloc_ms": 0.2631, "rho": 1.0, "hotspots": [[0, 11, 0.688]], "dedication": {"E3": 0, "E2": 0}}
+{"type": "DOOR_OPENED", "time_s": 112.161, "elevator_id": "E3", "floor": 4, "alighted": ["R32"], "boarded": [], "denied": [], "persons": 1, "load_kg": 75.0}
+{"type": "DOOR_OPENED", "time_s": 112.9518, "elevator_id": "E4", "floor": 0, "alighted": [], "boarded": ["R29", "R37"], "denied": [], "persons": 2, "load_kg": 150.0}
+{"type": "DOOR_OPENING", "time_s": 113.5281, "elevator_id": "E2", "floor": 13, "open_time_s": 115.5281, "persons": 3}
+{"type": "DOOR_CLOSED", "time_s": 113.83, "elevator_id": "E1", "floor": 15, "persons": 1}
+{"type": "MOVE", "time_s": 113.83, "elevator_id": "E1", "from_pos": 15.0, "u0": 0.0, "to_floor": 19, "end_time_s": 117.83, "kind": "task", "persons": 1, "motion": {"p0": 15.0, "target": 19, "direction": 1, "duration": 4.0, "phases": [[0.0, 0.0, 0.0, 1.0], [2.0, 2.0, 2.0, -1.0]]}}
+{"type": "DOOR_CLOSED", "time_s": 114.2918, "elevator_id": "E3", "floor": 4, "persons": 1}
+{"type": "STATE_SYNC", "time_s": 114.2918, "elevator_id": "E3", "reason": "drift", "floor": 4, "queue": [8, 0, 5, 7], "persons": 1, "door_status": null}
+{"type": "MOVE", "time_s": 114.2918, "elevator_id": "E3", "from_pos": 4.0, "u0": 0.0, "to_floor": 8, "end_time_s": 118.8335, "kind": "task", "persons": 1, "motion": {"p0": 4.0, "target": 8, "direction": 1, "duration": 4.541666666666666, "phases": [[0.0, 0.0, 0.0, 0.8], [1.875, 1.40625, 1.5, 0.0], [2.6666666666666665, 2.59375, 1.5, -0.8]]}}
+{"type": "ASSIGN", "time_s": 114.866, "request_id": "R41", "src": 0, "dst": 9, "elevator_id": "E2", "alloc_ms": 0.274, "rho": 1.0, "hotspots": [[0, 12, 0.706]], "dedication": {"E3": 0, "E2": 0}}
+{"type": "ASSIGN", "time_s": 115.007, "request_id": "R42", "src": 0, "dst": 3, "elevator_id": "E2", "alloc_ms": 0.2688, "rho": 1.0, "hotspots": [[0, 13, 0.722]], "dedication": {"E3": 0, "E2": 0}}
+{"type": "DOOR_OPENED", "time_s": 115.5281, "elevator_id": "E2", "floor": 13, "alighted": ["R28"], "boarded": [], "denied": [], "persons": 2, "load_kg": 150.0}
+{"type": "ASSIGN", "time_s": 115.784, "request_id": "R43", "src": 0, "dst": 18, "elevator_id": "E4", "alloc_ms": 0.2523, "rho": 1.0, "hotspots": [[0, 14, 0.737]], "dedication": {"E3": 0, "E2": 0}}
+{"type": "ASSIGN", "time_s": 116.811, "request_id": "R44", "src": 0, "dst": 18, "elevator_id": "E4", "alloc_ms": 0.2547, "rho": 1.0, "hotspots": [[0, 15, 0.75]], "dedication": {"E3": 0, "E2": 0, "E4": 0}}
+{"type": "ASSIGN", "time_s": 117.061, "request_id": "R45", "src": 1, "dst": 5, "elevator_id": "E2", "alloc_ms": 0.2781, "rho": 1.0, "hotspots": [[0, 15, 0.714]], "dedication": {"E4": 0, "E3": 0}}
+{"type": "DOOR_CLOSED", "time_s": 117.5781, "elevator_id": "E4", "floor": 0, "persons": 2}
+{"type": "DOOR_OPENING", "time_s": 117.5781, "elevator_id": "E4", "floor": 0, "open_time_s": 120.0781, "persons": 2}
+{"type": "DOOR_OPENING", "time_s": 117.83, "elevator_id": "E1", "floor": 19, "open_time_s": 119.83, "persons": 1}
+{"type": "ASSIGN", "time_s": 117.857, "request_id": "R46", "src": 8, "dst": 0, "elevator_id": "E3", "alloc_ms": 0.2825, "rho": 1.0, "hotspots": [[0, 16, 0.727]], "dedication": {"E4": 0, "E3": 0}}
+{"type": "DOOR_CLOSED", "time_s": 118.1506, "elevator_id": "E2", "floor": 13, "persons": 2}
+{"type": "STATE_SYNC", "time_s": 118.1506, "elevator_id": "E2", "reason": "drift", "floor": 13, "queue": [14, 0, 1, 3, 5, 9], "persons": 2, "door_status": null}
+{"type": "MOVE", "time_s": 118.1506, "elevator_id": "E2", "from_pos": 13.0, "u0": 0.0, "to_floor": 14, "end_time_s": 120.1506, "kind": "task", "persons": 2, "motion": {"p0": 13.0, "target": 14, "direction": 1, "duration": 2.0, "phases": [[0.0, 0.0, 0.0, 1.0], [1.0, 0.5, 1.0, -1.0]]}}
+{"type": "ASSIGN", "time_s": 118.177, "request_id": "R47", "src": 0, "dst": 16, "elevator_id": "E4", "alloc_ms": 0.2781, "rho": 1.0, "hotspots": [[0, 17, 0.739]], "dedication": {"E4": 0, "E3": 0}}
+{"type": "DOOR_OPENING", "time_s": 118.8335, "elevator_id": "E3", "floor": 8, "open_time_s": 120.3335, "persons": 1}
+{"type": "ASSIGN", "time_s": 119.156, "request_id": "R48", "src": 0, "dst": 13, "elevator_id": "E4", "alloc_ms": 0.6814, "rho": 1.0, "hotspots": [[0, 17, 0.739]], "dedication": {"E4": 0, "E3": 0}}
+{"type": "DOOR_OPENED", "time_s": 119.83, "elevator_id": "E1", "floor": 19, "alighted": ["R7"], "boarded": [], "denied": [], "persons": 0, "load_kg": 0.0}
+{"type": "DOOR_OPENED", "time_s": 120.0781, "elevator_id": "E4", "floor": 0, "alighted": [], "boarded": ["R43", "R44", "R47", "R48"], "denied": [], "persons": 6, "load_kg": 450.0}
+{"type": "DOOR_OPENING", "time_s": 120.1506, "elevator_id": "E2", "floor": 14, "open_time_s": 122.1506, "persons": 2}
+{"type": "DOOR_OPENED", "time_s": 120.3335, "elevator_id": "E3", "floor": 8, "alighted": ["R30"], "boarded": ["R46"], "denied": [], "persons": 1, "load_kg": 75.0}
+{"type": "DOOR_OPENED", "time_s": 122.1506, "elevator_id": "E2", "floor": 14, "alighted": ["R33", "R34"], "boarded": [], "denied": [], "persons": 0, "load_kg": 0.0}
+{"type": "ASSIGN", "time_s": 122.191, "request_id": "R49", "src": 6, "dst": 0, "elevator_id": "E3", "alloc_ms": 0.3286, "rho": 1.0, "hotspots": [[0, 17, 0.81]], "dedication": {"E4": 0, "E3": 0, "E2": 0}}
+{"type": "DOOR_CLOSED", "time_s": 123.0434, "elevator_id": "E1", "floor": 19, "persons": 0}
+{"type": "MOVE", "time_s": 123.0434, "elevator_id": "E1", "from_pos": 19.0, "u0": 0.0, "to_floor": -2, "end_time_s": 135.5434, "kind": "task", "persons": 0, "motion": {"p0": 19.0, "target": -2, "direction": -1, "duration": 12.5, "phases": [[0.0, 0.0, 0.0, 1.0], [2.0, 2.0, 2.0, 0.0], [10.5, 19.0, 2.0, -1.0]]}}
+{"type": "ASSIGN", "time_s": 123.556, "request_id": "R50", "src": 0, "dst": 13, "elevator_id": "E4", "alloc_ms": 0.3604, "rho": 1.0, "hotspots": [[0, 18, 0.818]], "dedication": {"E4": 0, "E3": 0, "E2": 0}}
+{"type": "ASSIGN", "time_s": 124.945, "request_id": "R51", "src": 0, "dst": 15, "elevator_id": "E2", "alloc_ms": 0.2907, "rho": 1.0, "hotspots": [[0, 19, 0.826]], "dedication": {"E4": 0, "E3": 0, "E2": 0}}
+{"type": "DOOR_CLOSED", "time_s": 125.4101, "elevator_id": "E3", "floor": 8, "persons": 1}
+{"type": "STATE_SYNC", "time_s": 125.4101, "elevator_id": "E3", "reason": "drift", "floor": 8, "queue": [6, 0, 5, 7], "persons": 1, "door_status": null}
+{"type": "MOVE", "time_s": 125.4101, "elevator_id": "E3", "from_pos": 8.0, "u0": 0.0, "to_floor": 6, "end_time_s": 128.5723, "kind": "task", "persons": 1, "motion": {"p0": 8.0, "target": 6, "direction": -1, "duration": 3.162277660168379, "phases": [[0.0, 0.0, 0.0, 0.8], [1.5811388300841895, 1.0, 1.2649110640673518, -0.8]]}}
+{"type": "ASSIGN", "time_s": 125.652, "request_id": "R52", "src": 0, "dst": 18, "elevator_id": "E4", "alloc_ms": 0.2945, "rho": 1.0, "hotspots": [[0, 20, 0.833]], "dedication": {"E4": 0, "E3": 0, "E2": 0}}
+{"type": "DOOR_CLOSED", "time_s": 126.0821, "elevator_id": "E2", "floor": 14, "persons": 0}
+{"type": "STATE_SYNC", "time_s": 126.0821, "elevator_id": "E2", "reason": "drift", "floor": 14, "queue": [0, 1, 3, 5, 9, 15], "persons": 0, "door_status": null}
+{"type": "MOVE", "time_s": 126.0821, "elevator_id": "E2", "from_pos": 14.0, "u0": 0.0, "to_floor": 0, "end_time_s": 135.0821, "kind": "task", "persons": 0, "motion": {"p0": 14.0, "target": 0, "direction": -1, "duration": 9.0, "phases": [[0.0, 0.0, 0.0, 1.0], [2.0, 2.0, 2.0, 0.0], [7.0, 12.0, 2.0, -1.0]]}}
+{"type": "ASSIGN", "time_s": 126.585, "request_id": "R53", "src": -1, "dst": 10, "elevator_id": "E1", "alloc_ms": 0.3187, "rho": 1.0, "hotspots": [[0, 19, 0.792]], "dedication": {"E4": 0, "E3": 0, "E2": 0}}
+{"type": "DOOR_CLOSED", "time_s": 126.9507, "elevator_id": "E4", "floor": 0, "persons": 6}
+{"type": "STATE_SYNC", "time_s": 126.9507, "elevator_id": "E4", "reason": "drift", "floor": 0, "queue": [0, 13, 16, 18, 19], "persons": 6, "door_status": null}
+{"type": "DOOR_OPENING", "time_s": 126.9507, "elevator_id": "E4", "floor": 0, "open_time_s": 129.4507, "persons": 6}
+{"type": "DOOR_OPENING", "time_s": 128.5723, "elevator_id": "E3", "floor": 6, "open_time_s": 130.0723, "persons": 1}
+{"type": "DOOR_OPENED", "time_s": 129.4507, "elevator_id": "E4", "floor": 0, "alighted": [], "boarded": ["R50", "R52"], "denied": [], "persons": 8, "load_kg": 600.0}
+{"type": "DOOR_OPENED", "time_s": 130.0723, "elevator_id": "E3", "floor": 6, "alighted": [], "boarded": ["R49"], "denied": [], "persons": 2, "load_kg": 150.0}
+{"type": "DOOR_CLOSED", "time_s": 132.5456, "elevator_id": "E3", "floor": 6, "persons": 2}
+{"type": "MOVE", "time_s": 132.5456, "elevator_id": "E3", "from_pos": 6.0, "u0": 0.0, "to_floor": 0, "end_time_s": 138.4206, "kind": "task", "persons": 2, "motion": {"p0": 6.0, "target": 0, "direction": -1, "duration": 5.875, "phases": [[0.0, 0.0, 0.0, 0.8], [1.875, 1.40625, 1.5, 0.0], [4.0, 4.59375, 1.5, -0.8]]}}
+{"type": "DOOR_CLOSED", "time_s": 133.9869, "elevator_id": "E4", "floor": 0, "persons": 8}
+{"type": "MOVE", "time_s": 133.9869, "elevator_id": "E4", "from_pos": 0.0, "u0": 0.0, "to_floor": 13, "end_time_s": 140.8202, "kind": "task", "persons": 8, "motion": {"p0": 0.0, "target": 13, "direction": 1, "duration": 6.833333333333333, "phases": [[0.0, 0.0, 0.0, 1.2], [2.5, 3.75, 3.0, 0.0], [4.333333333333333, 9.25, 3.0, -1.2]]}}
+{"type": "ASSIGN", "time_s": 134.879, "request_id": "R54", "src": 0, "dst": 10, "elevator_id": "E3", "alloc_ms": 0.4107, "rho": 1.0, "hotspots": [[0, 19, 0.826]], "dedication": {"E2": 0, "E4": 0, "E3": 0}}
+{"type": "DOOR_OPENING", "time_s": 135.0821, "elevator_id": "E2", "floor": 0, "open_time_s": 137.0821, "persons": 0}
+{"type": "DOOR_OPENING", "time_s": 135.5434, "elevator_id": "E1", "floor": -2, "open_time_s": 137.5434, "persons": 0}
+{"type": "DOOR_OPENED", "time_s": 137.0821, "elevator_id": "E2", "floor": 0, "alighted": [], "boarded": ["R41", "R42", "R51"], "denied": [], "persons": 3, "load_kg": 225.0}
+{"type": "DOOR_OPENED", "time_s": 137.5434, "elevator_id": "E1", "floor": -2, "alighted": [], "boarded": ["R38"], "denied": [], "persons": 1, "load_kg": 75.0}
+{"type": "ASSIGN", "time_s": 138.017, "request_id": "R55", "src": 0, "dst": 2, "elevator_id": "E3", "alloc_ms": 0.2867, "rho": 1.0, "hotspots": [[0, 19, 0.826]], "dedication": {"E2": 0, "E3": 0, "E4": 0}}
+{"type": "DOOR_OPENING", "time_s": 138.4206, "elevator_id": "E3", "floor": 0, "open_time_s": 139.9206, "persons": 2}
+{"type": "DOOR_OPENED", "time_s": 139.9206, "elevator_id": "E3", "floor": 0, "alighted": ["R46", "R49"], "boarded": ["R39", "R40", "R54", "R55"], "denied": [], "persons": 4, "load_kg": 300.0}
+{"type": "DOOR_CLOSED", "time_s": 140.6259, "elevator_id": "E1", "floor": -2, "persons": 1}
+{"type": "MOVE", "time_s": 140.6259, "elevator_id": "E1", "from_pos": -2.0, "u0": 0.0, "to_floor": -1, "end_time_s": 142.6259, "kind": "task", "persons": 1, "motion": {"p0": -2.0, "target": -1, "direction": 1, "duration": 2.0, "phases": [[0.0, 0.0, 0.0, 1.0], [1.0, 0.5, 1.0, -1.0]]}}
+{"type": "DOOR_OPENING", "time_s": 140.8202, "elevator_id": "E4", "floor": 13, "open_time_s": 143.3202, "persons": 8}
+{"type": "ASSIGN", "time_s": 140.841, "request_id": "R56", "src": 0, "dst": 18, "elevator_id": "E4", "alloc_ms": 0.2779, "rho": 1.0, "hotspots": [[0, 19, 0.826]], "dedication": {"E2": 0, "E3": 0, "E4": 0}}
+{"type": "ASSIGN", "time_s": 141.405, "request_id": "R57", "src": 0, "dst": 11, "elevator_id": "E4", "alloc_ms": 0.2797, "rho": 1.0, "hotspots": [[0, 20, 0.833]], "dedication": {"E2": 0, "E3": 0, "E4": 0}}
+{"type": "DOOR_OPENING", "time_s": 142.6259, "elevator_id": "E1", "floor": -1, "open_time_s": 144.6259, "persons": 1}
+{"type": "DOOR_CLOSED", "time_s": 142.6644, "elevator_id": "E2", "floor": 0, "persons": 3}
+{"type": "MOVE", "time_s": 142.6644, "elevator_id": "E2", "from_pos": 0.0, "u0": 0.0, "to_floor": 1, "end_time_s": 144.6644, "kind": "task", "persons": 3, "motion": {"p0": 0.0, "target": 1, "direction": 1, "duration": 2.0, "phases": [[0.0, 0.0, 0.0, 1.0], [1.0, 0.5, 1.0, -1.0]]}}
+{"type": "DOOR_OPENED", "time_s": 143.3202, "elevator_id": "E4", "floor": 13, "alighted": ["R37", "R48", "R50"], "boarded": [], "denied": [], "persons": 5, "load_kg": 375.0}
+{"type": "DOOR_OPENED", "time_s": 144.6259, "elevator_id": "E1", "floor": -1, "alighted": [], "boarded": ["R36", "R53"], "denied": [], "persons": 3, "load_kg": 225.0}
+{"type": "DOOR_OPENING", "time_s": 144.6644, "elevator_id": "E2", "floor": 1, "open_time_s": 146.6644, "persons": 3}
+{"type": "ASSIGN", "time_s": 145.331, "request_id": "R58", "src": 0, "dst": 19, "elevator_id": "E1", "alloc_ms": 0.2909, "rho": 1.0, "hotspots": [[0, 21, 0.84]], "dedication": {"E3": 0, "E2": 0, "E4": 0}}
+{"type": "ASSIGN", "time_s": 145.867, "request_id": "R59", "src": 0, "dst": 17, "elevator_id": "E1", "alloc_ms": 0.2692, "rho": 1.0, "hotspots": [[0, 22, 0.846]], "dedication": {"E3": 0, "E2": 0, "E4": 0}}
+{"type": "DOOR_OPENED", "time_s": 146.6644, "elevator_id": "E2", "floor": 1, "alighted": [], "boarded": ["R45"], "denied": [], "persons": 4, "load_kg": 300.0}
+{"type": "ASSIGN", "time_s": 147.301, "request_id": "R60", "src": 0, "dst": 17, "elevator_id": "E1", "alloc_ms": 0.2979, "rho": 1.0, "hotspots": [[0, 23, 0.852]], "dedication": {"E3": 0, "E2": 0, "E4": 0}}
+{"type": "DOOR_CLOSED", "time_s": 147.8968, "elevator_id": "E3", "floor": 0, "persons": 4}
+{"type": "STATE_SYNC", "time_s": 147.8968, "elevator_id": "E3", "reason": "drift", "floor": 0, "queue": [2, 5, 7, 10], "persons": 4, "door_status": null}
+{"type": "MOVE", "time_s": 147.8968, "elevator_id": "E3", "from_pos": 0.0, "u0": 0.0, "to_floor": 2, "end_time_s": 151.0591, "kind": "task", "persons": 4, "motion": {"p0": 0.0, "target": 2, "direction": 1, "duration": 3.162277660168379, "phases": [[0.0, 0.0, 0.0, 0.8], [1.5811388300841895, 1.0, 1.2649110640673518, -0.8]]}}
+{"type": "DOOR_CLOSED", "time_s": 149.2745, "elevator_id": "E4", "floor": 13, "persons": 5}
+{"type": "STATE_SYNC", "time_s": 149.2745, "elevator_id": "E4", "reason": "drift", "floor": 13, "queue": [16, 18, 19, 0, 11, 18], "persons": 5, "door_status": null}
+{"type": "MOVE", "time_s": 149.2745, "elevator_id": "E4", "from_pos": 13.0, "u0": 0.0, "to_floor": 16, "end_time_s": 152.4367, "kind": "task", "persons": 5, "motion": {"p0": 13.0, "target": 16, "direction": 1, "duration": 3.1622776601683795, "phases": [[0.0, 0.0, 0.0, 1.2], [1.5811388300841898, 1.5, 1.8973665961010275, -1.2]]}}
+{"type": "DOOR_CLOSED", "time_s": 149.46, "elevator_id": "E2", "floor": 1, "persons": 4}
+{"type": "STATE_SYNC", "time_s": 149.46, "elevator_id": "E2", "reason": "drift", "floor": 1, "queue": [3, 5, 9, 15], "persons": 4, "door_status": null}
+{"type": "MOVE", "time_s": 149.46, "elevator_id": "E2", "from_pos": 1.0, "u0": 0.0, "to_floor": 3, "end_time_s": 152.2884, "kind": "task", "persons": 4, "motion": {"p0": 1.0, "target": 3, "direction": 1, "duration": 2.8284271247461903, "phases": [[0.0, 0.0, 0.0, 1.0], [1.4142135623730951, 1.0000000000000002, 1.4142135623730951, -1.0]]}}
+{"type": "DOOR_CLOSED", "time_s": 149.4928, "elevator_id": "E1", "floor": -1, "persons": 3}
+{"type": "STATE_SYNC", "time_s": 149.4928, "elevator_id": "E1", "reason": "drift", "floor": -1, "queue": [0, 6, 10, 17, 19, 20], "persons": 3, "door_status": null}
+{"type": "MOVE", "time_s": 149.4928, "elevator_id": "E1", "from_pos": -1.0, "u0": 0.0, "to_floor": 0, "end_time_s": 151.4928, "kind": "task", "persons": 3, "motion": {"p0": -1.0, "target": 0, "direction": 1, "duration": 2.0, "phases": [[0.0, 0.0, 0.0, 1.0], [1.0, 0.5, 1.0, -1.0]]}}
+{"type": "DOOR_OPENING", "time_s": 151.0591, "elevator_id": "E3", "floor": 2, "open_time_s": 152.5591, "persons": 4}
+{"type": "DOOR_OPENING", "time_s": 151.4928, "elevator_id": "E1", "floor": 0, "open_time_s": 153.4928, "persons": 3}
+{"type": "DOOR_OPENING", "time_s": 152.2884, "elevator_id": "E2", "floor": 3, "open_time_s": 154.2884, "persons": 4}
+{"type": "DOOR_OPENING", "time_s": 152.4367, "elevator_id": "E4", "floor": 16, "open_time_s": 154.9367, "persons": 5}
+{"type": "DOOR_OPENED", "time_s": 152.5591, "elevator_id": "E3", "floor": 2, "alighted": ["R55"], "boarded": [], "denied": [], "persons": 3, "load_kg": 225.0}
+{"type": "DOOR_OPENED", "time_s": 153.4928, "elevator_id": "E1", "floor": 0, "alighted": [], "boarded": ["R58", "R59", "R60"], "denied": [], "persons": 6, "load_kg": 450.0}
+{"type": "DOOR_OPENED", "time_s": 154.2884, "elevator_id": "E2", "floor": 3, "alighted": ["R42"], "boarded": [], "denied": [], "persons": 3, "load_kg": 225.0}
+{"type": "DOOR_OPENED", "time_s": 154.9367, "elevator_id": "E4", "floor": 16, "alighted": ["R47"], "boarded": [], "denied": [], "persons": 4, "load_kg": 300.0}
+{"type": "DOOR_CLOSED", "time_s": 155.6205, "elevator_id": "E3", "floor": 2, "persons": 3}
+{"type": "STATE_SYNC", "time_s": 155.6205, "elevator_id": "E3", "reason": "drift", "floor": 2, "queue": [5, 7, 10], "persons": 3, "door_status": null}
+{"type": "MOVE", "time_s": 155.6205, "elevator_id": "E3", "from_pos": 2.0, "u0": 0.0, "to_floor": 5, "end_time_s": 159.4955, "kind": "task", "persons": 3, "motion": {"p0": 2.0, "target": 5, "direction": 1, "duration": 3.875, "phases": [[0.0, 0.0, 0.0, 0.8], [1.875, 1.40625, 1.5, 0.0], [2.0, 1.59375, 1.5, -0.8]]}}
+{"type": "DOOR_CLOSED", "time_s": 158.2697, "elevator_id": "E2", "floor": 3, "persons": 3}
+{"type": "STATE_SYNC", "time_s": 158.2697, "elevator_id": "E2", "reason": "drift", "floor": 3, "queue": [5, 9, 15], "persons": 3, "door_status": null}
+{"type": "MOVE", "time_s": 158.2697, "elevator_id": "E2", "from_pos": 3.0, "u0": 0.0, "to_floor": 5, "end_time_s": 161.0981, "kind": "task", "persons": 3, "motion": {"p0": 3.0, "target": 5, "direction": 1, "duration": 2.8284271247461903, "phases": [[0.0, 0.0, 0.0, 1.0], [1.4142135623730951, 1.0000000000000002, 1.4142135623730951, -1.0]]}}
+{"type": "DOOR_CLOSED", "time_s": 158.3291, "elevator_id": "E4", "floor": 16, "persons": 4}
+{"type": "MOVE", "time_s": 158.3291, "elevator_id": "E4", "from_pos": 16.0, "u0": 0.0, "to_floor": 18, "end_time_s": 160.9111, "kind": "task", "persons": 4, "motion": {"p0": 16.0, "target": 18, "direction": 1, "duration": 2.5819888974716116, "phases": [[0.0, 0.0, 0.0, 1.2], [1.2909944487358058, 1.0000000000000002, 1.5491933384829668, -1.2]]}}
+{"type": "DOOR_OPENING", "time_s": 159.4955, "elevator_id": "E3", "floor": 5, "open_time_s": 160.9955, "persons": 3}
+{"type": "DOOR_CLOSED", "time_s": 159.724, "elevator_id": "E1", "floor": 0, "persons": 6}
+{"type": "STATE_SYNC", "time_s": 159.724, "elevator_id": "E1", "reason": "drift", "floor": 0, "queue": [6, 10, 17, 19, 20], "persons": 6, "door_status": null}
+{"type": "MOVE", "time_s": 159.724, "elevator_id": "E1", "from_pos": 0.0, "u0": 0.0, "to_floor": 6, "end_time_s": 164.724, "kind": "task", "persons": 6, "motion": {"p0": 0.0, "target": 6, "direction": 1, "duration": 5.0, "phases": [[0.0, 0.0, 0.0, 1.0], [2.0, 2.0, 2.0, 0.0], [3.0, 4.0, 2.0, -1.0]]}}
+{"type": "DOOR_OPENING", "time_s": 160.9111, "elevator_id": "E4", "floor": 18, "open_time_s": 163.4111, "persons": 4}
+{"type": "DOOR_OPENED", "time_s": 160.9955, "elevator_id": "E3", "floor": 5, "alighted": ["R40"], "boarded": [], "denied": [], "persons": 2, "load_kg": 150.0}
+{"type": "ASSIGN", "time_s": 161.004, "request_id": "R61", "src": 0, "dst": 6, "elevator_id": "E3", "alloc_ms": 0.266, "rho": 1.0, "hotspots": [[0, 21, 0.875]], "dedication": {"E2": 0, "E3": 0, "E4": 0}}
+{"type": "DOOR_OPENING", "time_s": 161.0981, "elevator_id": "E2", "floor": 5, "open_time_s": 163.0981, "persons": 3}
+{"type": "DOOR_OPENED", "time_s": 163.0981, "elevator_id": "E2", "floor": 5, "alighted": ["R45"], "boarded": [], "denied": [], "persons": 2, "load_kg": 150.0}
+{"type": "DOOR_OPENED", "time_s": 163.4111, "elevator_id": "E4", "floor": 18, "alighted": ["R43", "R44", "R52"], "boarded": [], "denied": [], "persons": 1, "load_kg": 75.0}
+{"type": "ASSIGN", "time_s": 164.074, "request_id": "R62", "src": 0, "dst": 3, "elevator_id": "E3", "alloc_ms": 0.2609, "rho": 1.0, "hotspots": [[0, 22, 0.917]], "dedication": {"E2": 0, "E3": 0, "E4": 0}}
+{"type": "DOOR_CLOSED", "time_s": 164.3327, "elevator_id": "E3", "floor": 5, "persons": 2}
+{"type": "STATE_SYNC", "time_s": 164.3327, "elevator_id": "E3", "reason": "drift", "floor": 5, "queue": [7, 10, 0, 3, 6], "persons": 2, "door_status": null}
+{"type": "MOVE", "time_s": 164.3327, "elevator_id": "E3", "from_pos": 5.0, "u0": 0.0, "to_floor": 7, "end_time_s": 167.495, "kind": "task", "persons": 2, "motion": {"p0": 5.0, "target": 7, "direction": 1, "duration": 3.162277660168379, "phases": [[0.0, 0.0, 0.0, 0.8], [1.5811388300841895, 1.0, 1.2649110640673518, -0.8]]}}
+{"type": "DOOR_OPENING", "time_s": 164.724, "elevator_id": "E1", "floor": 6, "open_time_s": 166.724, "persons": 6}
+{"type": "DOOR_CLOSED", "time_s": 166.3441, "elevator_id": "E2", "floor": 5, "persons": 2}
+{"type": "MOVE", "time_s": 166.3441, "elevator_id": "E2", "from_pos": 5.0, "u0": 0.0, "to_floor": 9, "end_time_s": 170.3441, "kind": "task", "persons": 2, "motion": {"p0": 5.0, "target": 9, "direction": 1, "duration": 4.0, "phases": [[0.0, 0.0, 0.0, 1.0], [2.0, 2.0, 2.0, -1.0]]}}
+{"type": "ASSIGN", "time_s": 166.521, "request_id": "R63", "src": -2, "dst": 15, "elevator_id": "E1", "alloc_ms": 0.1777, "rho": 1.0, "hotspots": [[0, 22, 0.88]], "dedication": {"E2": 0, "E3": 0, "E4": 0}}
+{"type": "DOOR_OPENED", "time_s": 166.724, "elevator_id": "E1", "floor": 6, "alighted": ["R38"], "boarded": [], "denied": [], "persons": 5, "load_kg": 375.0}
+{"type": "DOOR_OPENING", "time_s": 167.495, "elevator_id": "E3", "floor": 7, "open_time_s": 168.995, "persons": 2}
+{"type": "DOOR_CLOSED", "time_s": 168.3723, "elevator_id": "E4", "floor": 18, "persons": 1}
+{"type": "STATE_SYNC", "time_s": 168.3723, "elevator_id": "E4", "reason": "drift", "floor": 18, "queue": [19, 0, 11, 18], "persons": 1, "door_status": null}
+{"type": "MOVE", "time_s": 168.3723, "elevator_id": "E4", "from_pos": 18.0, "u0": 0.0, "to_floor": 19, "end_time_s": 170.1981, "kind": "task", "persons": 1, "motion": {"p0": 18.0, "target": 19, "direction": 1, "duration": 1.8257418583505536, "phases": [[0.0, 0.0, 0.0, 1.2], [0.9128709291752768, 0.4999999999999999, 1.0954451150103321, -1.2]]}}
+{"type": "DOOR_OPENED", "time_s": 168.995, "elevator_id": "E3", "floor": 7, "alighted": ["R39"], "boarded": [], "denied": [], "persons": 1, "load_kg": 75.0}
+{"type": "ASSIGN", "time_s": 169.99, "request_id": "R64", "src": 0, "dst": 19, "elevator_id": "E2", "alloc_ms": 0.3427, "rho": 1.0, "hotspots": [[0, 22, 0.88]], "dedication": {"E3": 0, "E2": 0, "E4": 0}}
+{"type": "DOOR_OPENING", "time_s": 170.1981, "elevator_id": "E4", "floor": 19, "open_time_s": 172.6981, "persons": 1}
+{"type": "DOOR_OPENING", "time_s": 170.3441, "elevator_id": "E2", "floor": 9, "open_time_s": 172.3441, "persons": 2}
+{"type": "DOOR_CLOSED", "time_s": 170.4933, "elevator_id": "E1", "floor": 6, "persons": 5}
+{"type": "STATE_SYNC", "time_s": 170.4933, "elevator_id": "E1", "reason": "drift", "floor": 6, "queue": [10, 17, 19, 20, -2, 15], "persons": 5, "door_status": null}
+{"type": "MOVE", "time_s": 170.4933, "elevator_id": "E1", "from_pos": 6.0, "u0": 0.0, "to_floor": 10, "end_time_s": 174.4933, "kind": "task", "persons": 5, "motion": {"p0": 6.0, "target": 10, "direction": 1, "duration": 4.0, "phases": [[0.0, 0.0, 0.0, 1.0], [2.0, 2.0, 2.0, -1.0]]}}
+{"type": "DOOR_CLOSED", "time_s": 172.0215, "elevator_id": "E3", "floor": 7, "persons": 1}
+{"type": "STATE_SYNC", "time_s": 172.0215, "elevator_id": "E3", "reason": "drift", "floor": 7, "queue": [10, 0, 3, 6], "persons": 1, "door_status": null}
+{"type": "MOVE", "time_s": 172.0215, "elevator_id": "E3", "from_pos": 7.0, "u0": 0.0, "to_floor": 10, "end_time_s": 175.8965, "kind": "task", "persons": 1, "motion": {"p0": 7.0, "target": 10, "direction": 1, "duration": 3.875, "phases": [[0.0, 0.0, 0.0, 0.8], [1.875, 1.40625, 1.5, 0.0], [2.0, 1.59375, 1.5, -0.8]]}}
+{"type": "DOOR_OPENED", "time_s": 172.3441, "elevator_id": "E2", "floor": 9, "alighted": ["R41"], "boarded": [], "denied": [], "persons": 1, "load_kg": 75.0}
+{"type": "DOOR_OPENED", "time_s": 172.6981, "elevator_id": "E4", "floor": 19, "alighted": ["R29"], "boarded": [], "denied": [], "persons": 0, "load_kg": 0.0}
+{"type": "DOOR_OPENING", "time_s": 174.4933, "elevator_id": "E1", "floor": 10, "open_time_s": 176.4933, "persons": 5}
+{"type": "ASSIGN", "time_s": 175.552, "request_id": "R65", "src": 0, "dst": 20, "elevator_id": "E2", "alloc_ms": 0.3067, "rho": 1.0, "hotspots": [[0, 20, 0.87]], "dedication": {"E2": 0, "E3": 0, "E4": 0}}
+{"type": "DOOR_CLOSED", "time_s": 175.5981, "elevator_id": "E4", "floor": 19, "persons": 0}
+{"type": "STATE_SYNC", "time_s": 175.5981, "elevator_id": "E4", "reason": "drift", "floor": 19, "queue": [0, 11, 18], "persons": 0, "door_status": null}
+{"type": "MOVE", "time_s": 175.5981, "elevator_id": "E4", "from_pos": 19.0, "u0": 0.0, "to_floor": 0, "end_time_s": 184.4314, "kind": "task", "persons": 0, "motion": {"p0": 19.0, "target": 0, "direction": -1, "duration": 8.833333333333334, "phases": [[0.0, 0.0, 0.0, 1.2], [2.5, 3.75, 3.0, 0.0], [6.333333333333334, 15.25, 3.0, -1.2]]}}
+{"type": "DOOR_CLOSED", "time_s": 175.8197, "elevator_id": "E2", "floor": 9, "persons": 1}
+{"type": "STATE_SYNC", "time_s": 175.8197, "elevator_id": "E2", "reason": "drift", "floor": 9, "queue": [15, 0, 19, 20], "persons": 1, "door_status": null}
+{"type": "MOVE", "time_s": 175.8197, "elevator_id": "E2", "from_pos": 9.0, "u0": 0.0, "to_floor": 15, "end_time_s": 180.8197, "kind": "task", "persons": 1, "motion": {"p0": 9.0, "target": 15, "direction": 1, "duration": 5.0, "phases": [[0.0, 0.0, 0.0, 1.0], [2.0, 2.0, 2.0, 0.0], [3.0, 4.0, 2.0, -1.0]]}}
+{"type": "DOOR_OPENING", "time_s": 175.8965, "elevator_id": "E3", "floor": 10, "open_time_s": 177.3965, "persons": 1}
+{"type": "DOOR_OPENED", "time_s": 176.4933, "elevator_id": "E1", "floor": 10, "alighted": ["R53"], "boarded": [], "denied": [], "persons": 4, "load_kg": 300.0}
+{"type": "DOOR_OPENED", "time_s": 177.3965, "elevator_id": "E3", "floor": 10, "alighted": ["R54"], "boarded": [], "denied": [], "persons": 0, "load_kg": 0.0}
+{"type": "DOOR_CLOSED", "time_s": 179.9777, "elevator_id": "E1", "floor": 10, "persons": 4}
+{"type": "STATE_SYNC", "time_s": 179.9777, "elevator_id": "E1", "reason": "drift", "floor": 10, "queue": [17, 19, 20, -2, 15], "persons": 4, "door_status": null}
+{"type": "MOVE", "time_s": 179.9777, "elevator_id": "E1", "from_pos": 10.0, "u0": 0.0, "to_floor": 17, "end_time_s": 185.4777, "kind": "task", "persons": 4, "motion": {"p0": 10.0, "target": 17, "direction": 1, "duration": 5.5, "phases": [[0.0, 0.0, 0.0, 1.0], [2.0, 2.0, 2.0, 0.0], [3.5, 5.0, 2.0, -1.0]]}}
+{"type": "ASSIGN", "time_s": 180.049, "request_id": "R66", "src": 0, "dst": 3, "elevator_id": "E3", "alloc_ms": 0.3038, "rho": 1.0, "hotspots": [[0, 16, 0.889]], "dedication": {"E4": 0, "E3": 0, "E2": 0}}
+{"type": "DOOR_CLOSED", "time_s": 180.3188, "elevator_id": "E3", "floor": 10, "persons": 0}
+{"type": "MOVE", "time_s": 180.3188, "elevator_id": "E3", "from_pos": 10.0, "u0": 0.0, "to_floor": 0, "end_time_s": 188.8605, "kind": "task", "persons": 0, "motion": {"p0": 10.0, "target": 0, "direction": -1, "duration": 8.541666666666668, "phases": [[0.0, 0.0, 0.0, 0.8], [1.875, 1.40625, 1.5, 0.0], [6.666666666666667, 8.59375, 1.5, -0.8]]}}
+{"type": "DOOR_OPENING", "time_s": 180.8197, "elevator_id": "E2", "floor": 15, "open_time_s": 182.8197, "persons": 1}
+{"type": "ASSIGN", "time_s": 180.831, "request_id": "R67", "src": 0, "dst": 19, "elevator_id": "E2", "alloc_ms": 0.2687, "rho": 1.0, "hotspots": [[0, 17, 0.895]], "dedication": {"E4": 0, "E3": 0, "E2": 0}}
+{"type": "ASSIGN", "time_s": 180.929, "request_id": "R68", "src": 0, "dst": 11, "elevator_id": "E4", "alloc_ms": 0.2825, "rho": 1.0, "hotspots": [[0, 18, 0.9]], "dedication": {"E4": 0, "E3": 0, "E2": 0}}
+{"type": "ASSIGN", "time_s": 182.068, "request_id": "R69", "src": 7, "dst": 0, "elevator_id": "E3", "alloc_ms": 0.2811, "rho": 1.0, "hotspots": [[0, 19, 0.905]], "dedication": {"E4": 0, "E3": 0, "E2": 0}}
+{"type": "MOVE", "time_s": 182.068, "elevator_id": "E3", "from_pos": 8.7762, "u0": -1.3993, "to_floor": 7, "end_time_s": 184.1938, "kind": "task", "persons": 0, "motion": {"p0": 8.776189472923285, "target": 7, "direction": -1, "duration": 2.1258498298625734, "phases": [[0.0, 0.0, 1.399320136109941, 0.8], [0.12584982986257376, 0.1824394729232852, 1.5, 0.0], [0.2508498298625736, 0.369939472923285, 1.5, -0.8]]}}
+{"type": "DOOR_OPENED", "time_s": 182.8197, "elevator_id": "E2", "floor": 15, "alighted": ["R51"], "boarded": [], "denied": [], "persons": 0, "load_kg": 0.0}
+{"type": "ASSIGN", "time_s": 183.005, "request_id": "R70", "src": -2, "dst": 20, "elevator_id": "E1", "alloc_ms": 0.2211, "rho": 1.0, "hotspots": [[0, 18, 0.857]], "dedication": {"E4": 0, "E3": 0, "E2": 0}}
+{"type": "ASSIGN", "time_s": 183.717, "request_id": "R71", "src": 0, "dst": 13, "elevator_id": "E4", "alloc_ms": 0.2771, "rho": 1.0, "hotspots": [[0, 18, 0.857]], "dedication": {"E4": 0, "E3": 0, "E2": 0}}
+{"type": "DOOR_OPENING", "time_s": 184.1938, "elevator_id": "E3", "floor": 7, "open_time_s": 185.6938, "persons": 0}
+{"type": "DOOR_OPENING", "time_s": 184.4314, "elevator_id": "E4", "floor": 0, "open_time_s": 186.9314, "persons": 0}
+{"type": "DOOR_OPENING", "time_s": 185.4777, "elevator_id": "E1", "floor": 17, "open_time_s": 187.4777, "persons": 4}
+{"type": "DOOR_OPENED", "time_s": 185.6938, "elevator_id": "E3", "floor": 7, "alighted": [], "boarded": ["R69"], "denied": [], "persons": 1, "load_kg": 75.0}
+{"type": "DOOR_CLOSED", "time_s": 185.7997, "elevator_id": "E2", "floor": 15, "persons": 0}
+{"type": "MOVE", "time_s": 185.7997, "elevator_id": "E2", "from_pos": 15.0, "u0": 0.0, "to_floor": 0, "end_time_s": 195.2997, "kind": "task", "persons": 0, "motion": {"p0": 15.0, "target": 0, "direction": -1, "duration": 9.5, "phases": [[0.0, 0.0, 0.0, 1.0], [2.0, 2.0, 2.0, 0.0], [7.5, 13.0, 2.0, -1.0]]}}
+{"type": "DOOR_OPENED", "time_s": 186.9314, "elevator_id": "E4", "floor": 0, "alighted": [], "boarded": ["R56", "R57", "R68", "R71"], "denied": [], "persons": 4, "load_kg": 300.0}
+{"type": "DOOR_OPENED", "time_s": 187.4777, "elevator_id": "E1", "floor": 17, "alighted": ["R59", "R60"], "boarded": [], "denied": [], "persons": 2, "load_kg": 150.0}
+{"type": "DOOR_CLOSED", "time_s": 188.1429, "elevator_id": "E3", "floor": 7, "persons": 1}
+{"type": "STATE_SYNC", "time_s": 188.1429, "elevator_id": "E3", "reason": "drift", "floor": 7, "queue": [0, 3, 6], "persons": 1, "door_status": null}
+{"type": "MOVE", "time_s": 188.1429, "elevator_id": "E3", "from_pos": 7.0, "u0": 0.0, "to_floor": 0, "end_time_s": 194.6846, "kind": "task", "persons": 1, "motion": {"p0": 7.0, "target": 0, "direction": -1, "duration": 6.541666666666666, "phases": [[0.0, 0.0, 0.0, 0.8], [1.875, 1.40625, 1.5, 0.0], [4.666666666666666, 5.59375, 1.5, -0.8]]}}
+{"type": "DOOR_CLOSED", "time_s": 192.244, "elevator_id": "E1", "floor": 17, "persons": 2}
+{"type": "STATE_SYNC", "time_s": 192.244, "elevator_id": "E1", "reason": "drift", "floor": 17, "queue": [19, 20, -2, 15, 20], "persons": 2, "door_status": null}
+{"type": "MOVE", "time_s": 192.244, "elevator_id": "E1", "from_pos": 17.0, "u0": 0.0, "to_floor": 19, "end_time_s": 195.0724, "kind": "task", "persons": 2, "motion": {"p0": 17.0, "target": 19, "direction": 1, "duration": 2.8284271247461903, "phases": [[0.0, 0.0, 0.0, 1.0], [1.4142135623730951, 1.0000000000000002, 1.4142135623730951, -1.0]]}}
+{"type": "ASSIGN", "time_s": 192.323, "request_id": "R72", "src": 0, "dst": 10, "elevator_id": "E3", "alloc_ms": 0.3464, "rho": 1.0, "hotspots": [[0, 17, 0.895]], "dedication": {"E4": 0, "E3": 0, "E2": 0}}
+{"type": "DOOR_CLOSED", "time_s": 193.5033, "elevator_id": "E4", "floor": 0, "persons": 4}
+{"type": "MOVE", "time_s": 193.5033, "elevator_id": "E4", "from_pos": 0.0, "u0": 0.0, "to_floor": 11, "end_time_s": 199.67, "kind": "task", "persons": 4, "motion": {"p0": 0.0, "target": 11, "direction": 1, "duration": 6.166666666666667, "phases": [[0.0, 0.0, 0.0, 1.2], [2.5, 3.75, 3.0, 0.0], [3.666666666666667, 7.25, 3.0, -1.2]]}}
+{"type": "DOOR_OPENING", "time_s": 194.6846, "elevator_id": "E3", "floor": 0, "open_time_s": 196.1846, "persons": 1}
+{"type": "DOOR_OPENING", "time_s": 195.0724, "elevator_id": "E1", "floor": 19, "open_time_s": 197.0724, "persons": 2}
+{"type": "DOOR_OPENING", "time_s": 195.2997, "elevator_id": "E2", "floor": 0, "open_time_s": 197.2997, "persons": 0}
+{"type": "DOOR_OPENED", "time_s": 196.1846, "elevator_id": "E3", "floor": 0, "alighted": ["R69"], "boarded": ["R61", "R62", "R66", "R72"], "denied": [], "persons": 4, "load_kg": 300.0}
+{"type": "DOOR_OPENED", "time_s": 197.0724, "elevator_id": "E1", "floor": 19, "alighted": ["R58"], "boarded": [], "denied": [], "persons": 1, "load_kg": 75.0}
+{"type": "DOOR_OPENED", "time_s": 197.2997, "elevator_id": "E2", "floor": 0, "alighted": [], "boarded": ["R64", "R65", "R67"], "denied": [], "persons": 3, "load_kg": 225.0}
+{"type": "ASSIGN", "time_s": 198.606, "request_id": "R73", "src": 0, "dst": 3, "elevator_id": "E3", "alloc_ms": 0.279, "rho": 1.0, "hotspots": [[0, 16, 0.889]], "dedication": {"E2": 0, "E3": 0, "E4": 0}}
+{"type": "DOOR_OPENING", "time_s": 199.67, "elevator_id": "E4", "floor": 11, "open_time_s": 202.17, "persons": 4}
+{"type": "ASSIGN", "time_s": 199.742, "request_id": "R74", "src": 0, "dst": 20, "elevator_id": "E2", "alloc_ms": 0.2207, "rho": 1.0, "hotspots": [[0, 17, 0.895]], "dedication": {"E2": 0, "E3": 0, "E4": 0}}
+{"type": "DOOR_CLOSED", "time_s": 200.6265, "elevator_id": "E1", "floor": 19, "persons": 1}
+{"type": "STATE_SYNC", "time_s": 200.6265, "elevator_id": "E1", "reason": "drift", "floor": 19, "queue": [20, -2, 15, 20], "persons": 1, "door_status": null}
+{"type": "MOVE", "time_s": 200.6265, "elevator_id": "E1", "from_pos": 19.0, "u0": 0.0, "to_floor": 20, "end_time_s": 202.6265, "kind": "task", "persons": 1, "motion": {"p0": 19.0, "target": 20, "direction": 1, "duration": 2.0, "phases": [[0.0, 0.0, 0.0, 1.0], [1.0, 0.5, 1.0, -1.0]]}}
+{"type": "DOOR_OPENED", "time_s": 202.17, "elevator_id": "E4", "floor": 11, "alighted": ["R57", "R68"], "boarded": [], "denied": [], "persons": 2, "load_kg": 150.0}
+{"type": "DOOR_OPENING", "time_s": 202.6265, "elevator_id": "E1", "floor": 20, "open_time_s": 204.6265, "persons": 1}
+{"type": "DOOR_CLOSED", "time_s": 202.6856, "elevator_id": "E3", "floor": 0, "persons": 4}
+{"type": "STATE_SYNC", "time_s": 202.6856, "elevator_id": "E3", "reason": "drift", "floor": 0, "queue": [0, 3, 6, 10], "persons": 4, "door_status": null}
+{"type": "DOOR_OPENING", "time_s": 202.6856, "elevator_id": "E3", "floor": 0, "open_time_s": 204.1856, "persons": 4}
+{"type": "ASSIGN", "time_s": 202.945, "request_id": "R75", "src": 3, "dst": -2, "elevator_id": "E3", "alloc_ms": 0.2573, "rho": 1.0, "hotspots": [[0, 15, 0.833]], "dedication": {"E2": 0, "E3": 0, "E4": 0}}
+{"type": "DOOR_CLOSED", "time_s": 203.9267, "elevator_id": "E2", "floor": 0, "persons": 3}
+{"type": "STATE_SYNC", "time_s": 203.9267, "elevator_id": "E2", "reason": "drift", "floor": 0, "queue": [0, 19, 20], "persons": 3, "door_status": null}
+{"type": "DOOR_OPENING", "time_s": 203.9267, "elevator_id": "E2", "floor": 0, "open_time_s": 205.9267, "persons": 3}
+{"type": "DOOR_OPENED", "time_s": 204.1856, "elevator_id": "E3", "floor": 0, "alighted": [], "boarded": ["R73"], "denied": [], "persons": 5, "load_kg": 375.0}
+{"type": "ASSIGN", "time_s": 204.458, "request_id": "R76", "src": 0, "dst": 7, "elevator_id": "E2", "alloc_ms": 0.2559, "rho": 1.0, "hotspots": [[0, 16, 0.842]], "dedication": {"E2": 0, "E3": 0, "E4": 0}}
+{"type": "DOOR_OPENED", "time_s": 204.6265, "elevator_id": "E1", "floor": 20, "alighted": ["R36"], "boarded": [], "denied": [], "persons": 0, "load_kg": 0.0}
+{"type": "DOOR_OPENED", "time_s": 205.9267, "elevator_id": "E2", "floor": 0, "alighted": [], "boarded": ["R74", "R76"], "denied": [], "persons": 5, "load_kg": 375.0}
+{"type": "DOOR_CLOSED", "time_s": 206.6887, "elevator_id": "E4", "floor": 11, "persons": 2}
+{"type": "MOVE", "time_s": 206.6887, "elevator_id": "E4", "from_pos": 11.0, "u0": 0.0, "to_floor": 13, "end_time_s": 209.2707, "kind": "task", "persons": 2, "motion": {"p0": 11.0, "target": 13, "direction": 1, "duration": 2.5819888974716116, "phases": [[0.0, 0.0, 0.0, 1.2], [1.2909944487358058, 1.0000000000000002, 1.5491933384829668, -1.2]]}}
+{"type": "DOOR_CLOSED", "time_s": 206.8367, "elevator_id": "E3", "floor": 0, "persons": 5}
+{"type": "MOVE", "time_s": 206.8367, "elevator_id": "E3", "from_pos": 0.0, "u0": 0.0, "to_floor": 3, "end_time_s": 210.7117, "kind": "task", "persons": 5, "motion": {"p0": 0.0, "target": 3, "direction": 1, "duration": 3.875, "phases": [[0.0, 0.0, 0.0, 0.8], [1.875, 1.40625, 1.5, 0.0], [2.0, 1.59375, 1.5, -0.8]]}}
+{"type": "DOOR_CLOSED", "time_s": 207.9557, "elevator_id": "E1", "floor": 20, "persons": 0}
+{"type": "MOVE", "time_s": 207.9557, "elevator_id": "E1", "from_pos": 20.0, "u0": 0.0, "to_floor": -2, "end_time_s": 220.9557, "kind": "task", "persons": 0, "motion": {"p0": 20.0, "target": -2, "direction": -1, "duration": 13.0, "phases": [[0.0, 0.0, 0.0, 1.0], [2.0, 2.0, 2.0, 0.0], [11.0, 20.0, 2.0, -1.0]]}}
+{"type": "DOOR_OPENING", "time_s": 209.2707, "elevator_id": "E4", "floor": 13, "open_time_s": 211.7707, "persons": 2}
+{"type": "DOOR_CLOSED", "time_s": 210.3526, "elevator_id": "E2", "floor": 0, "persons": 5}
+{"type": "MOVE", "time_s": 210.3526, "elevator_id": "E2", "from_pos": 0.0, "u0": 0.0, "to_floor": 7, "end_time_s": 215.8526, "kind": "task", "persons": 5, "motion": {"p0": 0.0, "target": 7, "direction": 1, "duration": 5.5, "phases": [[0.0, 0.0, 0.0, 1.0], [2.0, 2.0, 2.0, 0.0], [3.5, 5.0, 2.0, -1.0]]}}
+{"type": "DOOR_OPENING", "time_s": 210.7117, "elevator_id": "E3", "floor": 3, "open_time_s": 212.2117, "persons": 5}
+{"type": "DOOR_OPENED", "time_s": 211.7707, "elevator_id": "E4", "floor": 13, "alighted": ["R71"], "boarded": [], "denied": [], "persons": 1, "load_kg": 75.0}
+{"type": "ASSIGN", "time_s": 211.852, "request_id": "R77", "src": 0, "dst": 5, "elevator_id": "E3", "alloc_ms": 0.2794, "rho": 1.0, "hotspots": [[0, 14, 0.824]], "dedication": {"E2": 0, "E3": 0, "E4": 0}}
+{"type": "DOOR_OPENED", "time_s": 212.2117, "elevator_id": "E3", "floor": 3, "alighted": ["R62", "R66", "R73"], "boarded": [], "denied": [], "persons": 2, "load_kg": 150.0}
+{"type": "ASSIGN", "time_s": 213.698, "request_id": "R78", "src": 3, "dst": 0, "elevator_id": "E3", "alloc_ms": 0.271, "rho": 1.0, "hotspots": [[0, 15, 0.833]], "dedication": {"E3": 0, "E2": 0, "E4": 0}}
+{"type": "ASSIGN", "time_s": 214.622, "request_id": "R79", "src": 8, "dst": -2, "elevator_id": "E1", "alloc_ms": 0.2849, "rho": 1.0, "hotspots": [[0, 15, 0.789]], "dedication": {"E3": 0, "E2": 0, "E4": 0}}
+{"type": "ASSIGN", "time_s": 215.474, "request_id": "R80", "src": 0, "dst": 15, "elevator_id": "E4", "alloc_ms": 0.2272, "rho": 1.0, "hotspots": [[0, 16, 0.8]], "dedication": {"E3": 0, "E2": 0, "E4": 0}}
+{"type": "DOOR_CLOSED", "time_s": 215.5679, "elevator_id": "E4", "floor": 13, "persons": 1}
+{"type": "STATE_SYNC", "time_s": 215.5679, "elevator_id": "E4", "reason": "drift", "floor": 13, "queue": [18, 0, 15], "persons": 1, "door_status": null}
+{"type": "MOVE", "time_s": 215.5679, "elevator_id": "E4", "from_pos": 13.0, "u0": 0.0, "to_floor": 18, "end_time_s": 219.6504, "kind": "task", "persons": 1, "motion": {"p0": 13.0, "target": 18, "direction": 1, "duration": 4.08248290463863, "phases": [[0.0, 0.0, 0.0, 1.2], [2.041241452319315, 2.4999999999999996, 2.449489742783178, -1.2]]}}
+{"type": "DOOR_OPENING", "time_s": 215.8526, "elevator_id": "E2", "floor": 7, "open_time_s": 217.8526, "persons": 5}
+{"type": "DOOR_OPENED", "time_s": 217.8526, "elevator_id": "E2", "floor": 7, "alighted": ["R76"], "boarded": [], "denied": [], "persons": 4, "load_kg": 300.0}
+{"type": "ASSIGN", "time_s": 217.951, "request_id": "R81", "src": 16, "dst": 2, "elevator_id": "E1", "alloc_ms": 0.2054, "rho": 1.0, "hotspots": [[0, 16, 0.762]], "dedication": {"E3": 0, "E2": 0, "E4": 0}}
+{"type": "DOOR_CLOSED", "time_s": 218.4466, "elevator_id": "E3", "floor": 3, "persons": 2}
+{"type": "STATE_SYNC", "time_s": 218.4466, "elevator_id": "E3", "reason": "drift", "floor": 3, "queue": [6, 10, 3, 0, -2, 0, 5], "persons": 2, "door_status": null}
+{"type": "MOVE", "time_s": 218.4466, "elevator_id": "E3", "from_pos": 3.0, "u0": 0.0, "to_floor": 6, "end_time_s": 222.3216, "kind": "task", "persons": 2, "motion": {"p0": 3.0, "target": 6, "direction": 1, "duration": 3.875, "phases": [[0.0, 0.0, 0.0, 0.8], [1.875, 1.40625, 1.5, 0.0], [2.0, 1.59375, 1.5, -0.8]]}}
+{"type": "ASSIGN", "time_s": 218.867, "request_id": "R82", "src": 0, "dst": 17, "elevator_id": "E4", "alloc_ms": 0.2706, "rho": 1.0, "hotspots": [[0, 17, 0.773]], "dedication": {"E3": 0, "E2": 0, "E4": 0}}
+{"type": "DOOR_OPENING", "time_s": 219.6504, "elevator_id": "E4", "floor": 18, "open_time_s": 222.1504, "persons": 1}
+{"type": "DOOR_OPENING", "time_s": 220.9557, "elevator_id": "E1", "floor": -2, "open_time_s": 222.9557, "persons": 0}
+{"type": "DOOR_CLOSED", "time_s": 221.0734, "elevator_id": "E2", "floor": 7, "persons": 4}
+{"type": "MOVE", "time_s": 221.0734, "elevator_id": "E2", "from_pos": 7.0, "u0": 0.0, "to_floor": 19, "end_time_s": 229.0734, "kind": "task", "persons": 4, "motion": {"p0": 7.0, "target": 19, "direction": 1, "duration": 8.0, "phases": [[0.0, 0.0, 0.0, 1.0], [2.0, 2.0, 2.0, 0.0], [6.0, 10.0, 2.0, -1.0]]}}
+{"type": "ASSIGN", "time_s": 221.507, "request_id": "R83", "src": 0, "dst": 18, "elevator_id": "E4", "alloc_ms": 0.2763, "rho": 1.0, "hotspots": [[0, 17, 0.773]], "dedication": {"E3": 0, "E2": 0, "E4": 0}}
+{"type": "DOOR_OPENED", "time_s": 222.1504, "elevator_id": "E4", "floor": 18, "alighted": ["R56"], "boarded": [], "denied": [], "persons": 0, "load_kg": 0.0}
+{"type": "DOOR_OPENING", "time_s": 222.3216, "elevator_id": "E3", "floor": 6, "open_time_s": 223.8216, "persons": 2}
+{"type": "DOOR_OPENED", "time_s": 222.9557, "elevator_id": "E1", "floor": -2, "alighted": [], "boarded": ["R63", "R70"], "denied": [], "persons": 2, "load_kg": 150.0}
+{"type": "DOOR_OPENED", "time_s": 223.8216, "elevator_id": "E3", "floor": 6, "alighted": ["R61"], "boarded": [], "denied": [], "persons": 1, "load_kg": 75.0}
+{"type": "DOOR_CLOSED", "time_s": 225.4939, "elevator_id": "E4", "floor": 18, "persons": 0}
+{"type": "MOVE", "time_s": 225.4939, "elevator_id": "E4", "from_pos": 18.0, "u0": 0.0, "to_floor": 0, "end_time_s": 233.9939, "kind": "task", "persons": 0, "motion": {"p0": 18.0, "target": 0, "direction": -1, "duration": 8.5, "phases": [[0.0, 0.0, 0.0, 1.2], [2.5, 3.75, 3.0, 0.0], [6.0, 14.25, 3.0, -1.2]]}}
+{"type": "DOOR_CLOSED", "time_s": 226.445, "elevator_id": "E3", "floor": 6, "persons": 1}
+{"type": "MOVE", "time_s": 226.445, "elevator_id": "E3", "from_pos": 6.0, "u0": 0.0, "to_floor": 10, "end_time_s": 230.9866, "kind": "task", "persons": 1, "motion": {"p0": 6.0, "target": 10, "direction": 1, "duration": 4.541666666666666, "phases": [[0.0, 0.0, 0.0, 0.8], [1.875, 1.40625, 1.5, 0.0], [2.6666666666666665, 2.59375, 1.5, -0.8]]}}
+{"type": "DOOR_CLOSED", "time_s": 226.9346, "elevator_id": "E1", "floor": -2, "persons": 2}
+{"type": "STATE_SYNC", "time_s": 226.9346, "elevator_id": "E1", "reason": "drift", "floor": -2, "queue": [15, 20, 16, 8, 2, -2], "persons": 2, "door_status": null}
+{"type": "MOVE", "time_s": 226.9346, "elevator_id": "E1", "from_pos": -2.0, "u0": 0.0, "to_floor": 15, "end_time_s": 237.4346, "kind": "task", "persons": 2, "motion": {"p0": -2.0, "target": 15, "direction": 1, "duration": 10.5, "phases": [[0.0, 0.0, 0.0, 1.0], [2.0, 2.0, 2.0, 0.0], [8.5, 15.0, 2.0, -1.0]]}}
+{"type": "ASSIGN", "time_s": 228.364, "request_id": "R84", "src": 0, "dst": 4, "elevator_id": "E2", "alloc_ms": 0.3571, "rho": 1.0, "hotspots": [[0, 17, 0.81]], "dedication": {"E3": 0, "E4": 0, "E2": 0}}
+{"type": "DOOR_OPENING", "time_s": 229.0734, "elevator_id": "E2", "floor": 19, "open_time_s": 231.0734, "persons": 4}
+{"type": "ASSIGN", "time_s": 229.896, "request_id": "R85", "src": 5, "dst": 0, "elevator_id": "E2", "alloc_ms": 0.3727, "rho": 1.0, "hotspots": [[0, 18, 0.818]], "dedication": {"E4": 0, "E3": 0, "E2": 0}}
+{"type": "ASSIGN", "time_s": 230.64, "request_id": "R86", "src": 0, "dst": 4, "elevator_id": "E2", "alloc_ms": 0.4697, "rho": 1.0, "hotspots": [[0, 18, 0.818]], "dedication": {"E4": 0, "E3": 0, "E2": 0}}
+{"type": "DOOR_OPENING", "time_s": 230.9866, "elevator_id": "E3", "floor": 10, "open_time_s": 232.4866, "persons": 1}
+{"type": "DOOR_OPENED", "time_s": 231.0734, "elevator_id": "E2", "floor": 19, "alighted": ["R64", "R67"], "boarded": [], "denied": [], "persons": 2, "load_kg": 150.0}
+{"type": "DOOR_OPENED", "time_s": 232.4866, "elevator_id": "E3", "floor": 10, "alighted": ["R72"], "boarded": [], "denied": [], "persons": 0, "load_kg": 0.0}
+{"type": "DOOR_OPENING", "time_s": 233.9939, "elevator_id": "E4", "floor": 0, "open_time_s": 236.4939, "persons": 0}
+{"type": "DOOR_CLOSED", "time_s": 235.3148, "elevator_id": "E3", "floor": 10, "persons": 0}
+{"type": "MOVE", "time_s": 235.3148, "elevator_id": "E3", "from_pos": 10.0, "u0": 0.0, "to_floor": 3, "end_time_s": 241.8565, "kind": "task", "persons": 0, "motion": {"p0": 10.0, "target": 3, "direction": -1, "duration": 6.541666666666666, "phases": [[0.0, 0.0, 0.0, 0.8], [1.875, 1.40625, 1.5, 0.0], [4.666666666666666, 5.59375, 1.5, -0.8]]}}
+{"type": "DOOR_CLOSED", "time_s": 236.0371, "elevator_id": "E2", "floor": 19, "persons": 2}
+{"type": "STATE_SYNC", "time_s": 236.0371, "elevator_id": "E2", "reason": "drift", "floor": 19, "queue": [20, 5, 0, 4], "persons": 2, "door_status": null}
+{"type": "MOVE", "time_s": 236.0371, "elevator_id": "E2", "from_pos": 19.0, "u0": 0.0, "to_floor": 20, "end_time_s": 238.0371, "kind": "task", "persons": 2, "motion": {"p0": 19.0, "target": 20, "direction": 1, "duration": 2.0, "phases": [[0.0, 0.0, 0.0, 1.0], [1.0, 0.5, 1.0, -1.0]]}}
+{"type": "DOOR_OPENED", "time_s": 236.4939, "elevator_id": "E4", "floor": 0, "alighted": [], "boarded": ["R80", "R82", "R83"], "denied": [], "persons": 3, "load_kg": 225.0}
+{"type": "DOOR_OPENING", "time_s": 237.4346, "elevator_id": "E1", "floor": 15, "open_time_s": 239.4346, "persons": 2}
+{"type": "DOOR_OPENING", "time_s": 238.0371, "elevator_id": "E2", "floor": 20, "open_time_s": 240.0371, "persons": 2}
+{"type": "DOOR_OPENED", "time_s": 239.4346, "elevator_id": "E1", "floor": 15, "alighted": ["R63"], "boarded": [], "denied": [], "persons": 1, "load_kg": 75.0}
+{"type": "DOOR_OPENED", "time_s": 240.0371, "elevator_id": "E2", "floor": 20, "alighted": ["R65", "R74"], "boarded": [], "denied": [], "persons": 0, "load_kg": 0.0}
+{"type": "DOOR_CLOSED", "time_s": 241.4829, "elevator_id": "E4", "floor": 0, "persons": 3}
+{"type": "STATE_SYNC", "time_s": 241.4829, "elevator_id": "E4", "reason": "drift", "floor": 0, "queue": [15, 17, 18], "persons": 3, "door_status": null}
+{"type": "MOVE", "time_s": 241.4829, "elevator_id": "E4", "from_pos": 0.0, "u0": 0.0, "to_floor": 15, "end_time_s": 248.9829, "kind": "task", "persons": 3, "motion": {"p0": 0.0, "target": 15, "direction": 1, "duration": 7.5, "phases": [[0.0, 0.0, 0.0, 1.2], [2.5, 3.75, 3.0, 0.0], [5.0, 11.25, 3.0, -1.2]]}}
+{"type": "DOOR_OPENING", "time_s": 241.8565, "elevator_id": "E3", "floor": 3, "open_time_s": 243.3565, "persons": 0}
+{"type": "DOOR_CLOSED", "time_s": 242.9642, "elevator_id": "E1", "floor": 15, "persons": 1}
+{"type": "STATE_SYNC", "time_s": 242.9642, "elevator_id": "E1", "reason": "drift", "floor": 15, "queue": [20, 16, 8, 2, -2], "persons": 1, "door_status": null}
+{"type": "MOVE", "time_s": 242.9642, "elevator_id": "E1", "from_pos": 15.0, "u0": 0.0, "to_floor": 20, "end_time_s": 247.4642, "kind": "task", "persons": 1, "motion": {"p0": 15.0, "target": 20, "direction": 1, "duration": 4.5, "phases": [[0.0, 0.0, 0.0, 1.0], [2.0, 2.0, 2.0, 0.0], [2.5, 3.0, 2.0, -1.0]]}}
+{"type": "DOOR_OPENED", "time_s": 243.3565, "elevator_id": "E3", "floor": 3, "alighted": [], "boarded": ["R75", "R78"], "denied": [], "persons": 2, "load_kg": 150.0}
+{"type": "DOOR_CLOSED", "time_s": 244.9987, "elevator_id": "E2", "floor": 20, "persons": 0}
+{"type": "STATE_SYNC", "time_s": 244.9987, "elevator_id": "E2", "reason": "drift", "floor": 20, "queue": [5, 0, 4], "persons": 0, "door_status": null}
+{"type": "MOVE", "time_s": 244.9987, "elevator_id": "E2", "from_pos": 20.0, "u0": 0.0, "to_floor": 5, "end_time_s": 254.4987, "kind": "task", "persons": 0, "motion": {"p0": 20.0, "target": 5, "direction": -1, "duration": 9.5, "phases": [[0.0, 0.0, 0.0, 1.0], [2.0, 2.0, 2.0, 0.0], [7.5, 13.0, 2.0, -1.0]]}}
+{"type": "DOOR_CLOSED", "time_s": 246.9927, "elevator_id": "E3", "floor": 3, "persons": 2}
+{"type": "STATE_SYNC", "time_s": 246.9927, "elevator_id": "E3", "reason": "drift", "floor": 3, "queue": [0, -2, 0, 5], "persons": 2, "door_status": null}
+{"type": "MOVE", "time_s": 246.9927, "elevator_id": "E3", "from_pos": 3.0, "u0": 0.0, "to_floor": 0, "end_time_s": 250.8677, "kind": "task", "persons": 2, "motion": {"p0": 3.0, "target": 0, "direction": -1, "duration": 3.875, "phases": [[0.0, 0.0, 0.0, 0.8], [1.875, 1.40625, 1.5, 0.0], [2.0, 1.59375, 1.5, -0.8]]}}
+{"type": "DOOR_OPENING", "time_s": 247.4642, "elevator_id": "E1", "floor": 20, "open_time_s": 249.4642, "persons": 1}
+{"type": "ASSIGN", "time_s": 248.695, "request_id": "R87", "src": -2, "dst": 9, "elevator_id": "E1", "alloc_ms": 0.3561, "rho": 1.0, "hotspots": [[0, 12, 0.75]], "dedication": {"E3": 0, "E2": 0, "E4": 0}}
+{"type": "DOOR_OPENING", "time_s": 248.9829, "elevator_id": "E4", "floor": 15, "open_time_s": 251.4829, "persons": 3}
+{"type": "DOOR_OPENED", "time_s": 249.4642, "elevator_id": "E1", "floor": 20, "alighted": ["R70"], "boarded": [], "denied": [], "persons": 0, "load_kg": 0.0}
+{"type": "ASSIGN", "time_s": 250.836, "request_id": "R88", "src": 0, "dst": 20, "elevator_id": "E2", "alloc_ms": 0.3548, "rho": 1.0, "hotspots": [[0, 13, 0.765]], "dedication": {"E3": 0, "E2": 0, "E4": 0}}
+{"type": "DOOR_OPENING", "time_s": 250.8677, "elevator_id": "E3", "floor": 0, "open_time_s": 252.3677, "persons": 2}
+{"type": "ASSIGN", "time_s": 251.122, "request_id": "R89", "src": 0, "dst": 11, "elevator_id": "E4", "alloc_ms": 0.3455, "rho": 1.0, "hotspots": [[0, 14, 0.778]], "dedication": {"E3": 0, "E2": 0, "E4": 0}}
+{"type": "ASSIGN", "time_s": 251.267, "request_id": "R90", "src": 0, "dst": 9, "elevator_id": "E3", "alloc_ms": 0.3792, "rho": 1.0, "hotspots": [[0, 15, 0.789]], "dedication": {"E3": 0, "E2": 0, "E4": 0}}
+{"type": "DOOR_OPENED", "time_s": 251.4829, "elevator_id": "E4", "floor": 15, "alighted": ["R80"], "boarded": [], "denied": [], "persons": 2, "load_kg": 150.0}
+{"type": "ASSIGN", "time_s": 251.617, "request_id": "R91", "src": 0, "dst": 9, "elevator_id": "E3", "alloc_ms": 0.4285, "rho": 1.0, "hotspots": [[0, 16, 0.8]], "dedication": {"E3": 0, "E2": 0, "E4": 0}}
+{"type": "DOOR_OPENED", "time_s": 252.3677, "elevator_id": "E3", "floor": 0, "alighted": ["R78"], "boarded": [], "denied": [], "persons": 1, "load_kg": 75.0}
+{"type": "DOOR_CLOSED", "time_s": 252.871, "elevator_id": "E1", "floor": 20, "persons": 0}
+{"type": "MOVE", "time_s": 252.871, "elevator_id": "E1", "from_pos": 20.0, "u0": 0.0, "to_floor": 16, "end_time_s": 256.871, "kind": "task", "persons": 0, "motion": {"p0": 20.0, "target": 16, "direction": -1, "duration": 4.0, "phases": [[0.0, 0.0, 0.0, 1.0], [2.0, 2.0, 2.0, -1.0]]}}
+{"type": "DOOR_OPENING", "time_s": 254.4987, "elevator_id": "E2", "floor": 5, "open_time_s": 256.4987, "persons": 0}
+{"type": "ASSIGN", "time_s": 254.584, "request_id": "R92", "src": 2, "dst": 0, "elevator_id": "E1", "alloc_ms": 0.453, "rho": 1.0, "hotspots": [[0, 16, 0.8]], "dedication": {"E3": 0, "E2": 0, "E4": 0}}
+{"type": "DOOR_CLOSED", "time_s": 254.7876, "elevator_id": "E3", "floor": 0, "persons": 1}
+{"type": "STATE_SYNC", "time_s": 254.7876, "elevator_id": "E3", "reason": "drift", "floor": 0, "queue": [-2, 0, 5, 9], "persons": 1, "door_status": null}
+{"type": "MOVE", "time_s": 254.7876, "elevator_id": "E3", "from_pos": 0.0, "u0": 0.0, "to_floor": -2, "end_time_s": 257.9499, "kind": "task", "persons": 1, "motion": {"p0": 0.0, "target": -2, "direction": -1, "duration": 3.162277660168379, "phases": [[0.0, 0.0, 0.0, 0.8], [1.5811388300841895, 1.0, 1.2649110640673518, -0.8]]}}
+{"type": "DOOR_CLOSED", "time_s": 255.1304, "elevator_id": "E4", "floor": 15, "persons": 2}
+{"type": "MOVE", "time_s": 255.1304, "elevator_id": "E4", "from_pos": 15.0, "u0": 0.0, "to_floor": 17, "end_time_s": 257.7124, "kind": "task", "persons": 2, "motion": {"p0": 15.0, "target": 17, "direction": 1, "duration": 2.5819888974716116, "phases": [[0.0, 0.0, 0.0, 1.2], [1.2909944487358058, 1.0000000000000002, 1.5491933384829668, -1.2]]}}
+{"type": "DOOR_OPENED", "time_s": 256.4987, "elevator_id": "E2", "floor": 5, "alighted": [], "boarded": ["R85"], "denied": [], "persons": 1, "load_kg": 75.0}
+{"type": "DOOR_OPENING", "time_s": 256.871, "elevator_id": "E1", "floor": 16, "open_time_s": 258.871, "persons": 0}
+{"type": "DOOR_OPENING", "time_s": 257.7124, "elevator_id": "E4", "floor": 17, "open_time_s": 260.2124, "persons": 2}
+{"type": "DOOR_OPENING", "time_s": 257.9499, "elevator_id": "E3", "floor": -2, "open_time_s": 259.4499, "persons": 1}
+{"type": "DOOR_OPENED", "time_s": 258.871, "elevator_id": "E1", "floor": 16, "alighted": [], "boarded": ["R81"], "denied": [], "persons": 1, "load_kg": 75.0}
+{"type": "ASSIGN", "time_s": 259.305, "request_id": "R93", "src": 0, "dst": 14, "elevator_id": "E2", "alloc_ms": 0.4235, "rho": 1.0, "hotspots": [[0, 16, 0.8]], "dedication": {"E3": 0, "E2": 0, "E4": 0}}
+{"type": "DOOR_OPENED", "time_s": 259.4499, "elevator_id": "E3", "floor": -2, "alighted": ["R75"], "boarded": [], "denied": [], "persons": 0, "load_kg": 0.0}
+{"type": "DOOR_CLOSED", "time_s": 260.1521, "elevator_id": "E2", "floor": 5, "persons": 1}
+{"type": "STATE_SYNC", "time_s": 260.1521, "elevator_id": "E2", "reason": "drift", "floor": 5, "queue": [0, 4, 14, 20], "persons": 1, "door_status": null}
+{"type": "MOVE", "time_s": 260.1521, "elevator_id": "E2", "from_pos": 5.0, "u0": 0.0, "to_floor": 0, "end_time_s": 264.6521, "kind": "task", "persons": 1, "motion": {"p0": 5.0, "target": 0, "direction": -1, "duration": 4.5, "phases": [[0.0, 0.0, 0.0, 1.0], [2.0, 2.0, 2.0, 0.0], [2.5, 3.0, 2.0, -1.0]]}}
+{"type": "DOOR_OPENED", "time_s": 260.2124, "elevator_id": "E4", "floor": 17, "alighted": ["R82"], "boarded": [], "denied": [], "persons": 1, "load_kg": 75.0}
+{"type": "ASSIGN", "time_s": 260.954, "request_id": "R94", "src": -1, "dst": 1, "elevator_id": "E1", "alloc_ms": 0.4726, "rho": 1.0, "hotspots": [[0, 15, 0.75]], "dedication": {"E3": 0, "E2": 0, "E4": 0}}
+{"type": "ASSIGN", "time_s": 261.151, "request_id": "R95", "src": 0, "dst": 5, "elevator_id": "E3", "alloc_ms": 0.4473, "rho": 1.0, "hotspots": [[0, 16, 0.762]], "dedication": {"E3": 0, "E2": 0, "E4": 0}}
+{"type": "DOOR_CLOSED", "time_s": 262.1062, "elevator_id": "E1", "floor": 16, "persons": 1}
+{"type": "MOVE", "time_s": 262.1062, "elevator_id": "E1", "from_pos": 16.0, "u0": 0.0, "to_floor": 8, "end_time_s": 268.1062, "kind": "task", "persons": 1, "motion": {"p0": 16.0, "target": 8, "direction": -1, "duration": 6.0, "phases": [[0.0, 0.0, 0.0, 1.0], [2.0, 2.0, 2.0, 0.0], [4.0, 6.0, 2.0, -1.0]]}}
+{"type": "DOOR_CLOSED", "time_s": 262.4298, "elevator_id": "E3", "floor": -2, "persons": 0}
+{"type": "STATE_SYNC", "time_s": 262.4298, "elevator_id": "E3", "reason": "drift", "floor": -2, "queue": [0, 5, 9], "persons": 0, "door_status": null}
+{"type": "MOVE", "time_s": 262.4298, "elevator_id": "E3", "from_pos": -2.0, "u0": 0.0, "to_floor": 0, "end_time_s": 265.5921, "kind": "task", "persons": 0, "motion": {"p0": -2.0, "target": 0, "direction": 1, "duration": 3.162277660168379, "phases": [[0.0, 0.0, 0.0, 0.8], [1.5811388300841895, 1.0, 1.2649110640673518, -0.8]]}}
+{"type": "ASSIGN", "time_s": 262.596, "request_id": "R96", "src": -2, "dst": 16, "elevator_id": "E1", "alloc_ms": 0.3831, "rho": 1.0, "hotspots": [[0, 16, 0.727]], "dedication": {"E3": 0, "E2": 0}}
+{"type": "DOOR_CLOSED", "time_s": 264.0946, "elevator_id": "E4", "floor": 17, "persons": 1}
+{"type": "STATE_SYNC", "time_s": 264.0946, "elevator_id": "E4", "reason": "drift", "floor": 17, "queue": [18, 0, 11], "persons": 1, "door_status": null}
+{"type": "MOVE", "time_s": 264.0946, "elevator_id": "E4", "from_pos": 17.0, "u0": 0.0, "to_floor": 18, "end_time_s": 265.9203, "kind": "task", "persons": 1, "motion": {"p0": 17.0, "target": 18, "direction": 1, "duration": 1.8257418583505536, "phases": [[0.0, 0.0, 0.0, 1.2], [0.9128709291752768, 0.4999999999999999, 1.0954451150103321, -1.2]]}}
+{"type": "DOOR_OPENING", "time_s": 264.6521, "elevator_id": "E2", "floor": 0, "open_time_s": 266.6521, "persons": 1}
+{"type": "DOOR_OPENING", "time_s": 265.5921, "elevator_id": "E3", "floor": 0, "open_time_s": 267.0921, "persons": 0}
+{"type": "DOOR_OPENING", "time_s": 265.9203, "elevator_id": "E4", "floor": 18, "open_time_s": 268.4203, "persons": 1}
+{"type": "DOOR_OPENED", "time_s": 266.6521, "elevator_id": "E2", "floor": 0, "alighted": ["R85"], "boarded": ["R84", "R86", "R88", "R93"], "denied": [], "persons": 4, "load_kg": 300.0}
+{"type": "DOOR_OPENED", "time_s": 267.0921, "elevator_id": "E3", "floor": 0, "alighted": [], "boarded": ["R77", "R90", "R91", "R95"], "denied": [], "persons": 4, "load_kg": 300.0}
+{"type": "DOOR_OPENING", "time_s": 268.1062, "elevator_id": "E1", "floor": 8, "open_time_s": 270.1062, "persons": 1}
+{"type": "DOOR_OPENED", "time_s": 268.4203, "elevator_id": "E4", "floor": 18, "alighted": ["R83"], "boarded": [], "denied": [], "persons": 0, "load_kg": 0.0}
+{"type": "DOOR_OPENED", "time_s": 270.1062, "elevator_id": "E1", "floor": 8, "alighted": [], "boarded": ["R79"], "denied": [], "persons": 2, "load_kg": 150.0}
+{"type": "DOOR_CLOSED", "time_s": 272.2791, "elevator_id": "E4", "floor": 18, "persons": 0}
+{"type": "STATE_SYNC", "time_s": 272.2791, "elevator_id": "E4", "reason": "drift", "floor": 18, "queue": [0, 11], "persons": 0, "door_status": null}
+{"type": "MOVE", "time_s": 272.2791, "elevator_id": "E4", "from_pos": 18.0, "u0": 0.0, "to_floor": 0, "end_time_s": 280.7791, "kind": "task", "persons": 0, "motion": {"p0": 18.0, "target": 0, "direction": -1, "duration": 8.5, "phases": [[0.0, 0.0, 0.0, 1.2], [2.5, 3.75, 3.0, 0.0], [6.0, 14.25, 3.0, -1.2]]}}
+{"type": "DOOR_CLOSED", "time_s": 273.101, "elevator_id": "E1", "floor": 8, "persons": 2}
+{"type": "MOVE", "time_s": 273.101, "elevator_id": "E1", "from_pos": 8.0, "u0": 0.0, "to_floor": 2, "end_time_s": 278.101, "kind": "task", "persons": 2, "motion": {"p0": 8.0, "target": 2, "direction": -1, "duration": 5.0, "phases": [[0.0, 0.0, 0.0, 1.0], [2.0, 2.0, 2.0, 0.0], [3.0, 4.0, 2.0, -1.0]]}}
+{"type": "DOOR_CLOSED", "time_s": 274.2852, "elevator_id": "E3", "floor": 0, "persons": 4}
+{"type": "STATE_SYNC", "time_s": 274.2852, "elevator_id": "E3", "reason": "drift", "floor": 0, "queue": [5, 9], "persons": 4, "door_status": null}
+{"type": "MOVE", "time_s": 274.2852, "elevator_id": "E3", "from_pos": 0.0, "u0": 0.0, "to_floor": 5, "end_time_s": 279.4935, "kind": "task", "persons": 4, "motion": {"p0": 0.0, "target": 5, "direction": 1, "duration": 5.208333333333333, "phases": [[0.0, 0.0, 0.0, 0.8], [1.875, 1.40625, 1.5, 0.0], [3.333333333333333, 3.59375, 1.5, -0.8]]}}
+{"type": "DOOR_CLOSED", "time_s": 275.8506, "elevator_id": "E2", "floor": 0, "persons": 4}
+{"type": "STATE_SYNC", "time_s": 275.8506, "elevator_id": "E2", "reason": "drift", "floor": 0, "queue": [4, 14, 20], "persons": 4, "door_status": null}
+{"type": "MOVE", "time_s": 275.8506, "elevator_id": "E2", "from_pos": 0.0, "u0": 0.0, "to_floor": 4, "end_time_s": 279.8506, "kind": "task", "persons": 4, "motion": {"p0": 0.0, "target": 4, "direction": 1, "duration": 4.0, "phases": [[0.0, 0.0, 0.0, 1.0], [2.0, 2.0, 2.0, -1.0]]}}
+{"type": "DOOR_OPENING", "time_s": 278.101, "elevator_id": "E1", "floor": 2, "open_time_s": 280.101, "persons": 2}
+{"type": "ASSIGN", "time_s": 279.284, "request_id": "R97", "src": 0, "dst": 15, "elevator_id": "E4", "alloc_ms": 0.4266, "rho": 1.0, "hotspots": [[0, 12, 0.8]], "dedication": {"E2": 0, "E3": 0, "E4": 0}}
+{"type": "DOOR_OPENING", "time_s": 279.4935, "elevator_id": "E3", "floor": 5, "open_time_s": 280.9935, "persons": 4}
+{"type": "DOOR_OPENING", "time_s": 279.8506, "elevator_id": "E2", "floor": 4, "open_time_s": 281.8506, "persons": 4}
+{"type": "DOOR_OPENED", "time_s": 280.101, "elevator_id": "E1", "floor": 2, "alighted": ["R81"], "boarded": ["R92"], "denied": [], "persons": 2, "load_kg": 150.0}
+{"type": "DOOR_OPENING", "time_s": 280.7791, "elevator_id": "E4", "floor": 0, "open_time_s": 283.2791, "persons": 0}
+{"type": "DOOR_OPENED", "time_s": 280.9935, "elevator_id": "E3", "floor": 5, "alighted": ["R77", "R95"], "boarded": [], "denied": [], "persons": 2, "load_kg": 150.0}
+{"type": "ASSIGN", "time_s": 281.548, "request_id": "R98", "src": 0, "dst": 14, "elevator_id": "E4", "alloc_ms": 0.4189, "rho": 1.0, "hotspots": [[0, 12, 0.8]], "dedication": {"E4": 0, "E2": 0, "E3": 0}}
+{"type": "DOOR_OPENED", "time_s": 281.8506, "elevator_id": "E2", "floor": 4, "alighted": ["R84", "R86"], "boarded": [], "denied": [], "persons": 2, "load_kg": 150.0}
+{"type": "DOOR_OPENED", "time_s": 283.2791, "elevator_id": "E4", "floor": 0, "alighted": [], "boarded": ["R89", "R97", "R98"], "denied": [], "persons": 3, "load_kg": 225.0}
+{"type": "DOOR_CLOSED", "time_s": 283.9302, "elevator_id": "E1", "floor": 2, "persons": 2}
+{"type": "STATE_SYNC", "time_s": 283.9302, "elevator_id": "E1", "reason": "drift", "floor": 2, "queue": [0, -2, -1, 1, 9, 16], "persons": 2, "door_status": null}
+{"type": "MOVE", "time_s": 283.9302, "elevator_id": "E1", "from_pos": 2.0, "u0": 0.0, "to_floor": 0, "end_time_s": 286.7586, "kind": "task", "persons": 2, "motion": {"p0": 2.0, "target": 0, "direction": -1, "duration": 2.8284271247461903, "phases": [[0.0, 0.0, 0.0, 1.0], [1.4142135623730951, 1.0000000000000002, 1.4142135623730951, -1.0]]}}
+{"type": "DOOR_CLOSED", "time_s": 284.7422, "elevator_id": "E3", "floor": 5, "persons": 2}
+{"type": "MOVE", "time_s": 284.7422, "elevator_id": "E3", "from_pos": 5.0, "u0": 0.0, "to_floor": 9, "end_time_s": 289.2839, "kind": "task", "persons": 2, "motion": {"p0": 5.0, "target": 9, "direction": 1, "duration": 4.541666666666666, "phases": [[0.0, 0.0, 0.0, 0.8], [1.875, 1.40625, 1.5, 0.0], [2.6666666666666665, 2.59375, 1.5, -0.8]]}}
+{"type": "DOOR_OPENING", "time_s": 286.7586, "elevator_id": "E1", "floor": 0, "open_time_s": 288.7586, "persons": 2}
+{"type": "DOOR_CLOSED", "time_s": 286.8421, "elevator_id": "E2", "floor": 4, "persons": 2}
+{"type": "STATE_SYNC", "time_s": 286.8421, "elevator_id": "E2", "reason": "drift", "floor": 4, "queue": [14, 20], "persons": 2, "door_status": null}
+{"type": "MOVE", "time_s": 286.8421, "elevator_id": "E2", "from_pos": 4.0, "u0": 0.0, "to_floor": 14, "end_time_s": 293.8421, "kind": "task", "persons": 2, "motion": {"p0": 4.0, "target": 14, "direction": 1, "duration": 7.0, "phases": [[0.0, 0.0, 0.0, 1.0], [2.0, 2.0, 2.0, 0.0], [5.0, 8.0, 2.0, -1.0]]}}
+{"type": "DOOR_CLOSED", "time_s": 288.5772, "elevator_id": "E4", "floor": 0, "persons": 3}
+{"type": "MOVE", "time_s": 288.5772, "elevator_id": "E4", "from_pos": 0.0, "u0": 0.0, "to_floor": 11, "end_time_s": 294.7439, "kind": "task", "persons": 3, "motion": {"p0": 0.0, "target": 11, "direction": 1, "duration": 6.166666666666667, "phases": [[0.0, 0.0, 0.0, 1.2], [2.5, 3.75, 3.0, 0.0], [3.666666666666667, 7.25, 3.0, -1.2]]}}
+{"type": "DOOR_OPENED", "time_s": 288.7586, "elevator_id": "E1", "floor": 0, "alighted": ["R92"], "boarded": [], "denied": [], "persons": 1, "load_kg": 75.0}
+{"type": "DOOR_OPENING", "time_s": 289.2839, "elevator_id": "E3", "floor": 9, "open_time_s": 290.7839, "persons": 2}
+{"type": "DOOR_OPENED", "time_s": 290.7839, "elevator_id": "E3", "floor": 9, "alighted": ["R90", "R91"], "boarded": [], "denied": [], "persons": 0, "load_kg": 0.0}
+{"type": "DOOR_CLOSED", "time_s": 291.3654, "elevator_id": "E1", "floor": 0, "persons": 1}
+{"type": "STATE_SYNC", "time_s": 291.3654, "elevator_id": "E1", "reason": "drift", "floor": 0, "queue": [-2, -1, 1, 9, 16], "persons": 1, "door_status": null}
+{"type": "MOVE", "time_s": 291.3654, "elevator_id": "E1", "from_pos": 0.0, "u0": 0.0, "to_floor": -2, "end_time_s": 294.1938, "kind": "task", "persons": 1, "motion": {"p0": 0.0, "target": -2, "direction": -1, "duration": 2.8284271247461903, "phases": [[0.0, 0.0, 0.0, 1.0], [1.4142135623730951, 1.0000000000000002, 1.4142135623730951, -1.0]]}}
+{"type": "ASSIGN", "time_s": 292.198, "request_id": "R99", "src": 0, "dst": 4, "elevator_id": "E3", "alloc_ms": 0.3559, "rho": 0.75, "hotspots": [[0, 10, 0.769]], "dedication": {"E4": 0, "E3": 0, "E2": 0}}
+{"type": "DOOR_OPENING", "time_s": 293.8421, "elevator_id": "E2", "floor": 14, "open_time_s": 295.8421, "persons": 2}
+{"type": "DOOR_OPENING", "time_s": 294.1938, "elevator_id": "E1", "floor": -2, "open_time_s": 296.1938, "persons": 1}
+{"type": "DOOR_OPENING", "time_s": 294.7439, "elevator_id": "E4", "floor": 11, "open_time_s": 297.2439, "persons": 3}
+{"type": "DOOR_CLOSED", "time_s": 294.847, "elevator_id": "E3", "floor": 9, "persons": 0}
+{"type": "MOVE", "time_s": 294.847, "elevator_id": "E3", "from_pos": 9.0, "u0": 0.0, "to_floor": 0, "end_time_s": 302.722, "kind": "task", "persons": 0, "motion": {"p0": 9.0, "target": 0, "direction": -1, "duration": 7.875, "phases": [[0.0, 0.0, 0.0, 0.8], [1.875, 1.40625, 1.5, 0.0], [6.0, 7.59375, 1.5, -0.8]]}}
+{"type": "DOOR_OPENED", "time_s": 295.8421, "elevator_id": "E2", "floor": 14, "alighted": ["R93"], "boarded": [], "denied": [], "persons": 1, "load_kg": 75.0}
+{"type": "DOOR_OPENED", "time_s": 296.1938, "elevator_id": "E1", "floor": -2, "alighted": ["R79"], "boarded": ["R87", "R96"], "denied": [], "persons": 2, "load_kg": 150.0}
+{"type": "DOOR_OPENED", "time_s": 297.2439, "elevator_id": "E4", "floor": 11, "alighted": ["R89"], "boarded": [], "denied": [], "persons": 2, "load_kg": 150.0}
+{"type": "ASSIGN", "time_s": 298.125, "request_id": "R100", "src": 0, "dst": 5, "elevator_id": "E3", "alloc_ms": 0.358, "rho": 1.0, "hotspots": [[0, 11, 0.786]], "dedication": {"E3": 0, "E4": 0, "E2": 0}}
+{"type": "ASSIGN", "time_s": 298.159, "request_id": "R101", "src": 0, "dst": 12, "elevator_id": "E2", "alloc_ms": 0.2981, "rho": 1.0, "hotspots": [[0, 12, 0.8]], "dedication": {"E3": 0, "E4": 0, "E2": 0}}
+{"type": "DOOR_CLOSED", "time_s": 298.7439, "elevator_id": "E2", "floor": 14, "persons": 1}
+{"type": "STATE_SYNC", "time_s": 298.7439, "elevator_id": "E2", "reason": "drift", "floor": 14, "queue": [20, 0, 12], "persons": 1, "door_status": null}
+{"type": "MOVE", "time_s": 298.7439, "elevator_id": "E2", "from_pos": 14.0, "u0": 0.0, "to_floor": 20, "end_time_s": 303.7439, "kind": "task", "persons": 1, "motion": {"p0": 14.0, "target": 20, "direction": 1, "duration": 5.0, "phases": [[0.0, 0.0, 0.0, 1.0], [2.0, 2.0, 2.0, 0.0], [3.0, 4.0, 2.0, -1.0]]}}
+{"type": "DOOR_CLOSED", "time_s": 300.864, "elevator_id": "E4", "floor": 11, "persons": 2}
+{"type": "MOVE", "time_s": 300.864, "elevator_id": "E4", "from_pos": 11.0, "u0": 0.0, "to_floor": 14, "end_time_s": 304.0262, "kind": "task", "persons": 2, "motion": {"p0": 11.0, "target": 14, "direction": 1, "duration": 3.1622776601683795, "phases": [[0.0, 0.0, 0.0, 1.2], [1.5811388300841898, 1.5, 1.8973665961010275, -1.2]]}}
+{"type": "DOOR_CLOSED", "time_s": 301.9672, "elevator_id": "E1", "floor": -2, "persons": 2}
+{"type": "MOVE", "time_s": 301.9672, "elevator_id": "E1", "from_pos": -2.0, "u0": 0.0, "to_floor": -1, "end_time_s": 303.9672, "kind": "task", "persons": 2, "motion": {"p0": -2.0, "target": -1, "direction": 1, "duration": 2.0, "phases": [[0.0, 0.0, 0.0, 1.0], [1.0, 0.5, 1.0, -1.0]]}}
+{"type": "ASSIGN", "time_s": 301.993, "request_id": "R102", "src": 0, "dst": 5, "elevator_id": "E3", "alloc_ms": 0.3745, "rho": 1.0, "hotspots": [[0, 13, 0.812]], "dedication": {"E3": 0, "E4": 0, "E2": 0}}
+{"type": "DOOR_OPENING", "time_s": 302.722, "elevator_id": "E3", "floor": 0, "open_time_s": 304.222, "persons": 0}
+{"type": "DOOR_OPENING", "time_s": 303.7439, "elevator_id": "E2", "floor": 20, "open_time_s": 305.7439, "persons": 1}
+{"type": "DOOR_OPENING", "time_s": 303.9672, "elevator_id": "E1", "floor": -1, "open_time_s": 305.9672, "persons": 2}
+{"type": "DOOR_OPENING", "time_s": 304.0262, "elevator_id": "E4", "floor": 14, "open_time_s": 306.5262, "persons": 2}
+{"type": "DOOR_OPENED", "time_s": 304.222, "elevator_id": "E3", "floor": 0, "alighted": [], "boarded": ["R99", "R100", "R102"], "denied": [], "persons": 3, "load_kg": 225.0}
+{"type": "ASSIGN", "time_s": 305.434, "request_id": "R103", "src": 0, "dst": 2, "elevator_id": "E2", "alloc_ms": 0.3763, "rho": 1.0, "hotspots": [[0, 14, 0.824]], "dedication": {"E3": 0, "E4": 0, "E2": 0}}
+{"type": "DOOR_OPENED", "time_s": 305.7439, "elevator_id": "E2", "floor": 20, "alighted": ["R88"], "boarded": [], "denied": [], "persons": 0, "load_kg": 0.0}
+{"type": "DOOR_OPENED", "time_s": 305.9672, "elevator_id": "E1", "floor": -1, "alighted": [], "boarded": ["R94"], "denied": [], "persons": 3, "load_kg": 225.0}
+{"type": "DOOR_OPENED", "time_s": 306.5262, "elevator_id": "E4", "floor": 14, "alighted": ["R98"], "boarded": [], "denied": [], "persons": 1, "load_kg": 75.0}
+{"type": "ASSIGN", "time_s": 307.749, "request_id": "R104", "src": 0, "dst": 2, "elevator_id": "E2", "alloc_ms": 0.3065, "rho": 1.0, "hotspots": [[0, 15, 0.833]], "dedication": {"E3": 0, "E4": 0, "E2": 0}}
+{"type": "ASSIGN", "time_s": 308.681, "request_id": "R105", "src": 4, "dst": 1, "elevator_id": "E1", "alloc_ms": 0.3051, "rho": 1.0, "hotspots": [[0, 15, 0.789]], "dedication": {"E3": 0, "E4": 0, "E2": 0}}
+{"type": "DOOR_CLOSED", "time_s": 308.9451, "elevator_id": "E2", "floor": 20, "persons": 0}
+{"type": "MOVE", "time_s": 308.9451, "elevator_id": "E2", "from_pos": 20.0, "u0": 0.0, "to_floor": 0, "end_time_s": 320.9451, "kind": "task", "persons": 0, "motion": {"p0": 20.0, "target": 0, "direction": -1, "duration": 12.0, "phases": [[0.0, 0.0, 0.0, 1.0], [2.0, 2.0, 2.0, 0.0], [10.0, 18.0, 2.0, -1.0]]}}
+{"type": "DOOR_CLOSED", "time_s": 309.4675, "elevator_id": "E4", "floor": 14, "persons": 1}
+{"type": "STATE_SYNC", "time_s": 309.4675, "elevator_id": "E4", "reason": "drift", "floor": 14, "queue": [15], "persons": 1, "door_status": null}
+{"type": "MOVE", "time_s": 309.4675, "elevator_id": "E4", "from_pos": 14.0, "u0": 0.0, "to_floor": 15, "end_time_s": 311.2933, "kind": "task", "persons": 1, "motion": {"p0": 14.0, "target": 15, "direction": 1, "duration": 1.8257418583505536, "phases": [[0.0, 0.0, 0.0, 1.2], [0.9128709291752768, 0.4999999999999999, 1.0954451150103321, -1.2]]}}
+{"type": "DOOR_CLOSED", "time_s": 309.5953, "elevator_id": "E3", "floor": 0, "persons": 3}
+{"type": "STATE_SYNC", "time_s": 309.5953, "elevator_id": "E3", "reason": "drift", "floor": 0, "queue": [4, 5], "persons": 3, "door_status": null}
+{"type": "MOVE", "time_s": 309.5953, "elevator_id": "E3", "from_pos": 0.0, "u0": 0.0, "to_floor": 4, "end_time_s": 314.137, "kind": "task", "persons": 3, "motion": {"p0": 0.0, "target": 4, "direction": 1, "duration": 4.541666666666666, "phases": [[0.0, 0.0, 0.0, 0.8], [1.875, 1.40625, 1.5, 0.0], [2.6666666666666665, 2.59375, 1.5, -0.8]]}}
+{"type": "DOOR_CLOSED", "time_s": 310.0736, "elevator_id": "E1", "floor": -1, "persons": 3}
+{"type": "STATE_SYNC", "time_s": 310.0736, "elevator_id": "E1", "reason": "drift", "floor": -1, "queue": [1, 9, 16, 4, 1], "persons": 3, "door_status": null}
+{"type": "MOVE", "time_s": 310.0736, "elevator_id": "E1", "from_pos": -1.0, "u0": 0.0, "to_floor": 1, "end_time_s": 312.902, "kind": "task", "persons": 3, "motion": {"p0": -1.0, "target": 1, "direction": 1, "duration": 2.8284271247461903, "phases": [[0.0, 0.0, 0.0, 1.0], [1.4142135623730951, 1.0000000000000002, 1.4142135623730951, -1.0]]}}
+{"type": "DOOR_OPENING", "time_s": 311.2933, "elevator_id": "E4", "floor": 15, "open_time_s": 313.7933, "persons": 1}
+{"type": "ASSIGN", "time_s": 311.76, "request_id": "R106", "src": -2, "dst": 6, "elevator_id": "E1", "alloc_ms": 0.5327, "rho": 1.0, "hotspots": [[0, 11, 0.733]], "dedication": {"E3": 0, "E4": 0}}
+{"type": "ASSIGN", "time_s": 312.116, "request_id": "R107", "src": 0, "dst": 18, "elevator_id": "E4", "alloc_ms": 0.3654, "rho": 1.0, "hotspots": [[0, 12, 0.75]], "dedication": {"E3": 0, "E4": 0, "E1": 0}}
+{"type": "DOOR_OPENING", "time_s": 312.902, "elevator_id": "E1", "floor": 1, "open_time_s": 314.902, "persons": 3}
+{"type": "DOOR_OPENED", "time_s": 313.7933, "elevator_id": "E4", "floor": 15, "alighted": ["R97"], "boarded": [], "denied": [], "persons": 0, "load_kg": 0.0}
+{"type": "ASSIGN", "time_s": 313.831, "request_id": "R108", "src": 8, "dst": 19, "elevator_id": "E2", "alloc_ms": 0.3125, "rho": 1.0, "hotspots": [[0, 12, 0.706]], "dedication": {"E1": 0, "E3": 0}}
+{"type": "DOOR_OPENING", "time_s": 314.137, "elevator_id": "E3", "floor": 4, "open_time_s": 315.637, "persons": 3}
+{"type": "DOOR_OPENED", "time_s": 314.902, "elevator_id": "E1", "floor": 1, "alighted": ["R94"], "boarded": [], "denied": [], "persons": 2, "load_kg": 150.0}
+{"type": "DOOR_OPENED", "time_s": 315.637, "elevator_id": "E3", "floor": 4, "alighted": ["R99"], "boarded": [], "denied": [], "persons": 2, "load_kg": 150.0}
+{"type": "ASSIGN", "time_s": 315.648, "request_id": "R109", "src": 5, "dst": 0, "elevator_id": "E3", "alloc_ms": 0.3605, "rho": 1.0, "hotspots": [[0, 12, 0.706]], "dedication": {"E1": 0, "E3": 0}}
+{"type": "DOOR_CLOSED", "time_s": 317.5019, "elevator_id": "E4", "floor": 15, "persons": 0}
+{"type": "MOVE", "time_s": 317.5019, "elevator_id": "E4", "from_pos": 15.0, "u0": 0.0, "to_floor": 0, "end_time_s": 325.0019, "kind": "task", "persons": 0, "motion": {"p0": 15.0, "target": 0, "direction": -1, "duration": 7.5, "phases": [[0.0, 0.0, 0.0, 1.2], [2.5, 3.75, 3.0, 0.0], [5.0, 11.25, 3.0, -1.2]]}}
+{"type": "DOOR_CLOSED", "time_s": 317.9795, "elevator_id": "E1", "floor": 1, "persons": 2}
+{"type": "MOVE", "time_s": 317.9795, "elevator_id": "E1", "from_pos": 1.0, "u0": 0.0, "to_floor": 9, "end_time_s": 323.9795, "kind": "task", "persons": 2, "motion": {"p0": 1.0, "target": 9, "direction": 1, "duration": 6.0, "phases": [[0.0, 0.0, 0.0, 1.0], [2.0, 2.0, 2.0, 0.0], [4.0, 6.0, 2.0, -1.0]]}}
+{"type": "DOOR_CLOSED", "time_s": 318.2969, "elevator_id": "E3", "floor": 4, "persons": 2}
+{"type": "MOVE", "time_s": 318.2969, "elevator_id": "E3", "from_pos": 4.0, "u0": 0.0, "to_floor": 5, "end_time_s": 320.533, "kind": "task", "persons": 2, "motion": {"p0": 4.0, "target": 5, "direction": 1, "duration": 2.2360679774997894, "phases": [[0.0, 0.0, 0.0, 0.8], [1.1180339887498947, 0.49999999999999994, 0.8944271909999159, -0.8]]}}
+{"type": "DOOR_OPENING", "time_s": 320.533, "elevator_id": "E3", "floor": 5, "open_time_s": 322.033, "persons": 2}
+{"type": "DOOR_OPENING", "time_s": 320.9451, "elevator_id": "E2", "floor": 0, "open_time_s": 322.9451, "persons": 0}
+{"type": "DOOR_OPENED", "time_s": 322.033, "elevator_id": "E3", "floor": 5, "alighted": ["R100", "R102"], "boarded": ["R109"], "denied": [], "persons": 1, "load_kg": 75.0}
+{"type": "DOOR_OPENED", "time_s": 322.9451, "elevator_id": "E2", "floor": 0, "alighted": [], "boarded": ["R101", "R103", "R104"], "denied": [], "persons": 3, "load_kg": 225.0}
+{"type": "DOOR_OPENING", "time_s": 323.9795, "elevator_id": "E1", "floor": 9, "open_time_s": 325.9795, "persons": 2}
+{"type": "ASSIGN", "time_s": 324.891, "request_id": "R110", "src": 8, "dst": 0, "elevator_id": "E3", "alloc_ms": 0.3608, "rho": 1.0, "hotspots": [[0, 11, 0.786]], "dedication": {"E3": 0, "E1": 0, "E4": 0}}
+{"type": "DOOR_OPENING", "time_s": 325.0019, "elevator_id": "E4", "floor": 0, "open_time_s": 327.5019, "persons": 0}
+{"type": "DOOR_OPENED", "time_s": 325.9795, "elevator_id": "E1", "floor": 9, "alighted": ["R87"], "boarded": [], "denied": [], "persons": 1, "load_kg": 75.0}
+{"type": "DOOR_OPENED", "time_s": 327.5019, "elevator_id": "E4", "floor": 0, "alighted": [], "boarded": ["R107"], "denied": [], "persons": 1, "load_kg": 75.0}
+{"type": "DOOR_CLOSED", "time_s": 328.3121, "elevator_id": "E2", "floor": 0, "persons": 3}
+{"type": "MOVE", "time_s": 328.3121, "elevator_id": "E2", "from_pos": 0.0, "u0": 0.0, "to_floor": 2, "end_time_s": 331.1405, "kind": "task", "persons": 3, "motion": {"p0": 0.0, "target": 2, "direction": 1, "duration": 2.8284271247461903, "phases": [[0.0, 0.0, 0.0, 1.0], [1.4142135623730951, 1.0000000000000002, 1.4142135623730951, -1.0]]}}
+{"type": "DOOR_CLOSED", "time_s": 328.7865, "elevator_id": "E3", "floor": 5, "persons": 1}
+{"type": "STATE_SYNC", "time_s": 328.7865, "elevator_id": "E3", "reason": "drift", "floor": 5, "queue": [0, 8, 0], "persons": 1, "door_status": null}
+{"type": "MOVE", "time_s": 328.7865, "elevator_id": "E3", "from_pos": 5.0, "u0": 0.0, "to_floor": 0, "end_time_s": 333.9949, "kind": "task", "persons": 1, "motion": {"p0": 5.0, "target": 0, "direction": -1, "duration": 5.208333333333333, "phases": [[0.0, 0.0, 0.0, 0.8], [1.875, 1.40625, 1.5, 0.0], [3.333333333333333, 3.59375, 1.5, -0.8]]}}
+{"type": "DOOR_CLOSED", "time_s": 328.9033, "elevator_id": "E1", "floor": 9, "persons": 1}
+{"type": "STATE_SYNC", "time_s": 328.9033, "elevator_id": "E1", "reason": "drift", "floor": 9, "queue": [16, 4, 1, -2, 6], "persons": 1, "door_status": null}
+{"type": "MOVE", "time_s": 328.9033, "elevator_id": "E1", "from_pos": 9.0, "u0": 0.0, "to_floor": 16, "end_time_s": 334.4033, "kind": "task", "persons": 1, "motion": {"p0": 9.0, "target": 16, "direction": 1, "duration": 5.5, "phases": [[0.0, 0.0, 0.0, 1.0], [2.0, 2.0, 2.0, 0.0], [3.5, 5.0, 2.0, -1.0]]}}
+{"type": "DOOR_CLOSED", "time_s": 331.0206, "elevator_id": "E4", "floor": 0, "persons": 1}
+{"type": "MOVE", "time_s": 331.0206, "elevator_id": "E4", "from_pos": 0.0, "u0": 0.0, "to_floor": 18, "end_time_s": 339.5206, "kind": "task", "persons": 1, "motion": {"p0": 0.0, "target": 18, "direction": 1, "duration": 8.5, "phases": [[0.0, 0.0, 0.0, 1.2], [2.5, 3.75, 3.0, 0.0], [6.0, 14.25, 3.0, -1.2]]}}
+{"type": "DOOR_OPENING", "time_s": 331.1405, "elevator_id": "E2", "floor": 2, "open_time_s": 333.1405, "persons": 3}
+{"type": "ASSIGN", "time_s": 331.162, "request_id": "R111", "src": 18, "dst": 9, "elevator_id": "E2", "alloc_ms": 0.2847, "rho": 1.0, "hotspots": [[0, 11, 0.733]], "dedication": {"E4": 0, "E3": 0}}
+{"type": "ASSIGN", "time_s": 332.081, "request_id": "R112", "src": 20, "dst": 9, "elevator_id": "E2", "alloc_ms": 0.2523, "rho": 1.0, "hotspots": [[0, 11, 0.688]], "dedication": {"E4": 0, "E3": 0}}
+{"type": "DOOR_OPENED", "time_s": 333.1405, "elevator_id": "E2", "floor": 2, "alighted": ["R103", "R104"], "boarded": [], "denied": [], "persons": 1, "load_kg": 75.0}
+{"type": "DOOR_OPENING", "time_s": 333.9949, "elevator_id": "E3", "floor": 0, "open_time_s": 335.4949, "persons": 1}
+{"type": "ASSIGN", "time_s": 334.168, "request_id": "R113", "src": 0, "dst": 6, "elevator_id": "E3", "alloc_ms": 0.3288, "rho": 1.0, "hotspots": [[0, 12, 0.706]], "dedication": {"E3": 0, "E4": 0}}
+{"type": "DOOR_OPENING", "time_s": 334.4033, "elevator_id": "E1", "floor": 16, "open_time_s": 336.4033, "persons": 1}
+{"type": "ASSIGN", "time_s": 334.759, "request_id": "R114", "src": -1, "dst": 0, "elevator_id": "E3", "alloc_ms": 0.3272, "rho": 1.0, "hotspots": [[0, 13, 0.722]], "dedication": {"E3": 0, "E4": 0}}
+{"type": "DOOR_OPENED", "time_s": 335.4949, "elevator_id": "E3", "floor": 0, "alighted": ["R109"], "boarded": [], "denied": [], "persons": 0, "load_kg": 0.0}
+{"type": "DOOR_OPENED", "time_s": 336.4033, "elevator_id": "E1", "floor": 16, "alighted": ["R96"], "boarded": [], "denied": [], "persons": 0, "load_kg": 0.0}
+{"type": "DOOR_CLOSED", "time_s": 337.4949, "elevator_id": "E3", "floor": 0, "persons": 0}
+{"type": "STATE_SYNC", "time_s": 337.4949, "elevator_id": "E3", "reason": "drift", "floor": 0, "queue": [-1, 0, 6, 8, 0], "persons": 0, "door_status": null}
+{"type": "MOVE", "time_s": 337.4949, "elevator_id": "E3", "from_pos": 0.0, "u0": 0.0, "to_floor": -1, "end_time_s": 339.7309, "kind": "task", "persons": 0, "motion": {"p0": 0.0, "target": -1, "direction": -1, "duration": 2.2360679774997894, "phases": [[0.0, 0.0, 0.0, 0.8], [1.1180339887498947, 0.49999999999999994, 0.8944271909999159, -0.8]]}}
+{"type": "DOOR_CLOSED", "time_s": 337.5085, "elevator_id": "E2", "floor": 2, "persons": 1}
+{"type": "MOVE", "time_s": 337.5085, "elevator_id": "E2", "from_pos": 2.0, "u0": 0.0, "to_floor": 8, "end_time_s": 342.5085, "kind": "task", "persons": 1, "motion": {"p0": 2.0, "target": 8, "direction": 1, "duration": 5.0, "phases": [[0.0, 0.0, 0.0, 1.0], [2.0, 2.0, 2.0, 0.0], [3.0, 4.0, 2.0, -1.0]]}}
+{"type": "DOOR_OPENING", "time_s": 339.5206, "elevator_id": "E4", "floor": 18, "open_time_s": 342.0206, "persons": 1}
+{"type": "DOOR_OPENING", "time_s": 339.7309, "elevator_id": "E3", "floor": -1, "open_time_s": 341.2309, "persons": 0}
+{"type": "DOOR_CLOSED", "time_s": 340.4042, "elevator_id": "E1", "floor": 16, "persons": 0}
+{"type": "STATE_SYNC", "time_s": 340.4042, "elevator_id": "E1", "reason": "drift", "floor": 16, "queue": [4, 1, -2, 6], "persons": 0, "door_status": null}
+{"type": "MOVE", "time_s": 340.4042, "elevator_id": "E1", "from_pos": 16.0, "u0": 0.0, "to_floor": 4, "end_time_s": 348.4042, "kind": "task", "persons": 0, "motion": {"p0": 16.0, "target": 4, "direction": -1, "duration": 8.0, "phases": [[0.0, 0.0, 0.0, 1.0], [2.0, 2.0, 2.0, 0.0], [6.0, 10.0, 2.0, -1.0]]}}
+{"type": "DOOR_OPENED", "time_s": 341.2309, "elevator_id": "E3", "floor": -1, "alighted": [], "boarded": ["R114"], "denied": [], "persons": 1, "load_kg": 75.0}
+{"type": "DOOR_OPENED", "time_s": 342.0206, "elevator_id": "E4", "floor": 18, "alighted": ["R107"], "boarded": [], "denied": [], "persons": 0, "load_kg": 0.0}
+{"type": "ASSIGN", "time_s": 342.086, "request_id": "R115", "src": 9, "dst": -2, "elevator_id": "E2", "alloc_ms": 0.3419, "rho": 0.75, "hotspots": [[0, 11, 0.647]], "dedication": {"E3": 0, "E4": 0}}
+{"type": "DOOR_OPENING", "time_s": 342.5085, "elevator_id": "E2", "floor": 8, "open_time_s": 344.5085, "persons": 1}
+{"type": "DOOR_CLOSED", "time_s": 343.8641, "elevator_id": "E3", "floor": -1, "persons": 1}
+{"type": "MOVE", "time_s": 343.8641, "elevator_id": "E3", "from_pos": -1.0, "u0": 0.0, "to_floor": 0, "end_time_s": 346.1002, "kind": "task", "persons": 1, "motion": {"p0": -1.0, "target": 0, "direction": 1, "duration": 2.2360679774997894, "phases": [[0.0, 0.0, 0.0, 0.8], [1.1180339887498947, 0.49999999999999994, 0.8944271909999159, -0.8]]}}
+{"type": "DOOR_OPENED", "time_s": 344.5085, "elevator_id": "E2", "floor": 8, "alighted": [], "boarded": ["R108"], "denied": [], "persons": 2, "load_kg": 150.0}
+{"type": "DOOR_CLOSED", "time_s": 346.0435, "elevator_id": "E4", "floor": 18, "persons": 0}
+{"type": "STATE_SYNC", "time_s": 346.0435, "elevator_id": "E4", "reason": "idle", "floor": 18, "queue": [], "persons": 0, "door_status": null}
+{"type": "DOOR_OPENING", "time_s": 346.1002, "elevator_id": "E3", "floor": 0, "open_time_s": 347.6002, "persons": 1}
+{"type": "DOOR_CLOSED", "time_s": 347.3056, "elevator_id": "E2", "floor": 8, "persons": 2}
+{"type": "STATE_SYNC", "time_s": 347.3056, "elevator_id": "E2", "reason": "drift", "floor": 8, "queue": [12, 19, 20, 18, 9, -2], "persons": 2, "door_status": null}
+{"type": "MOVE", "time_s": 347.3056, "elevator_id": "E2", "from_pos": 8.0, "u0": 0.0, "to_floor": 12, "end_time_s": 351.3056, "kind": "task", "persons": 2, "motion": {"p0": 8.0, "target": 12, "direction": 1, "duration": 4.0, "phases": [[0.0, 0.0, 0.0, 1.0], [2.0, 2.0, 2.0, -1.0]]}}
+{"type": "DOOR_OPENED", "time_s": 347.6002, "elevator_id": "E3", "floor": 0, "alighted": ["R114"], "boarded": ["R113"], "denied": [], "persons": 1, "load_kg": 75.0}
+{"type": "ASSIGN", "time_s": 348.23, "request_id": "R116", "src": 20, "dst": -1, "elevator_id": "E1", "alloc_ms": 0.2599, "rho": 0.75, "hotspots": [[0, 11, 0.611]], "dedication": {"E3": 0, "E4": 0}}
+{"type": "DOOR_OPENING", "time_s": 348.4042, "elevator_id": "E1", "floor": 4, "open_time_s": 350.4042, "persons": 0}
+{"type": "ASSIGN", "time_s": 349.296, "request_id": "R117", "src": -2, "dst": 15, "elevator_id": "E1", "alloc_ms": 0.2473, "rho": 0.75, "hotspots": [[0, 11, 0.579]], "dedication": {"E3": 0, "E4": 0}}
+{"type": "MOVE", "time_s": 350.0435, "elevator_id": "E4", "from_pos": 18.0, "u0": 0.0, "to_floor": 0, "end_time_s": 358.5435, "kind": "park", "persons": 0, "motion": {"p0": 18.0, "target": 0, "direction": -1, "duration": 8.5, "phases": [[0.0, 0.0, 0.0, 1.2], [2.5, 3.75, 3.0, 0.0], [6.0, 14.25, 3.0, -1.2]]}}
+{"type": "DOOR_OPENED", "time_s": 350.4042, "elevator_id": "E1", "floor": 4, "alighted": [], "boarded": ["R105"], "denied": [], "persons": 1, "load_kg": 75.0}
+{"type": "DOOR_OPENING", "time_s": 351.3056, "elevator_id": "E2", "floor": 12, "open_time_s": 353.3056, "persons": 2}
+{"type": "ASSIGN", "time_s": 352.358, "request_id": "R118", "src": 0, "dst": 4, "elevator_id": "E3", "alloc_ms": 0.3131, "rho": 0.75, "hotspots": [[0, 11, 0.579]], "dedication": {"E3": 0, "E4": 0}}
+{"type": "DOOR_CLOSED", "time_s": 352.8832, "elevator_id": "E3", "floor": 0, "persons": 1}
+{"type": "STATE_SYNC", "time_s": 352.8832, "elevator_id": "E3", "reason": "drift", "floor": 0, "queue": [0, 4, 6, 8, 0], "persons": 1, "door_status": null}
+{"type": "DOOR_OPENING", "time_s": 352.8832, "elevator_id": "E3", "floor": 0, "open_time_s": 354.3832, "persons": 1}
+{"type": "DOOR_CLOSED", "time_s": 353.2564, "elevator_id": "E1", "floor": 4, "persons": 1}
+{"type": "STATE_SYNC", "time_s": 353.2564, "elevator_id": "E1", "reason": "drift", "floor": 4, "queue": [1, -2, 6, 15, 20, -1], "persons": 1, "door_status": null}
+{"type": "MOVE", "time_s": 353.2564, "elevator_id": "E1", "from_pos": 4.0, "u0": 0.0, "to_floor": 1, "end_time_s": 356.7205, "kind": "task", "persons": 1, "motion": {"p0": 4.0, "target": 1, "direction": -1, "duration": 3.4641016151377544, "phases": [[0.0, 0.0, 0.0, 1.0], [1.7320508075688772, 1.4999999999999998, 1.7320508075688772, -1.0]]}}
+{"type": "DOOR_OPENED", "time_s": 353.3056, "elevator_id": "E2", "floor": 12, "alighted": ["R101"], "boarded": [], "denied": [], "persons": 1, "load_kg": 75.0}
+{"type": "DOOR_OPENED", "time_s": 354.3832, "elevator_id": "E3", "floor": 0, "alighted": [], "boarded": ["R118"], "denied": [], "persons": 2, "load_kg": 150.0}
+{"type": "ASSIGN", "time_s": 355.18, "request_id": "R119", "src": 0, "dst": 2, "elevator_id": "E2", "alloc_ms": 0.3138, "rho": 0.75, "hotspots": [[0, 12, 0.6]], "dedication": {"E3": 0, "E4": 0}}
+{"type": "ASSIGN", "time_s": 355.679, "request_id": "R120", "src": 4, "dst": 8, "elevator_id": "E3", "alloc_ms": 0.3094, "rho": 0.75, "hotspots": [[0, 12, 0.571]], "dedication": {"E3": 0, "E4": 0}}
+{"type": "DOOR_CLOSED", "time_s": 355.9075, "elevator_id": "E2", "floor": 12, "persons": 1}
+{"type": "STATE_SYNC", "time_s": 355.9075, "elevator_id": "E2", "reason": "drift", "floor": 12, "queue": [19, 20, 18, 9, -2, 0, 2], "persons": 1, "door_status": null}
+{"type": "MOVE", "time_s": 355.9075, "elevator_id": "E2", "from_pos": 12.0, "u0": 0.0, "to_floor": 19, "end_time_s": 361.4075, "kind": "task", "persons": 1, "motion": {"p0": 12.0, "target": 19, "direction": 1, "duration": 5.5, "phases": [[0.0, 0.0, 0.0, 1.0], [2.0, 2.0, 2.0, 0.0], [3.5, 5.0, 2.0, -1.0]]}}
+{"type": "DOOR_OPENING", "time_s": 356.7205, "elevator_id": "E1", "floor": 1, "open_time_s": 358.7205, "persons": 1}
+{"type": "DOOR_CLOSED", "time_s": 356.8646, "elevator_id": "E3", "floor": 0, "persons": 2}
+{"type": "MOVE", "time_s": 356.8646, "elevator_id": "E3", "from_pos": 0.0, "u0": 0.0, "to_floor": 4, "end_time_s": 361.4063, "kind": "task", "persons": 2, "motion": {"p0": 0.0, "target": 4, "direction": 1, "duration": 4.541666666666666, "phases": [[0.0, 0.0, 0.0, 0.8], [1.875, 1.40625, 1.5, 0.0], [2.6666666666666665, 2.59375, 1.5, -0.8]]}}
+{"type": "PARKED", "time_s": 358.5435, "elevator_id": "E4", "floor": 0}
+{"type": "STATE_SYNC", "time_s": 358.5435, "elevator_id": "E4", "reason": "idle", "floor": 0, "queue": [], "persons": 0, "door_status": null}
+{"type": "DOOR_OPENED", "time_s": 358.7205, "elevator_id": "E1", "floor": 1, "alighted": ["R105"], "boarded": [], "denied": [], "persons": 0, "load_kg": 0.0}
+{"type": "DOOR_OPENING", "time_s": 361.4063, "elevator_id": "E3", "floor": 4, "open_time_s": 362.9063, "persons": 2}
+{"type": "DOOR_OPENING", "time_s": 361.4075, "elevator_id": "E2", "floor": 19, "open_time_s": 363.4075, "persons": 1}
+{"type": "DOOR_CLOSED", "time_s": 362.1095, "elevator_id": "E1", "floor": 1, "persons": 0}
+{"type": "MOVE", "time_s": 362.1095, "elevator_id": "E1", "from_pos": 1.0, "u0": 0.0, "to_floor": -2, "end_time_s": 365.5736, "kind": "task", "persons": 0, "motion": {"p0": 1.0, "target": -2, "direction": -1, "duration": 3.4641016151377544, "phases": [[0.0, 0.0, 0.0, 1.0], [1.7320508075688772, 1.4999999999999998, 1.7320508075688772, -1.0]]}}
+{"type": "DOOR_OPENED", "time_s": 362.9063, "elevator_id": "E3", "floor": 4, "alighted": ["R118"], "boarded": ["R120"], "denied": [], "persons": 2, "load_kg": 150.0}
+{"type": "DOOR_OPENED", "time_s": 363.4075, "elevator_id": "E2", "floor": 19, "alighted": ["R108"], "boarded": [], "denied": [], "persons": 0, "load_kg": 0.0}
+{"type": "DOOR_OPENING", "time_s": 365.5736, "elevator_id": "E1", "floor": -2, "open_time_s": 367.5736, "persons": 0}
+{"type": "DOOR_CLOSED", "time_s": 366.5047, "elevator_id": "E2", "floor": 19, "persons": 0}
+{"type": "MOVE", "time_s": 366.5047, "elevator_id": "E2", "from_pos": 19.0, "u0": 0.0, "to_floor": 20, "end_time_s": 368.5047, "kind": "task", "persons": 0, "motion": {"p0": 19.0, "target": 20, "direction": 1, "duration": 2.0, "phases": [[0.0, 0.0, 0.0, 1.0], [1.0, 0.5, 1.0, -1.0]]}}
+{"type": "DOOR_OPENED", "time_s": 367.5736, "elevator_id": "E1", "floor": -2, "alighted": [], "boarded": ["R106", "R117"], "denied": [], "persons": 2, "load_kg": 150.0}
+{"type": "DOOR_CLOSED", "time_s": 367.5997, "elevator_id": "E3", "floor": 4, "persons": 2}
+{"type": "STATE_SYNC", "time_s": 367.5997, "elevator_id": "E3", "reason": "drift", "floor": 4, "queue": [6, 8, 0], "persons": 2, "door_status": null}
+{"type": "MOVE", "time_s": 367.5997, "elevator_id": "E3", "from_pos": 4.0, "u0": 0.0, "to_floor": 6, "end_time_s": 370.762, "kind": "task", "persons": 2, "motion": {"p0": 4.0, "target": 6, "direction": 1, "duration": 3.162277660168379, "phases": [[0.0, 0.0, 0.0, 0.8], [1.5811388300841895, 1.0, 1.2649110640673518, -0.8]]}}
+{"type": "DOOR_OPENING", "time_s": 368.5047, "elevator_id": "E2", "floor": 20, "open_time_s": 370.5047, "persons": 0}
+{"type": "DOOR_OPENED", "time_s": 370.5047, "elevator_id": "E2", "floor": 20, "alighted": [], "boarded": ["R112"], "denied": [], "persons": 1, "load_kg": 75.0}
+{"type": "DOOR_OPENING", "time_s": 370.762, "elevator_id": "E3", "floor": 6, "open_time_s": 372.262, "persons": 2}
+{"type": "DOOR_CLOSED", "time_s": 371.1586, "elevator_id": "E1", "floor": -2, "persons": 2}
+{"type": "STATE_SYNC", "time_s": 371.1586, "elevator_id": "E1", "reason": "drift", "floor": -2, "queue": [6, 15, 20, -1], "persons": 2, "door_status": null}
+{"type": "MOVE", "time_s": 371.1586, "elevator_id": "E1", "from_pos": -2.0, "u0": 0.0, "to_floor": 6, "end_time_s": 377.1586, "kind": "task", "persons": 2, "motion": {"p0": -2.0, "target": 6, "direction": 1, "duration": 6.0, "phases": [[0.0, 0.0, 0.0, 1.0], [2.0, 2.0, 2.0, 0.0], [4.0, 6.0, 2.0, -1.0]]}}
+{"type": "DOOR_OPENED", "time_s": 372.262, "elevator_id": "E3", "floor": 6, "alighted": ["R113"], "boarded": [], "denied": [], "persons": 1, "load_kg": 75.0}
+{"type": "DOOR_CLOSED", "time_s": 374.2008, "elevator_id": "E2", "floor": 20, "persons": 1}
+{"type": "STATE_SYNC", "time_s": 374.2008, "elevator_id": "E2", "reason": "drift", "floor": 20, "queue": [18, 9, -2, 0, 2], "persons": 1, "door_status": null}
+{"type": "MOVE", "time_s": 374.2008, "elevator_id": "E2", "from_pos": 20.0, "u0": 0.0, "to_floor": 18, "end_time_s": 377.0292, "kind": "task", "persons": 1, "motion": {"p0": 20.0, "target": 18, "direction": -1, "duration": 2.8284271247461903, "phases": [[0.0, 0.0, 0.0, 1.0], [1.4142135623730951, 1.0000000000000002, 1.4142135623730951, -1.0]]}}
+{"type": "DOOR_CLOSED", "time_s": 375.1483, "elevator_id": "E3", "floor": 6, "persons": 1}
+{"type": "MOVE", "time_s": 375.1483, "elevator_id": "E3", "from_pos": 6.0, "u0": 0.0, "to_floor": 8, "end_time_s": 378.3106, "kind": "task", "persons": 1, "motion": {"p0": 6.0, "target": 8, "direction": 1, "duration": 3.162277660168379, "phases": [[0.0, 0.0, 0.0, 0.8], [1.5811388300841895, 1.0, 1.2649110640673518, -0.8]]}}
+{"type": "DOOR_OPENING", "time_s": 377.0292, "elevator_id": "E2", "floor": 18, "open_time_s": 379.0292, "persons": 1}
+{"type": "DOOR_OPENING", "time_s": 377.1586, "elevator_id": "E1", "floor": 6, "open_time_s": 379.1586, "persons": 2}
+{"type": "DOOR_OPENING", "time_s": 378.3106, "elevator_id": "E3", "floor": 8, "open_time_s": 379.8106, "persons": 1}
+{"type": "DOOR_OPENED", "time_s": 379.0292, "elevator_id": "E2", "floor": 18, "alighted": [], "boarded": ["R111"], "denied": [], "persons": 2, "load_kg": 150.0}
+{"type": "DOOR_OPENED", "time_s": 379.1586, "elevator_id": "E1", "floor": 6, "alighted": ["R106"], "boarded": [], "denied": [], "persons": 1, "load_kg": 75.0}
+{"type": "DOOR_OPENED", "time_s": 379.8106, "elevator_id": "E3", "floor": 8, "alighted": ["R120"], "boarded": ["R110"], "denied": [], "persons": 1, "load_kg": 75.0}
+{"type": "DOOR_CLOSED", "time_s": 381.5292, "elevator_id": "E2", "floor": 18, "persons": 2}
+{"type": "STATE_SYNC", "time_s": 381.5292, "elevator_id": "E2", "reason": "drift", "floor": 18, "queue": [9, -2, 0, 2], "persons": 2, "door_status": null}
+{"type": "MOVE", "time_s": 381.5292, "elevator_id": "E2", "from_pos": 18.0, "u0": 0.0, "to_floor": 9, "end_time_s": 388.0292, "kind": "task", "persons": 2, "motion": {"p0": 18.0, "target": 9, "direction": -1, "duration": 6.5, "phases": [[0.0, 0.0, 0.0, 1.0], [2.0, 2.0, 2.0, 0.0], [4.5, 7.0, 2.0, -1.0]]}}
+{"type": "DOOR_CLOSED", "time_s": 382.3446, "elevator_id": "E1", "floor": 6, "persons": 1}
+{"type": "MOVE", "time_s": 382.3446, "elevator_id": "E1", "from_pos": 6.0, "u0": 0.0, "to_floor": 15, "end_time_s": 388.8446, "kind": "task", "persons": 1, "motion": {"p0": 6.0, "target": 15, "direction": 1, "duration": 6.5, "phases": [[0.0, 0.0, 0.0, 1.0], [2.0, 2.0, 2.0, 0.0], [4.5, 7.0, 2.0, -1.0]]}}
+{"type": "DOOR_CLOSED", "time_s": 385.1205, "elevator_id": "E3", "floor": 8, "persons": 1}
+{"type": "STATE_SYNC", "time_s": 385.1205, "elevator_id": "E3", "reason": "drift", "floor": 8, "queue": [0], "persons": 1, "door_status": null}
+{"type": "MOVE", "time_s": 385.1205, "elevator_id": "E3", "from_pos": 8.0, "u0": 0.0, "to_floor": 0, "end_time_s": 392.3288, "kind": "task", "persons": 1, "motion": {"p0": 8.0, "target": 0, "direction": -1, "duration": 7.208333333333334, "phases": [[0.0, 0.0, 0.0, 0.8], [1.875, 1.40625, 1.5, 0.0], [5.333333333333334, 6.59375, 1.5, -0.8]]}}
+{"type": "DOOR_OPENING", "time_s": 388.0292, "elevator_id": "E2", "floor": 9, "open_time_s": 390.0292, "persons": 2}
+{"type": "DOOR_OPENING", "time_s": 388.8446, "elevator_id": "E1", "floor": 15, "open_time_s": 390.8446, "persons": 1}
+{"type": "DOOR_OPENED", "time_s": 390.0292, "elevator_id": "E2", "floor": 9, "alighted": ["R112", "R111"], "boarded": ["R115"], "denied": [], "persons": 1, "load_kg": 75.0}
+{"type": "DOOR_OPENED", "time_s": 390.8446, "elevator_id": "E1", "floor": 15, "alighted": ["R117"], "boarded": [], "denied": [], "persons": 0, "load_kg": 0.0}
+{"type": "DOOR_OPENING", "time_s": 392.3288, "elevator_id": "E3", "floor": 0, "open_time_s": 393.8288, "persons": 1}
+{"type": "DOOR_CLOSED", "time_s": 393.7073, "elevator_id": "E1", "floor": 15, "persons": 0}
+{"type": "STATE_SYNC", "time_s": 393.7073, "elevator_id": "E1", "reason": "drift", "floor": 15, "queue": [20, -1], "persons": 0, "door_status": null}
+{"type": "MOVE", "time_s": 393.7073, "elevator_id": "E1", "from_pos": 15.0, "u0": 0.0, "to_floor": 20, "end_time_s": 398.2073, "kind": "task", "persons": 0, "motion": {"p0": 15.0, "target": 20, "direction": 1, "duration": 4.5, "phases": [[0.0, 0.0, 0.0, 1.0], [2.0, 2.0, 2.0, 0.0], [2.5, 3.0, 2.0, -1.0]]}}
+{"type": "DOOR_OPENED", "time_s": 393.8288, "elevator_id": "E3", "floor": 0, "alighted": ["R110"], "boarded": [], "denied": [], "persons": 0, "load_kg": 0.0}
+{"type": "DOOR_CLOSED", "time_s": 395.4815, "elevator_id": "E2", "floor": 9, "persons": 1}
+{"type": "MOVE", "time_s": 395.4815, "elevator_id": "E2", "from_pos": 9.0, "u0": 0.0, "to_floor": -2, "end_time_s": 402.9815, "kind": "task", "persons": 1, "motion": {"p0": 9.0, "target": -2, "direction": -1, "duration": 7.5, "phases": [[0.0, 0.0, 0.0, 1.0], [2.0, 2.0, 2.0, 0.0], [5.5, 9.0, 2.0, -1.0]]}}
+{"type": "DOOR_CLOSED", "time_s": 396.5476, "elevator_id": "E3", "floor": 0, "persons": 0}
+{"type": "STATE_SYNC", "time_s": 396.5476, "elevator_id": "E3", "reason": "idle", "floor": 0, "queue": [], "persons": 0, "door_status": null}
+{"type": "DOOR_OPENING", "time_s": 398.2073, "elevator_id": "E1", "floor": 20, "open_time_s": 400.2073, "persons": 0}
+{"type": "DOOR_OPENED", "time_s": 400.2073, "elevator_id": "E1", "floor": 20, "alighted": [], "boarded": ["R116"], "denied": [], "persons": 1, "load_kg": 75.0}
+{"type": "MOVE", "time_s": 400.5476, "elevator_id": "E3", "from_pos": 0.0, "u0": 0.0, "to_floor": 6, "end_time_s": 406.4226, "kind": "park", "persons": 0, "motion": {"p0": 0.0, "target": 6, "direction": 1, "duration": 5.875, "phases": [[0.0, 0.0, 0.0, 0.8], [1.875, 1.40625, 1.5, 0.0], [4.0, 4.59375, 1.5, -0.8]]}}
+{"type": "DOOR_OPENING", "time_s": 402.9815, "elevator_id": "E2", "floor": -2, "open_time_s": 404.9815, "persons": 1}
+{"type": "DOOR_CLOSED", "time_s": 403.6086, "elevator_id": "E1", "floor": 20, "persons": 1}
+{"type": "MOVE", "time_s": 403.6086, "elevator_id": "E1", "from_pos": 20.0, "u0": 0.0, "to_floor": -1, "end_time_s": 416.1086, "kind": "task", "persons": 1, "motion": {"p0": 20.0, "target": -1, "direction": -1, "duration": 12.5, "phases": [[0.0, 0.0, 0.0, 1.0], [2.0, 2.0, 2.0, 0.0], [10.5, 19.0, 2.0, -1.0]]}}
+{"type": "DOOR_OPENED", "time_s": 404.9815, "elevator_id": "E2", "floor": -2, "alighted": ["R115"], "boarded": [], "denied": [], "persons": 0, "load_kg": 0.0}
+{"type": "PARKED", "time_s": 406.4226, "elevator_id": "E3", "floor": 6}
+{"type": "STATE_SYNC", "time_s": 406.4226, "elevator_id": "E3", "reason": "idle", "floor": 6, "queue": [], "persons": 0, "door_status": null}
+{"type": "DOOR_CLOSED", "time_s": 408.4136, "elevator_id": "E2", "floor": -2, "persons": 0}
+{"type": "MOVE", "time_s": 408.4136, "elevator_id": "E2", "from_pos": -2.0, "u0": 0.0, "to_floor": 0, "end_time_s": 411.242, "kind": "task", "persons": 0, "motion": {"p0": -2.0, "target": 0, "direction": 1, "duration": 2.8284271247461903, "phases": [[0.0, 0.0, 0.0, 1.0], [1.4142135623730951, 1.0000000000000002, 1.4142135623730951, -1.0]]}}
+{"type": "DOOR_OPENING", "time_s": 411.242, "elevator_id": "E2", "floor": 0, "open_time_s": 413.242, "persons": 0}
+{"type": "DOOR_OPENED", "time_s": 413.242, "elevator_id": "E2", "floor": 0, "alighted": [], "boarded": ["R119"], "denied": [], "persons": 1, "load_kg": 75.0}
+{"type": "DOOR_OPENING", "time_s": 416.1086, "elevator_id": "E1", "floor": -1, "open_time_s": 418.1086, "persons": 1}
+{"type": "DOOR_CLOSED", "time_s": 416.2507, "elevator_id": "E2", "floor": 0, "persons": 1}
+{"type": "MOVE", "time_s": 416.2507, "elevator_id": "E2", "from_pos": 0.0, "u0": 0.0, "to_floor": 2, "end_time_s": 419.0792, "kind": "task", "persons": 1, "motion": {"p0": 0.0, "target": 2, "direction": 1, "duration": 2.8284271247461903, "phases": [[0.0, 0.0, 0.0, 1.0], [1.4142135623730951, 1.0000000000000002, 1.4142135623730951, -1.0]]}}
+{"type": "DOOR_OPENED", "time_s": 418.1086, "elevator_id": "E1", "floor": -1, "alighted": ["R116"], "boarded": [], "denied": [], "persons": 0, "load_kg": 0.0}
+{"type": "DOOR_OPENING", "time_s": 419.0792, "elevator_id": "E2", "floor": 2, "open_time_s": 421.0792, "persons": 1}
+{"type": "DOOR_CLOSED", "time_s": 420.8478, "elevator_id": "E1", "floor": -1, "persons": 0}
+{"type": "STATE_SYNC", "time_s": 420.8478, "elevator_id": "E1", "reason": "idle", "floor": -1, "queue": [], "persons": 0, "door_status": null}
+{"type": "DOOR_OPENED", "time_s": 421.0792, "elevator_id": "E2", "floor": 2, "alighted": ["R119"], "boarded": [], "denied": [], "persons": 0, "load_kg": 0.0}
+{"type": "DOOR_CLOSED", "time_s": 423.968, "elevator_id": "E2", "floor": 2, "persons": 0}
+{"type": "STATE_SYNC", "time_s": 423.968, "elevator_id": "E2", "reason": "idle", "floor": 2, "queue": [], "persons": 0, "door_status": null}
+{"type": "MOVE", "time_s": 424.8478, "elevator_id": "E1", "from_pos": -1.0, "u0": 0.0, "to_floor": 17, "end_time_s": 435.8478, "kind": "park", "persons": 0, "motion": {"p0": -1.0, "target": 17, "direction": 1, "duration": 11.0, "phases": [[0.0, 0.0, 0.0, 1.0], [2.0, 2.0, 2.0, 0.0], [9.0, 16.0, 2.0, -1.0]]}}
+{"type": "MOVE", "time_s": 427.968, "elevator_id": "E2", "from_pos": 2.0, "u0": 0.0, "to_floor": 17, "end_time_s": 437.468, "kind": "park", "persons": 0, "motion": {"p0": 2.0, "target": 17, "direction": 1, "duration": 9.5, "phases": [[0.0, 0.0, 0.0, 1.0], [2.0, 2.0, 2.0, 0.0], [7.5, 13.0, 2.0, -1.0]]}}
+{"type": "PARKED", "time_s": 435.8478, "elevator_id": "E1", "floor": 17}
+{"type": "STATE_SYNC", "time_s": 435.8478, "elevator_id": "E1", "reason": "idle", "floor": 17, "queue": [], "persons": 0, "door_status": null}
+{"type": "PARKED", "time_s": 437.468, "elevator_id": "E2", "floor": 17}
+{"type": "STATE_SYNC", "time_s": 437.468, "elevator_id": "E2", "reason": "idle", "floor": 17, "queue": [], "persons": 0, "door_status": null}

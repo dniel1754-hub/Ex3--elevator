@@ -644,6 +644,8 @@ class HotspotDetector(object):
 class ElevatorAllocator(object):
     """Common interface between any simulator and any allocation brain."""
 
+    __slots__ = ("params", "config", "_orig_time")
+
     name = "base"
 
     def __init__(self, params=None):
@@ -701,6 +703,9 @@ class SmartElevatorAllocator(ElevatorAllocator):
 
     Score(e, r) = dJ_passengers + gamma(rho) * dBusyTime + P_zone
     """
+
+    __slots__ = ("trackers", "order", "hotspots", "dedication", "last_scores",
+                 "last_rho", "_t_direct_cache")
 
     name = "smart"
 
@@ -982,6 +987,8 @@ class SmartElevatorAllocator(ElevatorAllocator):
 class FCFSAllocator(ElevatorAllocator):
     """Earliest-free / least-loaded feasible car, calls served in arrival order."""
 
+    __slots__ = ("free_at", "last_floor", "count")
+
     name = "fcfs"
 
     def __init__(self, params=None):
@@ -1029,6 +1036,8 @@ class FCFSAllocator(ElevatorAllocator):
 class SCANAllocator(ElevatorAllocator):
     """Classic nearest-car / direction-aware SCAN heuristic (figure of
     suitability in floors), no fairness, load cost, capacity or hotspots."""
+
+    __slots__ = ("trackers",)
 
     name = "scan"
 

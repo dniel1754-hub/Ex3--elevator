@@ -17,8 +17,9 @@
 6. [System Architecture (Python PC + ESP32)](#6-system-architecture-python-pc--esp32)
 7. [Standardized Contract & Data Formats](#7-standardized-contract--data-formats)
 8. [Repository Structure](#8-repository-structure)
-9. [Project Roadmap & Progress](#9-project-roadmap--progress)
-10. [Project Documentation](#10-project-documentation)
+9. [Quickstart & CLI](#9-quickstart--cli)
+10. [Project Roadmap & Progress](#10-project-roadmap--progress)
+11. [Project Documentation](#11-project-documentation)
 
 ---
 
@@ -171,40 +172,102 @@ The simulator is strictly decoupled from the allocation brain via a single Pytho
 ## 8. Repository Structure
 
 ```text
-smart-elevator-system/
-├── README.md                  # Project overview (this file)
+Ex3/
+├── shared/                              # Pure Python (MicroPython-compatible: math/json only, __slots__)
+│   ├── __init__.py
+│   ├── models.py                        # FloorSet (offset array), ElevatorSpec, BuildingConfig, SimulationConfig, Request, Response, ElevatorState
+│   ├── physics.py                       # MotionModel, KinematicMotionModel, SimpleLinearMotionModel
+│   └── allocator.py                     # AlgoParams, LOOK discipline, InternalElevatorTracker, HotspotDetector, Smart/FCFS/SCAN allocators
+├── pc/                                  # PC-only Python 3 modules
+│   ├── __init__.py
+│   ├── config_loader.py                 # Strict (Schema + 8 rules) & Flexible fallback loader + CSV I/O
+│   ├── generator.py                     # Seeded, metadata-aware Poisson RequestGenerator
+│   ├── simulator.py                     # DES Simulator (heapq), Smart Event-Driven sync, door sensor, full-car retry
+│   ├── transport.py                     # WiFiHttpTransport, BLETransport (bleak + chunking), LoopbackTransport, ESP32ProxyAllocator
+│   ├── benchmark.py                     # Multi-scenario benchmark runner (Smart vs SCAN vs FCFS)
+│   ├── web_server.py                    # FastAPI backend (Replay REST, Live WebSocket, Benchmark API)
+│   └── cli.py                           # Unified CLI (generate, simulate, benchmark, validate, serve-ui, esp-mock)
+├── esp32/                               # MicroPython firmware (deploy together with shared/)
+│   ├── esp_config.py                    # Boot MODE = "WIFI" | "BLE", WiFi/BLE settings, command dispatcher
+│   ├── wifi_server.py                   # Lightweight socket HTTP server (/init, /allocate, /state, /parking, /health)
+│   ├── ble_server.py                    # BLE GATT server with \n-delimited MTU chunking/reassembly
+│   └── main.py                          # Single-stack boot selector connecting transport to SmartElevatorAllocator
+├── web/                                 # Zero-dependency HTML5 Canvas Dashboard
+│   ├── index.html
+│   ├── styles.css
+│   └── app.js                           # Live WebSocket + Replay scrubber + Benchmark charts + Block Door control
+├── data/                                # Sample configs, algo_config.json, generated workloads & reports
+├── tests/                               # Comprehensive pytest suite (106 tests)
 ├── docs/
-│   ├── SRS.md                 # Software Requirements Specification
-│   ├── SOW.md                 # Statement of Work & Milestones
-│   ├── CONTRACT.md            # Shared class JSON/CSV contract
-│   ├── architecture/          # HLD, LLD, and UML class diagrams
-│   └── final_report.md        # Benchmark results & project conclusions
-├── config/
-│   ├── example.config.json    # Class-contract building configuration
-│   └── algo_config.json       # Optional algorithm tuning parameters
-├── data/
-│   ├── input/                 # Generated requests.csv workloads
-│   └── output/                # Simulator output.csv logs
-├── simulator/                 # Python package: models, physics, allocators, sim & GUI
-├── esp32/                     # Embedded firmware for ESP32 microcontroller
-└── tests/                     # pytest unit tests, edge cases, validator & benchmarks
+│   ├── SRS.md                           # Software Requirements Specification
+│   ├── SOW.md                           # Statement of Work & Milestones
+│   ├── CONTRACT.md                      # Shared class JSON/CSV contract
+│   ├── elevator-contract.schema.json    # JSON Schema (draft 2020-12)
+│   ├── architecture.md                  # HLD, LLD, Mermaid UML & sequence diagrams, pseudocode
+│   ├── testing_strategy.md              # Automated test pyramid, invariants & ESP32 HIL checklist
+│   └── final_report.md                  # Measured benchmark results & conclusions
+├── pytest.ini
+├── requirements.txt
+└── README.md
 ```
 
 ---
 
-## 9. Project Roadmap & Progress
+## 9. Quickstart & CLI
 
-* [x] **M1 — Foundation, Mathematical Model & Contract Alignment:** Repository setup, optimization model, `SRS.md`, `SOW.md`, and full alignment with `CONTRACT.md`.
-* [ ] **M2 — Architecture & OOD:** High-Level Design (Python + ESP32), Low-Level Design (UML class diagrams & public APIs), and detailed algorithm pseudocode.
-* [ ] **M3 — Config Validator & Workload Generator:** Strict contract validator (all 8 semantic rules + JSON Schema) and seeded `requests.csv` generator.
-* [ ] **M4 — Simulator, Allocators & GUI:** Kinematic physics engine, door obstruction sensor flag, `SmartAllocator` + `FCFS`/`SCAN` baselines, Python GUI, and `output.csv` exporter.
-* [ ] **M5 — Testing & Benchmarking:** `pytest` suite, edge cases, invariant validator, and multi-scenario performance comparisons.
-* [ ] **M6 — ESP32 Wireless Integration:** Porting the $O(M \cdot s)$ stateful engine to ESP32 and live WiFi/BLE communication with the Python simulator.
-* [ ] **M7 — Final Analysis:** Latency comparison (PC vs. ESP32), performance summary, and engineering conclusions.
+```bash
+# 1. Install dependencies
+pip install -r requirements.txt
+
+# 2. Generate a seeded, contract-valid workload
+python -m pc.cli generate -c data/example.config.json -o data/requests_morning.csv -n 120 -d 360 -s morning_rush
+
+# 3. Run the DES simulator (Smart, SCAN, FCFS, esp32_wifi, esp32_ble, or esp32_loopback)
+python -m pc.cli simulate -c data/example.config.json -r data/requests_morning.csv -o data/output_smart.csv -t data/trace_smart.jsonl -a smart --idle-parking
+
+# 4. Validate any peer config.json / CSV (add --flexible for non-contract JSON)
+python -m pc.cli validate -c data/example.config.json -r data/requests_morning.csv -o data/output_smart.csv
+
+# 5. Run the multi-scenario benchmark suite
+python -m pc.cli benchmark -c data/example.config.json --all-scenarios -n 120 -d 360 --idle-parking
+
+# 6. Launch the Hybrid Web UI (Live WebSocket, Replay & Benchmark Charts)
+python -m pc.cli serve-ui --host 127.0.0.1 --port 8000
+# Open http://127.0.0.1:8000
+
+# 7. Run automated tests
+pytest
+```
+
+### ESP32 MicroPython Deployment (WiFi or BLE)
+
+1. Flash MicroPython onto the ESP32 and copy both `shared/` and the files inside `esp32/` (`esp_config.py`, `wifi_server.py`, `ble_server.py`, `main.py`) to the ESP32 root filesystem.
+2. In `esp_config.py`, set `MODE = "WIFI"` (with your `WIFI_SSID` / `WIFI_PASSWORD`, or use the automatic SoftAP fallback `SmartElevator-ESP32`) **or** `MODE = "BLE"`. Only one wireless stack runs per boot to save RAM.
+3. Run the PC simulator against the hardware (or test without hardware using `python -m pc.cli esp-mock` or `-a esp32_loopback`):
+   ```bash
+   python -m pc.cli simulate -c data/example.config.json -a esp32_wifi --esp32-url http://<ESP32_IP>:8080
+   python -m pc.cli simulate -c data/example.config.json -a esp32_ble --ble-name SmartElevatorESP32
+   ```
 
 ---
 
-## 10. Project Documentation
+## 10. Project Roadmap & Progress
 
-* 📄 [**Software Requirements Specification (`docs/SRS.md`)**](docs/SRS.md) — Full functional & non-functional requirements, kinematics, and contract compliance.
+* [x] **M1 — Foundation, Mathematical Model & Contract Alignment:** Repository setup, optimization model, `docs/SRS.md`, `docs/SOW.md`, and `docs/CONTRACT.md` + `docs/elevator-contract.schema.json`.
+* [x] **M2 — Architecture & OOD:** High-Level Design, Low-Level Design, Mermaid UML & sequence diagrams, and pseudocode (`docs/architecture.md`).
+* [x] **M3 — Config Validator & Workload Generator:** Strict JSON Schema + all 8 semantic rules + Flexible fallback mode (`pc/config_loader.py`) and seeded Poisson `requests.csv` generator (`pc/generator.py`).
+* [x] **M4 — Simulator, Allocators & GUI:** Exact kinematic DES (`pc/simulator.py`), Smart Event-Driven sync, door obstruction sensor, `SmartElevatorAllocator` + `FCFS`/`SCAN` baselines (`shared/allocator.py`), and Hybrid FastAPI + HTML5 Canvas Web UI (`pc/web_server.py`, `web/`).
+* [x] **M5 — Testing & Benchmarking:** `pytest` suite covering unit tests, edge cases, contract invariants, transport chunking, WebSocket live control, and multi-scenario benchmarks (`tests/`, `pc/benchmark.py`).
+* [x] **M6 — ESP32 Wireless Integration:** MicroPython-pure `shared/` core + WiFi HTTP & BLE GATT (MTU chunked) firmware (`esp32/`) + PC transports & mock server (`pc/transport.py`).
+* [x] **M7 — Final Analysis:** Multi-scenario benchmark report, brain-only ablation, and engineering conclusions (`docs/final_report.md`).
+
+---
+
+## 11. Project Documentation
+
+* 📄 [**Software Requirements Specification (`docs/SRS.md`)**](docs/SRS.md) — Functional & non-functional requirements, kinematics, and contract compliance.
 * 📄 [**Statement of Work (`docs/SOW.md`)**](docs/SOW.md) — Scope, milestones, acceptance criteria, and risk mitigation plan.
+* 📄 [**Shared Class Contract (`docs/CONTRACT.md`)**](docs/CONTRACT.md) — JSON Schema, 8 validation rules, protocol messages, CSV formats, and Flexible mode.
+* 📄 [**System Architecture (`docs/architecture.md`)**](docs/architecture.md) — Formal optimization model, HLD, LLD, Mermaid UML/sequence diagrams, pseudocode, and full public API table.
+* 📄 [**Testing Strategy (`docs/testing_strategy.md`)**](docs/testing_strategy.md) — Automated test pyramid, output invariants, and ESP32 HIL verification checklist.
+* 📄 [**Final Results Report (`docs/final_report.md`)**](docs/final_report.md) — Quantitative benchmark results (`SMART` vs `SCAN` vs `FCFS`) and conclusions.
