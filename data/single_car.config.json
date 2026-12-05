@@ -1,0 +1,22 @@
+{
+  "seed": 7,
+  "building": {
+    "name": "Single Car House",
+    "floors": {"min": 0, "max": 8},
+    "metadata": {"building_type": "residential", "lobby_floor": 0, "occupants": 60},
+    "elevators": [
+      {
+        "id": "E1",
+        "floors": {"min": 0, "max": 8},
+        "initial_floor": 0,
+        "max_weight_kg": 630.0,
+        "max_persons": 8,
+        "door_open_s": 2.0,
+        "door_close_s": 2.0,
+        "max_speed_floors_per_s": 1.0,
+        "acceleration_floors_per_s2": 0.8,
+        "boarding_time_s": {"mean": 1.5, "std": 0.5, "min": 0.5}
+      }
+    ]
+  }
+}

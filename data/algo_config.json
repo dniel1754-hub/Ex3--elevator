@@ -1,0 +1,14 @@
+{
+  "alpha": 1.5,
+  "beta": 0.1,
+  "t_max_s": 60.0,
+  "m_sla": 1000.0,
+  "gamma_min": 0.0,
+  "gamma_max": 2.0,
+  "hotspot_window_s": 60.0,
+  "hotspot_ratio": 0.4,
+  "hotspot_min_calls": 5,
+  "c_zone": 500.0,
+  "avg_person_weight_kg": 75.0,
+  "idle_cooldown_s": 4.0
+}

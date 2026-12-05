@@ -1,0 +1,262 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "elevator-contract.schema.json",
+  "title": "SimulationConfig",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "seed",
+    "building"
+  ],
+  "properties": {
+    "seed": {
+      "type": "integer"
+    },
+    "building": {
+      "$ref": "#/$defs/Building"
+    }
+  },
+  "$defs": {
+    "Floors": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "min",
+            "max"
+          ],
+          "properties": {
+            "min": {
+              "type": "integer"
+            },
+            "max": {
+              "type": "integer"
+            }
+          }
+        },
+        {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "integer"
+          }
+        }
+      ]
+    },
+    "Metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "building_type": {
+          "type": "string",
+          "enum": [
+            "office",
+            "residential",
+            "hotel",
+            "hospital",
+            "mixed"
+          ]
+        },
+        "lobby_floor": {
+          "type": "integer"
+        },
+        "occupants": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "timezone": {
+          "type": "string"
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
+    "BoardingTime": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mean",
+        "std",
+        "min"
+      ],
+      "properties": {
+        "mean": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "std": {
+          "type": "number",
+          "minimum": 0
+        },
+        "min": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
+    "Elevator": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "floors",
+        "initial_floor",
+        "max_weight_kg",
+        "max_persons",
+        "door_open_s",
+        "door_close_s",
+        "max_speed_floors_per_s",
+        "acceleration_floors_per_s2",
+        "boarding_time_s"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "floors": {
+          "$ref": "#/$defs/Floors"
+        },
+        "initial_floor": {
+          "type": "integer"
+        },
+        "max_weight_kg": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "max_persons": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "door_open_s": {
+          "type": "number",
+          "minimum": 0
+        },
+        "door_close_s": {
+          "type": "number",
+          "minimum": 0
+        },
+        "max_speed_floors_per_s": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "acceleration_floors_per_s2": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "boarding_time_s": {
+          "$ref": "#/$defs/BoardingTime"
+        }
+      }
+    },
+    "Building": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "floors",
+        "elevators"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "address": {
+          "type": "string"
+        },
+        "floors": {
+          "$ref": "#/$defs/Floors"
+        },
+        "metadata": {
+          "$ref": "#/$defs/Metadata"
+        },
+        "elevators": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/Elevator"
+          }
+        }
+      }
+    },
+    "Request": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "request_id",
+        "time_s",
+        "src",
+        "dst"
+      ],
+      "properties": {
+        "request_id": {
+          "type": "string"
+        },
+        "time_s": {
+          "type": "number",
+          "minimum": 0
+        },
+        "src": {
+          "type": "integer"
+        },
+        "dst": {
+          "type": "integer"
+        }
+      }
+    },
+    "Response": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "request_id",
+        "elevator_id"
+      ],
+      "properties": {
+        "request_id": {
+          "type": "string"
+        },
+        "elevator_id": {
+          "type": "string"
+        }
+      }
+    },
+    "ElevatorState": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "elevator_id",
+        "time_s",
+        "floor",
+        "queue"
+      ],
+      "properties": {
+        "elevator_id": {
+          "type": "string"
+        },
+        "time_s": {
+          "type": "number",
+          "minimum": 0
+        },
+        "floor": {
+          "type": "integer"
+        },
+        "queue": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        },
+        "persons": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "load_kg": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    }
+  }
+}
