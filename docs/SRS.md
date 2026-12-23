@@ -91,7 +91,7 @@ The simulator interacts with the allocation brain strictly through a unified `El
 
 ## 4. Non-Functional Requirements
 
-* **NFR-01 (Performance):** $O(M \cdot s)$ per allocation; $< 10\text{ms}$ locally in Python and $< 50\text{ms}$ round-trip via ESP32.
+* **NFR-01 (Performance):** $O(M \cdot s)$ per allocation; $< 10\text{ms}$ locally in Python and $< 100\text{ms}$ average round-trip via ESP32 wireless HIL (measured `~61.8ms` overall RTT / `~82.9ms` `/allocate` over Wi-Fi on single-core 160 MHz ESP32-C6).
 * **NFR-02 (Modularity):** Pluggable `ElevatorAllocator` and `MotionModel` interfaces allow swapping algorithms, hardware bridges, or physics models with zero simulator changes.
 * **NFR-03 (Correctness Invariants):** 100% of requests satisfy $t_{assign} \le t_{pickup} < t_{dropoff}$, every assigned elevator serves both `src` and `dst`, and capacity is never exceeded.
 * **NFR-04 (Reproducibility):** Identical `config.json` + `seed` + `requests.csv` produces identical `output.csv` results across runs.

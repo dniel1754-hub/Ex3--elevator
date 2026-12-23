@@ -23,6 +23,8 @@ WIFI_CONNECT_TIMEOUT_S = 15
 WIFI_AP_FALLBACK = True
 WIFI_AP_SSID = "SmartElevator-ESP32"
 WIFI_AP_PASSWORD = "elevator123"
+WIFI_AP_CHANNEL = 6
+WIFI_AP_TXPOWER = 8.5  # prevents RF saturation / LDO dips on mini ESP32-C6-Zero boards
 HTTP_HOST = "0.0.0.0"
 HTTP_PORT = 8080
 
@@ -35,8 +37,31 @@ BLE_CHUNK_SIZE = 180
 BLE_RX_BUF_BYTES = 512
 BLE_ADV_INTERVAL_US = 250000
 
+# ---- Onboard WS2812 RGB Status LED (Waveshare ESP32-C6-Zero GPIO 8) ----
+RGB_LED_ENABLED = True
+RGB_LED_PIN = 8
+
 # Safety limit for a single incoming JSON message (bytes)
 MAX_FRAME_BYTES = 262144
+
+_np = None
+
+
+def set_led(r, g, b):
+    """Set onboard WS2812 RGB LED (no-op on desktop CPython or boards without neopixel)."""
+    global _np
+    if not RGB_LED_ENABLED:
+        return
+    try:
+        if _np is None:
+            import machine
+            import neopixel
+
+            _np = neopixel.NeoPixel(machine.Pin(RGB_LED_PIN, machine.Pin.OUT), 1)
+        _np[0] = (r, g, b)
+        _np.write()
+    except Exception:
+        pass
 
 
 def create_allocator():
@@ -60,6 +85,7 @@ def dispatch_command(allocator, cmd, payload):
         return info
 
     if c == "init":
+        set_led(35, 20, 0)  # amber: initializing building config
         # Accept either {"config": <SimulationConfig>, "algo_params": {...}}
         # or a raw contract SimulationConfig dict {"seed": ..., "building": ...}.
         if "config" in payload:
@@ -74,6 +100,7 @@ def dispatch_command(allocator, cmd, payload):
         allocator.init(cfg)
         if gc is not None:
             gc.collect()
+        set_led(0, 30, 0)  # green: ready
         return {
             "ok": True,
             "building": cfg.building.name,
@@ -81,14 +108,17 @@ def dispatch_command(allocator, cmd, payload):
         }
 
     if allocator.config is None:
+        set_led(35, 0, 0)
         return {"ok": False, "error": "Allocator not initialized; call /init first"}
 
     if c == "allocate":
+        set_led(0, 28, 35)  # cyan flash while computing allocation
         req = Request.from_dict(payload)
         resp = allocator.allocate(req)
         out = resp.to_dict()
         out["ok"] = True
         out["debug"] = allocator.debug_info()
+        set_led(0, 30, 0)  # back to green
         return out
 
     if c == "state":

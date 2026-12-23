@@ -53,11 +53,47 @@ def connect_wifi():
     wlan.active(False)
     if esp_config.WIFI_AP_FALLBACK:
         ap = network.WLAN(network.AP_IF)
+        ap.active(False)
         ap.active(True)
+        # Explicit IP/subnet/gateway/DNS avoids Windows DHCP drops on 0.0.0.0 DNS
         try:
-            ap.config(ssid=esp_config.WIFI_AP_SSID, password=esp_config.WIFI_AP_PASSWORD)
-        except (TypeError, ValueError):
-            ap.config(essid=esp_config.WIFI_AP_SSID, password=esp_config.WIFI_AP_PASSWORD)
+            ap.ifconfig(("192.168.4.1", "255.255.255.0", "192.168.4.1", "192.168.4.1"))
+        except Exception:
+            pass
+        # Disable modem power-save & lower TX power for rock-solid ESP32-C6-Zero SoftAP
+        pm_none = getattr(ap, "PM_NONE", getattr(network.WLAN, "PM_NONE", None))
+        if pm_none is not None:
+            try:
+                ap.config(pm=pm_none)
+            except Exception:
+                pass
+        txp = getattr(esp_config, "WIFI_AP_TXPOWER", None)
+        if txp is not None:
+            try:
+                ap.config(txpower=txp)
+            except Exception:
+                pass
+        ch = getattr(esp_config, "WIFI_AP_CHANNEL", 6)
+        sec = getattr(network, "AUTH_WPA2_PSK", getattr(network, "AUTH_WPA_WPA2_PSK", None))
+        configured = False
+        if sec is not None:
+            for kw in (
+                {"ssid": esp_config.WIFI_AP_SSID, "key": esp_config.WIFI_AP_PASSWORD, "security": sec, "channel": ch},
+                {"ssid": esp_config.WIFI_AP_SSID, "key": esp_config.WIFI_AP_PASSWORD, "security": sec},
+                {"ssid": esp_config.WIFI_AP_SSID, "password": esp_config.WIFI_AP_PASSWORD, "authmode": sec},
+                {"essid": esp_config.WIFI_AP_SSID, "password": esp_config.WIFI_AP_PASSWORD, "authmode": sec},
+            ):
+                try:
+                    ap.config(**kw)
+                    configured = True
+                    break
+                except (TypeError, ValueError):
+                    pass
+        if not configured:
+            try:
+                ap.config(ssid=esp_config.WIFI_AP_SSID, password=esp_config.WIFI_AP_PASSWORD)
+            except (TypeError, ValueError):
+                ap.config(essid=esp_config.WIFI_AP_SSID, password=esp_config.WIFI_AP_PASSWORD)
         ip = ap.ifconfig()[0]
         print("[WiFi] SoftAP active:", esp_config.WIFI_AP_SSID, "IP:", ip)
         return ip
@@ -140,6 +176,13 @@ def _sendall(conn, data):
         sent += n
 
 
+def _try_send_json(conn, status_code, obj):
+    try:
+        _send_json(conn, status_code, obj)
+    except OSError:
+        pass
+
+
 def handle_connection(conn, allocator):
     try:
         conn.settimeout(5.0)
@@ -147,34 +190,38 @@ def handle_connection(conn, allocator):
         if method is None:
             return
         if body is None:
-            _send_json(conn, 413, {"ok": False, "error": "Payload too large"})
+            _try_send_json(conn, 413, {"ok": False, "error": "Payload too large"})
             return
 
         if method == "GET" and path in ("/", "/health"):
-            _send_json(conn, 200, esp_config.dispatch_command(allocator, "health", {}))
+            _try_send_json(conn, 200, esp_config.dispatch_command(allocator, "health", {}))
             return
 
         if method != "POST":
-            _send_json(conn, 404, {"ok": False, "error": "Use POST for " + path})
+            _try_send_json(conn, 404, {"ok": False, "error": "Use POST for " + path})
             return
 
         cmd = path.lstrip("/")
         if cmd not in ("init", "allocate", "state", "parking", "health"):
-            _send_json(conn, 404, {"ok": False, "error": "Unknown route: " + path})
+            _try_send_json(conn, 404, {"ok": False, "error": "Unknown route: " + path})
             return
 
         payload = json.loads(body.decode("utf-8")) if body else {}
         result = esp_config.dispatch_command(allocator, cmd, payload)
         code = 200 if result.get("ok", True) else 400
-        _send_json(conn, code, result)
+        _try_send_json(conn, code, result)
+    except OSError:
+        # Client disconnected or speculative browser socket timed out — ignore cleanly
+        return
     except ValueError as exc:
-        _send_json(conn, 400, {"ok": False, "error": str(exc)})
+        _try_send_json(conn, 400, {"ok": False, "error": str(exc)})
     except Exception as exc:
-        _send_json(conn, 500, {"ok": False, "error": str(exc)})
+        _try_send_json(conn, 500, {"ok": False, "error": str(exc)})
 
 
 def run(allocator, host=None, port=None, connect=True):
     """Start blocking HTTP server bound to ``host:port``."""
+    esp_config.set_led(0, 0, 30)  # blue: starting WiFi
     ip = connect_wifi() if connect else "127.0.0.1"
     bind_host = esp_config.HTTP_HOST if host is None else host
     bind_port = esp_config.HTTP_PORT if port is None else port
@@ -184,14 +231,20 @@ def run(allocator, host=None, port=None, connect=True):
     addr = socket.getaddrinfo(bind_host, bind_port)[0][-1]
     srv.bind(addr)
     srv.listen(4)
+    esp_config.set_led(0, 30, 0)  # green: HTTP API ready
     print("[HTTP] Smart Elevator API listening on http://%s:%d" % (ip, bind_port))
 
     req_count = 0
     try:
         while True:
-            conn, _peer = srv.accept()
+            try:
+                conn, _peer = srv.accept()
+            except OSError:
+                continue
             try:
                 handle_connection(conn, allocator)
+            except Exception as exc:
+                print("[HTTP] handler error:", exc)
             finally:
                 try:
                     conn.close()

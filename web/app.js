@@ -576,12 +576,23 @@
       }
     };
 
-    ws.onclose = () => {
+    ws.onerror = () => {
+      setConn("err", "WebSocket Error");
+      $("liveNotice").textContent = "WebSocket failed to connect — restart serve-ui (make sure 'websockets' is installed).";
+    };
+
+    ws.onclose = (ev) => {
       $("livePauseBtn").disabled = true;
       $("liveStepBtn").disabled = true;
       $("liveStopBtn").disabled = true;
       $("injectBtn").disabled = true;
-      if ($("connText").textContent === "Live Connected") setConn("ok", "Disconnected");
+      const cur = $("connText").textContent;
+      if (cur === "Connecting...") {
+        setConn("err", "WS Disconnected");
+        $("liveNotice").textContent = `WebSocket closed before connecting (code ${ev.code}). Restart serve-ui and retry.`;
+      } else if (cur === "Live Connected") {
+        setConn("ok", "Disconnected");
+      }
     };
   });
 

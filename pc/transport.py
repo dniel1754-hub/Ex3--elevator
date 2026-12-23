@@ -169,12 +169,12 @@ class WiFiHttpTransport(ESP32Transport):
         t0 = time.perf_counter()
         try:
             if ep == "/health" and not payload:
-                resp = self._client.get(ep)
+                resp = self._client.get(ep, headers={"Connection": "close"})
             else:
                 resp = self._client.post(
                     ep,
                     content=raw_body,
-                    headers={"Content-Type": "application/json"},
+                    headers={"Content-Type": "application/json", "Connection": "close"},
                 )
         except httpx.HTTPError as exc:
             raise TransportError(f"HTTP error calling {self.base_url}{ep}: {exc}") from exc

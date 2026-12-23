@@ -136,6 +136,7 @@ class BLEServer(object):
         self._advertise()
 
     def _advertise(self):
+        esp_config.set_led(0, 0, 30)  # blue: BLE advertising
         print("[BLE] Advertising as", esp_config.BLE_DEVICE_NAME)
         self.ble.gap_advertise(esp_config.BLE_ADV_INTERVAL_US, adv_data=self._adv_payload)
 
@@ -143,6 +144,7 @@ class BLEServer(object):
         if event == _IRQ_CENTRAL_CONNECT:
             self._conn_handle = data[0]
             self._reasm.reset()
+            esp_config.set_led(0, 30, 0)  # green: central connected
             print("[BLE] Central connected, handle =", self._conn_handle)
         elif event == _IRQ_CENTRAL_DISCONNECT:
             print("[BLE] Central disconnected")
@@ -173,7 +175,12 @@ class BLEServer(object):
         for piece in chunk_frame(frame, self._chunk_size):
             if self._conn_handle is None:
                 return
-            self.ble.gatts_notify(conn_handle, self._tx_handle, piece)
+            for _attempt in range(5):
+                try:
+                    self.ble.gatts_notify(conn_handle, self._tx_handle, piece)
+                    break
+                except OSError:
+                    time.sleep_ms(15) if hasattr(time, "sleep_ms") else time.sleep(0.015)
             time.sleep_ms(5) if hasattr(time, "sleep_ms") else time.sleep(0.005)
 
     def serve_forever(self):
@@ -182,11 +189,14 @@ class BLEServer(object):
         while True:
             if self._pending_lines:
                 conn_handle, raw = self._pending_lines.pop(0)
-                if raw.startswith(b"__ERR__"):
-                    resp_frame = raw[7:]
-                else:
-                    resp_frame = process_raw_line(self.allocator, raw)
-                self._notify_chunked(conn_handle, resp_frame)
+                try:
+                    if raw.startswith(b"__ERR__"):
+                        resp_frame = raw[7:]
+                    else:
+                        resp_frame = process_raw_line(self.allocator, raw)
+                    self._notify_chunked(conn_handle, resp_frame)
+                except Exception as exc:
+                    print("[BLE] command error:", exc)
                 handled += 1
                 if handled % 50 == 0:
                     gc.collect()
